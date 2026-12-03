@@ -1,4 +1,4 @@
-# LUN-Gx3pro-Releases # 🚗 LUN-Gx3pro (لشاشات Geely GX3 Pro و CarbitLink)
+ # 🚗 LUN-Gx3pro (لشاشات Geely GX3 Pro و CarbitLink)
 
 تطبيق مخصص لربط هاتف الأندرويد بشاشة سيارة **Geely GX3 Pro** (وأنظمة **CarbitLink**) سلكياً عبر USB أو لاسلكياً عبر Wi-Fi Direct، مع واجهة سيارة داكنة (AMOLED) مصممة للقيادة السلسة والمريحة.
 
