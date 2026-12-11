@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings screen (root_preferences.xml) categories -->
+    <string name="set_cat_video">Video</string>
+    <string name="set_cat_audio">Audio</string>
+    <string name="set_cat_android_auto">Android Auto</string>
+    <string name="set_cat_appearance">Appearance</string>
+    <string name="set_cat_prayer">Prayer</string>
+    <string name="set_cat_youtube">YouTube</string>
+    <string name="set_cat_voice">Voice assistant</string>
+    <string name="set_cat_connection">Connection</string>
+    <string name="set_cat_updates">Updates</string>
+    <string name="set_cat_debug">Debug</string>
+
+    <!-- Video -->
+    <string name="set_car_orientation_title">Car screen shape</string>
+    <string name="set_car_orientation_summary">Detected from your head unit automatically; override only if it\'s wrong</string>
+    <string name="set_resolution_title">Resolution</string>
+    <string name="set_resolution_summary">Auto fits the reported panel (720p on the 1920×720 screen); Custom forces your chosen size</string>
+    <string name="set_custom_width_title">Custom width (px)</string>
+    <string name="set_custom_height_title">Custom height (px)</string>
+    <string name="set_frame_rate_title">Target frame rate</string>
+    <string name="set_bitrate_title">Video bitrate (kbps)</string>
+    <string name="set_dpi_auto_title">Auto-detect DPI</string>
+    <string name="set_dpi_auto_summary">Use this phone\'s own screen density for the AA session</string>
+    <string name="set_dpi_auto_summary_current">Scale density to the chosen resolution (currently sending density=%1$d)</string>
+    <string name="set_dpi_manual_title">Manual DPI</string>
+    <string name="set_dpi_manual_summary">Only used when auto-detect is off</string>
+    <string name="set_dpi_manual_summary_current">Only used when auto-detect is off (currently sending density=%1$d)</string>
+    <string name="set_toast_reconnecting">Reconnecting Android Auto with the new setting…</string>
+
+    <!-- Audio -->
+    <string name="set_sample_rate_title">Sample rate</string>
+    <string name="set_stereo_title">Stereo</string>
+
+    <!-- Android Auto -->
+    <string name="set_car_profiles_title">Car profiles</string>
+    <string name="set_car_profiles_summary">Save/load video and AA settings per car (screen shape, resolution, fill mode, etc.)</string>
+    <string name="set_aa_auto_launch_title">Jump straight to Android Auto</string>
+    <string name="set_aa_auto_launch_summary">Skip the X3Pro home screen and start the AA session as soon as the head unit server is up</string>
+    <string name="set_force_720p_title">Force 720p</string>
+    <string name="set_force_720p_summary">Use 720p even when Auto would choose 1080p. Auto already selects 720p for the 1920×720 screen; Custom resolution takes precedence.</string>
+    <string name="set_fill_title">Car screen fill</string>
+    <string name="set_fill_summary">AA has no resolution matching this car\'s screen shape, so one of these is unavoidable</string>
+    <string name="set_audio_route_title">Mic / speaker for Android Auto</string>
+    <string name="set_audio_route_summary">Which device handles AA voice/media audio in and out</string>
+    <string name="set_auto_crop_title">Auto-crop to car screen shape</string>
+    <string name="set_auto_crop_summary">Computes the AA video crop automatically from this car\'s real screen size, instead of a plain letterbox. Turn off if the picture looks worse than Fit/Fill alone.</string>
+
+    <!-- Car profiles dialogs -->
+    <string name="set_profiles_save_current">+ Save current settings as…</string>
+    <string name="set_profiles_save_title">Save current settings as</string>
+    <string name="set_profiles_name_hint">e.g. My Car</string>
+    <string name="set_profile_saved">Saved \"%1$s\"</string>
+    <string name="set_profile_load">Load</string>
+    <string name="set_profile_delete">Delete</string>
+    <string name="set_profile_loaded">Loaded \"%1$s\" — reconnecting if AA is active</string>
+    <string name="set_profile_deleted">Deleted \"%1$s\"</string>
+    <string name="set_save">Save</string>
+    <string name="set_cancel">Cancel</string>
+    <string name="set_close">Close</string>
+
+    <!-- Appearance -->
+    <string name="set_background_title">Car home background</string>
+    <string name="set_background_summary">Pick a photo for the car home screen</string>
+    <string name="set_background_summary_set">Custom photo set</string>
+    <string name="set_background_reset_title">Reset car background</string>
+    <string name="set_toast_background_set">Car background set</string>
+    <string name="set_toast_background_failed">Couldn\'t read that image</string>
+    <string name="set_now_playing_title">Now playing on car home</string>
+    <string name="set_now_playing_summary">Grant notification access so the car home screen can show what\'s playing</string>
+
+    <string name="set_network_error">network error</string>
+
+    <!-- Prayer -->
+    <string name="set_prayer_location_title">Prayer location</string>
+    <string name="set_prayer_location_summary">Search and pick your city; the car Prayer screen and home table use it</string>
+    <string name="set_prayer_location_summary_none">Search and pick your city</string>
+    <string name="set_prayer_location_summary_city">%1$s, %2$s — tap to change</string>
+    <string name="set_prayer_method_title">Calculation method</string>
+    <string name="set_prayer_hanafi_title">Asr: Hanafi</string>
+    <string name="set_prayer_hanafi_summary">Use the Hanafi (later) Asr time instead of the standard (Shafiʿi/Maliki/Hanbali) one</string>
+    <string name="set_prayer_current">Current: %1$s, %2$s</string>
+    <string name="set_prayer_no_city">No city set yet.</string>
+    <string name="set_prayer_search_hint">Search for a city (e.g. Casablanca)</string>
+    <string name="set_prayer_search">Search</string>
+    <string name="set_prayer_saved">Saved %1$s</string>
+    <string name="set_prayer_type_city">Type a city name</string>
+    <string name="set_prayer_searching">Searching…</string>
+    <string name="set_prayer_search_failed">Search failed: %1$s</string>
+    <string name="set_prayer_no_results">No cities found for \"%1$s\".</string>
+    <string name="set_prayer_tap_city">Tap a city to use it:</string>
+
+    <!-- Prayer calculation methods (PrayerMethods.kt) -->
+    <string name="set_method_makkah">Umm al-Qura (Makkah)</string>
+    <string name="set_method_mwl">Muslim World League</string>
+    <string name="set_method_isna">ISNA (North America)</string>
+    <string name="set_method_egypt">Egyptian Authority</string>
+    <string name="set_method_karachi">Karachi</string>
+    <string name="set_method_tehran">Tehran</string>
+    <string name="set_method_jafari">Jafari (Shia)</string>
+    <string name="set_method_dubai">Dubai / UAE</string>
+    <string name="set_method_qatar">Qatar</string>
+    <string name="set_method_kuwait">Kuwait</string>
+    <string name="set_method_turkey">Turkey (Diyanet)</string>
+    <string name="set_method_morocco">Morocco</string>
+    <string name="set_method_algeria">Algeria</string>
+    <string name="set_method_tunisia">Tunisia</string>
+    <string name="set_method_uoif">France (UOIF 12°)</string>
+    <string name="set_method_indonesia">Indonesia</string>
+    <string name="set_method_singapore">Singapore/Malaysia</string>
+
+    <!-- YouTube -->
+    <string name="set_youtube_sign_in_title">Sign in to YouTube</string>
+    <string name="set_youtube_signed_in_title">Signed in to YouTube</string>
+    <string name="set_youtube_sign_in_summary">Sign in here on the phone; YouTube on the car screen uses the same account</string>
+    <string name="set_youtube_signed_in_summary">YouTube on the car screen uses this account. Tap to switch account.</string>
+    <string name="set_youtube_sign_out_title">Sign out of YouTube</string>
+    <string name="set_toast_youtube_signed_out">Signed out of YouTube</string>
+    <string name="set_toast_youtube_signed_in">Signed in — YouTube on the car will use this account</string>
+
+    <!-- Connection -->
+    <string name="set_auto_start_hus_title">Auto-start head unit server</string>
+    <string name="set_auto_start_hus_summary">When tapping the Android Auto tile and it isn\'t running yet, automatically open AA\'s Settings and flip its developer toggle via the accessibility service. Turn off to just get a notification and start it yourself instead.</string>
+    <string name="set_auto_reconnect_title">Auto-reconnect</string>
+    <string name="set_auto_reconnect_summary">Reconnect automatically if the USB link drops</string>
+    <string name="set_usb_role_title">USB role override (debug)</string>
+    <string name="set_usb_role_summary">Confirmed: phone is the USB accessory, head unit is the host (see claude/roadmap.md). Only override for testing.</string>
+
+    <!-- Updates -->
+    <string name="set_update_channel_title">Update channel</string>
+    <string name="set_update_channel_summary">Stable checks GitHub\'s tagged Releases; Dev checks the rolling \'dev\' pre-release CI rebuilds on every push to main — opens the release page either way, nothing installs itself</string>
+    <string name="set_update_auto_check_title">Check automatically</string>
+    <string name="set_update_auto_check_summary">Check once per app launch; only notifies when something newer actually exists</string>
+    <string name="set_check_updates_now_title">Check for updates now</string>
+
+    <!-- Debug -->
+    <string name="set_protocol_sniffer_title">Protocol sniffer</string>
+    <string name="set_protocol_sniffer_summary">Log every CarbitLink/Android Auto control message with a hex preview, including video/audio frames (noisy — exported from Developer tools)</string>
+    <string name="set_debug_overlay_title">On-screen debug overlay</string>
+    <string name="set_debug_overlay_summary">Show fps/bitrate/drops over the mirror, AA session, and this app\'s own screen</string>
+    <string name="set_auto_save_crash_title">Auto-save crash log to Downloads</string>
+    <string name="set_auto_save_crash_summary">On a crash, save the current log straight to Downloads automatically — no need to dig through Developer tools afterward</string>
+    <string name="set_accessibility_title">Accessibility service</string>
+    <string name="set_accessibility_summary">Required for one-click head-unit-server start — tap to open system settings</string>
+    <string name="set_developer_tools_title">Developer tools</string>
+    <string name="set_developer_tools_summary">Log export, Car Preview</string>
+
+    <!-- Head unit server launcher (accessibility) -->
+    <string name="set_hus_open_settings_failed">Couldn\'t open Android Auto Settings automatically — opening its app info instead</string>
+    <string name="set_hus_version_tap_guide">First time only: in Android Auto\'s Settings, scroll to the bottom and tap \"Version\" 10 times to turn on developer mode, then tap this again.</string>
+    <string name="set_hus_channel_name">Android Auto</string>
+    <string name="set_hus_notif_title">Open Android Auto to connect</string>
+    <string name="set_hus_notif_text">Tap to open Android Auto on your phone, then tap the car tile again</string>
+    <string name="set_advanced_title">Advanced</string>
+    <string name="set_advanced_summary">Video, audio, Android Auto, connection, updates and debug</string>
+    <string name="set_advanced_unlocked">Advanced settings enabled</string>
+    <string name="set_direct_video_title">Direct video (experimental)</string>
+    <string name="set_direct_video_summary">Sends Android Auto\'s own video straight to the car instead of decoding and re-encoding it: less delay, sharper picture. Fills the car screen (Fit/Fill and resolution settings don\'t apply). No on-screen Back/Home bar in Android Auto: use the car\'s Home key. Turn off if the car shows a black or broken picture.</string>
+    <string name="set_show_weather_title">Show weather card</string>
+    <string name="set_show_weather_summary">Display the weather card on the car home screen</string>
+    <string name="set_show_speed_title">Show speedometer</string>
+    <string name="set_show_speed_summary">Display a live GPS speed gauge on the car home screen</string>
+    <string name="set_auto_night_dim_title">Auto night dimming</string>
+    <string name="set_auto_night_dim_summary">Slightly dim the car home screen between 19:00 and 06:00</string>
+    <string name="set_reset_cards_title">Reset card positions</string>
+    <string name="set_reset_cards_summary">Restore clock, speed, prayer, and du\'a cards to default positions</string>
+    <string name="set_reset_cards_done">Card positions reset to default</string>
+    <string name="set_cat_car_tiles">Car screen apps</string>
+    <string name="set_tile_youtube">YouTube</string>
+    <string name="set_tile_youtube_kids">YouTube Kids</string>
+    <string name="set_tile_cvt">CVT Dashboard (Livan)</string>
+    <string name="set_tile_maps">Google Maps</string>
+    <string name="set_tile_drama_live">Drama Live</string>
+    <string name="set_tile_radio">Internet Radio</string>
+    <string name="set_tile_quran">The Holy Quran</string>
+    <string name="set_tile_prayer">Prayer times</string>
+    <string name="set_show_dua_title">Show du\'a bar</string>
+    <string name="set_show_dua_summary">Display the compact du\'a strip on the car home screen</string>
+    <string name="set_speed_theme_title">Speedometer theme</string>
+    <string name="set_obd_device_title">OBD-II adapter (ELM327)</string>
+    <string name="set_obd_device_none">Not selected — tap to pick paired Bluetooth OBD</string>
+    <string name="set_tire_psi_title">Tire pressure reference</string>
+    <string name="set_tile_readings">Car Readings (OBD-II)</string>
+    <string name="set_car_bt_title">Car Bluetooth (auto-connect)</string>
+    <string name="set_car_bt_none">Any car audio Bluetooth</string>
+    <string name="set_gemini_key_title">Gemini API Key</string>
+    <string name="set_gemini_key_none">Not set (optional for AI voice chat)</string>
+    <string name="set_voice_mode_title">Voice assistant mode</string>
+    <string name="set_voice_mic_title">Assistant microphone</string>
+    <string name="set_voice_followup_title">Keep listening after an answer</string>
+    <string name="set_voice_followup_summary">Re-opens the microphone after a Gemini answer for follow-up questions</string>
+</resources>

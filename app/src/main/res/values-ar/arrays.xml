@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="resolution_mode_entries">
+        <item>مطابقة شاشة السيارة (تلقائي)</item>
+        <item>مخصص</item>
+    </string-array>
+
+    <string-array name="car_orientation_entries">
+        <item>اكتشاف تلقائي من السيارة</item>
+        <item>أفقي (شاشة عريضة)</item>
+        <item>عمودي (شاشة طويلة)</item>
+    </string-array>
+
+    <string-array name="aa_fill_mode_entries">
+        <item>ملاءمة (عرض كل شيء مع أشرطة سوداء)</item>
+        <item>ملء (من الحافة إلى الحافة مع قص بسيط)</item>
+    </string-array>
+
+    <string-array name="aa_audio_route_entries">
+        <item>Bluetooth إذا كان متصلًا، وإلا الهاتف</item>
+        <item>ميكروفون ومكبر صوت الهاتف دائمًا</item>
+        <item>الهاتف يشغّل الموسيقى والتنبيهات بنفسه (عبر Bluetooth الخاص به إلى السيارة)</item>
+    </string-array>
+
+    <string-array name="update_channel_entries">
+        <item>مستقر (إصدارات GitHub)</item>
+        <item>Dev (آخر تعديل على فرع)</item>
+    </string-array>
+
+    <string-array name="usb_role_entries">
+        <item>تلقائي (مؤكَّد: ملحق)</item>
+        <item>فرض وضع الملحق</item>
+        <item>فرض وضع المضيف</item>
+    </string-array>
+    <string-array name="speed_theme_entries">
+        <item>الأخضر النعناعي (افتراضي)</item>
+        <item>الأحمر الرياضي</item>
+        <item>الأزرق السماوي</item>
+        <item>الذهبي الكلاسيكي</item>
+    </string-array>
+
+    <string-array name="voice_mode_entries">
+        <item>تلقائي (محلي ↔ API)</item>
+        <item>محلي فقط (دون إنترنت)</item>
+        <item>API فقط (Gemini)</item>
+    </string-array>
+
+    <string-array name="voice_mic_entries">
+        <item>تلقائي (ميكروفون السيارة بالبلوتوث عند توفره)</item>
+        <item>ميكروفون الهاتف</item>
+        <item>ميكروفون البلوتوث (حتى لكلمة التنبيه)</item>
+    </string-array>
+</resources>

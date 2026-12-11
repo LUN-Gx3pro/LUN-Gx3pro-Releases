@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="resolution_mode_entries">
+        <item>Adapter à l\'autoradio (auto)</item>
+        <item>Personnalisée</item>
+    </string-array>
+
+    <string-array name="car_orientation_entries">
+        <item>Détection auto depuis la voiture</item>
+        <item>Paysage (écran large)</item>
+        <item>Portrait (écran haut)</item>
+    </string-array>
+
+    <string-array name="aa_fill_mode_entries">
+        <item>Ajuster (tout afficher, bandes noires)</item>
+        <item>Remplir (bord à bord, léger recadrage)</item>
+    </string-array>
+
+    <string-array name="aa_audio_route_entries">
+        <item>Bluetooth si connecté, sinon le téléphone</item>
+        <item>Toujours le micro/haut-parleur du téléphone</item>
+        <item>Le téléphone diffuse lui-même musique et annonces (via son Bluetooth vers la voiture)</item>
+    </string-array>
+
+    <string-array name="update_channel_entries">
+        <item>Stable (Releases GitHub)</item>
+        <item>Dev (dernier commit d\'une branche)</item>
+    </string-array>
+
+    <string-array name="usb_role_entries">
+        <item>Auto (confirmé : accessoire)</item>
+        <item>Forcer accessoire</item>
+        <item>Forcer hôte</item>
+    </string-array>
+    <string-array name="speed_theme_entries">
+        <item>Vert menthe (Défaut)</item>
+        <item>Rouge sport</item>
+        <item>Bleu océan</item>
+        <item>Or classique</item>
+    </string-array>
+
+    <string-array name="voice_mode_entries">
+        <item>Automatique (hors ligne ↔ API)</item>
+        <item>Hors ligne uniquement</item>
+        <item>API uniquement (Gemini)</item>
+    </string-array>
+
+    <string-array name="voice_mic_entries">
+        <item>Automatique (micro Bluetooth de la voiture si connecté)</item>
+        <item>Micro du téléphone</item>
+        <item>Micro Bluetooth (aussi pour le mot d\'activation)</item>
+    </string-array>
+</resources>

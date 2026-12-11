@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Many internet-radio stations stream over plain HTTP, and their URLs come
+  from the station directory at runtime, so cleartext can't be limited to a
+  fixed domain list. Android 9+ blocks cleartext by default, so the base
+  config permits it. This only permits HTTP; it does not force anything onto
+  it. Everything else in the app (YouTube, weather, updates) uses HTTPS.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

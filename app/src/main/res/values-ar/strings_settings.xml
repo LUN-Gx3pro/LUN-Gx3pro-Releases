@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings screen (root_preferences.xml) categories -->
+    <string name="set_cat_video">الفيديو</string>
+    <string name="set_cat_audio">الصوت</string>
+    <string name="set_cat_android_auto">Android Auto</string>
+    <string name="set_cat_appearance">المظهر</string>
+    <string name="set_cat_prayer">الصلاة</string>
+    <string name="set_cat_youtube">YouTube</string>
+    <string name="set_cat_voice">المساعد الصوتي</string>
+    <string name="set_cat_connection">الاتصال</string>
+    <string name="set_cat_updates">التحديثات</string>
+    <string name="set_cat_debug">تصحيح الأخطاء</string>
+
+    <!-- Video -->
+    <string name="set_car_orientation_title">شكل شاشة السيارة</string>
+    <string name="set_car_orientation_summary">يُكتشف تلقائيًا من شاشة السيارة؛ غيّره فقط إذا كان غير صحيح</string>
+    <string name="set_resolution_title">الدقة</string>
+    <string name="set_resolution_summary">الوضع التلقائي يطابق الشاشة المكتشفة (720p على شاشة 1920×720)؛ والوضع المخصص يفرض الحجم الذي تختاره</string>
+    <string name="set_custom_width_title">العرض المخصص (px)</string>
+    <string name="set_custom_height_title">الارتفاع المخصص (px)</string>
+    <string name="set_frame_rate_title">معدل الإطارات المستهدف</string>
+    <string name="set_bitrate_title">معدل بت الفيديو (kbps)</string>
+    <string name="set_dpi_auto_title">اكتشاف DPI تلقائيًا</string>
+    <string name="set_dpi_auto_summary">استخدام كثافة شاشة هذا الهاتف لجلسة Android Auto</string>
+    <string name="set_dpi_auto_summary_current">ملاءمة الكثافة للدقة المختارة (القيمة المُرسَلة حاليًا: density=%1$d)</string>
+    <string name="set_dpi_manual_title">DPI يدوي</string>
+    <string name="set_dpi_manual_summary">يُستخدم فقط عند إيقاف الاكتشاف التلقائي</string>
+    <string name="set_dpi_manual_summary_current">يُستخدم فقط عند إيقاف الاكتشاف التلقائي (القيمة المُرسَلة حاليًا: density=%1$d)</string>
+    <string name="set_toast_reconnecting">جارٍ إعادة الاتصال بـ Android Auto بالإعداد الجديد…</string>
+
+    <!-- Audio -->
+    <string name="set_sample_rate_title">معدل العيّنة</string>
+    <string name="set_stereo_title">ستيريو</string>
+
+    <!-- Android Auto -->
+    <string name="set_car_profiles_title">ملفات السيارات</string>
+    <string name="set_car_profiles_summary">حفظ أو تحميل إعدادات الفيديو وAndroid Auto لكل سيارة (شكل الشاشة، الدقة، وضع الملء، إلخ)</string>
+    <string name="set_aa_auto_launch_title">الانتقال مباشرة إلى Android Auto</string>
+    <string name="set_aa_auto_launch_summary">تخطّي الشاشة الرئيسية لـ X3Pro وبدء جلسة Android Auto فور تشغيل خادم الوحدة الرئيسية</string>
+    <string name="set_force_720p_title">فرض 720p</string>
+    <string name="set_force_720p_summary">استخدام 720p حتى لو اختار الوضع التلقائي 1080p. الوضع التلقائي يختار 720p أصلًا لشاشة 1920×720، والدقة المخصصة لها الأولوية.</string>
+    <string name="set_fill_title">ملء شاشة السيارة</string>
+    <string name="set_fill_summary">لا تتوفر في Android Auto دقة تطابق شكل شاشة هذه السيارة، لذا لا بد من أحد هذين الخيارين</string>
+    <string name="set_audio_route_title">الميكروفون ومكبر الصوت لـ Android Auto</string>
+    <string name="set_audio_route_summary">الجهاز الذي يتولى إدخال وإخراج الصوت والوسائط في Android Auto</string>
+    <string name="set_auto_crop_title">قص تلقائي حسب شكل شاشة السيارة</string>
+    <string name="set_auto_crop_summary">يحسب قص فيديو Android Auto تلقائيًا من المقاس الفعلي لشاشة السيارة بدلًا من الأشرطة السوداء. أوقفه إذا بدت الصورة أسوأ من وضع الملاءمة أو الملء وحده.</string>
+
+    <!-- Car profiles dialogs -->
+    <string name="set_profiles_save_current">+ حفظ الإعدادات الحالية باسم…</string>
+    <string name="set_profiles_save_title">حفظ الإعدادات الحالية باسم</string>
+    <string name="set_profiles_name_hint">مثال: سيارتي</string>
+    <string name="set_profile_saved">تم حفظ «%1$s»</string>
+    <string name="set_profile_load">تحميل</string>
+    <string name="set_profile_delete">حذف</string>
+    <string name="set_profile_loaded">تم تحميل «%1$s» — تتم إعادة الاتصال إذا كان Android Auto نشطًا</string>
+    <string name="set_profile_deleted">تم حذف «%1$s»</string>
+    <string name="set_save">حفظ</string>
+    <string name="set_cancel">إلغاء</string>
+    <string name="set_close">إغلاق</string>
+
+    <!-- Appearance -->
+    <string name="set_background_title">خلفية الشاشة الرئيسية للسيارة</string>
+    <string name="set_background_summary">اختر صورة للشاشة الرئيسية في السيارة</string>
+    <string name="set_background_summary_set">تم تعيين صورة مخصصة</string>
+    <string name="set_background_reset_title">إعادة تعيين خلفية السيارة</string>
+    <string name="set_toast_background_set">تم تعيين خلفية السيارة</string>
+    <string name="set_toast_background_failed">تعذّرت قراءة هذه الصورة</string>
+    <string name="set_now_playing_title">قيد التشغيل على شاشة السيارة</string>
+    <string name="set_now_playing_summary">امنح إذن الوصول إلى الإشعارات لتعرض الشاشة الرئيسية للسيارة ما يُشغَّل الآن</string>
+
+    <string name="set_network_error">خطأ في الشبكة</string>
+
+    <!-- Prayer -->
+    <string name="set_prayer_location_title">موقع مواقيت الصلاة</string>
+    <string name="set_prayer_location_summary">ابحث عن مدينتك واخترها؛ تستخدمها شاشة الصلاة في السيارة وجدول الشاشة الرئيسية</string>
+    <string name="set_prayer_location_summary_none">ابحث عن مدينتك واخترها</string>
+    <string name="set_prayer_location_summary_city">%1$s، %2$s — انقر للتغيير</string>
+    <string name="set_prayer_method_title">طريقة الحساب</string>
+    <string name="set_prayer_hanafi_title">العصر: المذهب الحنفي</string>
+    <string name="set_prayer_hanafi_summary">استخدام وقت العصر الحنفي (المتأخر) بدلًا من الوقت المعتاد (الشافعي/المالكي/الحنبلي)</string>
+    <string name="set_prayer_current">الحالية: %1$s، %2$s</string>
+    <string name="set_prayer_no_city">لم يتم تحديد مدينة بعد.</string>
+    <string name="set_prayer_search_hint">ابحث عن مدينة (مثال: الدار البيضاء)</string>
+    <string name="set_prayer_search">بحث</string>
+    <string name="set_prayer_saved">تم حفظ %1$s</string>
+    <string name="set_prayer_type_city">اكتب اسم مدينة</string>
+    <string name="set_prayer_searching">جارٍ البحث…</string>
+    <string name="set_prayer_search_failed">فشل البحث: %1$s</string>
+    <string name="set_prayer_no_results">لم يتم العثور على مدن باسم «%1$s».</string>
+    <string name="set_prayer_tap_city">انقر على مدينة لاستخدامها:</string>
+
+    <!-- Prayer calculation methods (PrayerMethods.kt) -->
+    <string name="set_method_makkah">أم القرى (مكة المكرمة)</string>
+    <string name="set_method_mwl">رابطة العالم الإسلامي</string>
+    <string name="set_method_isna">ISNA (أمريكا الشمالية)</string>
+    <string name="set_method_egypt">الهيئة المصرية العامة للمساحة</string>
+    <string name="set_method_karachi">كراتشي</string>
+    <string name="set_method_tehran">طهران</string>
+    <string name="set_method_jafari">الجعفري (الشيعة)</string>
+    <string name="set_method_dubai">دبي / الإمارات</string>
+    <string name="set_method_qatar">قطر</string>
+    <string name="set_method_kuwait">الكويت</string>
+    <string name="set_method_turkey">تركيا (ديانت)</string>
+    <string name="set_method_morocco">المغرب</string>
+    <string name="set_method_algeria">الجزائر</string>
+    <string name="set_method_tunisia">تونس</string>
+    <string name="set_method_uoif">فرنسا (UOIF 12°)</string>
+    <string name="set_method_indonesia">إندونيسيا</string>
+    <string name="set_method_singapore">سنغافورة/ماليزيا</string>
+
+    <!-- YouTube -->
+    <string name="set_youtube_sign_in_title">تسجيل الدخول إلى YouTube</string>
+    <string name="set_youtube_signed_in_title">تم تسجيل الدخول إلى YouTube</string>
+    <string name="set_youtube_sign_in_summary">سجّل الدخول هنا على الهاتف؛ يستخدم YouTube على شاشة السيارة الحساب نفسه</string>
+    <string name="set_youtube_signed_in_summary">يستخدم YouTube على شاشة السيارة هذا الحساب. انقر لتبديل الحساب.</string>
+    <string name="set_youtube_sign_out_title">تسجيل الخروج من YouTube</string>
+    <string name="set_toast_youtube_signed_out">تم تسجيل الخروج من YouTube</string>
+    <string name="set_toast_youtube_signed_in">تم تسجيل الدخول — سيستخدم YouTube في السيارة هذا الحساب</string>
+
+    <!-- Connection -->
+    <string name="set_auto_start_hus_title">تشغيل خادم الوحدة الرئيسية تلقائيًا</string>
+    <string name="set_auto_start_hus_summary">عند النقر على بطاقة Android Auto وهو غير مُشغَّل بعد، تُفتح إعدادات Android Auto تلقائيًا ويُفعَّل خيار المطوّرين عبر خدمة إمكانية الوصول. أوقفه لتتلقى إشعارًا فقط وتشغّله بنفسك.</string>
+    <string name="set_auto_reconnect_title">إعادة الاتصال تلقائيًا</string>
+    <string name="set_auto_reconnect_summary">إعادة الاتصال تلقائيًا إذا انقطع اتصال USB</string>
+    <string name="set_usb_role_title">تجاوز دور USB (تصحيح)</string>
+    <string name="set_usb_role_summary">مؤكَّد: الهاتف هو ملحق USB والوحدة الرئيسية هي المضيف (راجع claude/roadmap.md). غيّره للاختبار فقط.</string>
+
+    <!-- Updates -->
+    <string name="set_update_channel_title">قناة التحديث</string>
+    <string name="set_update_channel_summary">القناة المستقرة تتحقق من إصدارات GitHub الموسومة، وقناة Dev تتحقق من الإصدار التجريبي \'dev\' الذي يُعاد بناؤه مع كل دفع إلى main — في الحالتين تُفتح صفحة الإصدار ولا يُثبَّت شيء تلقائيًا</string>
+    <string name="set_update_auto_check_title">التحقق تلقائيًا</string>
+    <string name="set_update_auto_check_summary">التحقق مرة واحدة عند كل تشغيل للتطبيق، مع التنبيه فقط عند توفر إصدار أحدث فعلًا</string>
+    <string name="set_check_updates_now_title">التحقق من التحديثات الآن</string>
+
+    <!-- Debug -->
+    <string name="set_protocol_sniffer_title">مراقب البروتوكول</string>
+    <string name="set_protocol_sniffer_summary">تسجيل كل رسائل التحكم في CarbitLink/Android Auto مع معاينة سداسية عشرية، بما فيها إطارات الفيديو والصوت (سجل كثيف — يُصدَّر من أدوات المطوّرين)</string>
+    <string name="set_debug_overlay_title">طبقة تصحيح على الشاشة</string>
+    <string name="set_debug_overlay_summary">عرض fps ومعدل البت والإطارات المفقودة فوق النسخ المتطابق وجلسة Android Auto وشاشة هذا التطبيق</string>
+    <string name="set_auto_save_crash_title">حفظ سجل الأعطال تلقائيًا في التنزيلات</string>
+    <string name="set_auto_save_crash_summary">عند حدوث عطل، يُحفظ السجل الحالي مباشرة في مجلد التنزيلات — دون الحاجة إلى البحث في أدوات المطوّرين لاحقًا</string>
+    <string name="set_accessibility_title">خدمة إمكانية الوصول</string>
+    <string name="set_accessibility_summary">مطلوبة لتشغيل خادم الوحدة الرئيسية بنقرة واحدة — انقر لفتح إعدادات النظام</string>
+    <string name="set_developer_tools_title">أدوات المطوّرين</string>
+    <string name="set_developer_tools_summary">تصدير السجلات، معاينة السيارة</string>
+
+    <!-- Head unit server launcher (accessibility) -->
+    <string name="set_hus_open_settings_failed">تعذّر فتح إعدادات Android Auto تلقائيًا — سيتم فتح معلومات التطبيق بدلًا من ذلك</string>
+    <string name="set_hus_version_tap_guide">للمرة الأولى فقط: في إعدادات Android Auto، مرّر إلى الأسفل وانقر على «الإصدار» 10 مرات لتفعيل وضع المطوّر، ثم انقر هنا مجددًا.</string>
+    <string name="set_hus_channel_name">Android Auto</string>
+    <string name="set_hus_notif_title">افتح Android Auto للاتصال</string>
+    <string name="set_hus_notif_text">انقر لفتح Android Auto على هاتفك، ثم انقر على بطاقة السيارة مجددًا</string>
+
+    <!-- Translation of values/strings.xml accessibility_service_description -->
+    <string name="accessibility_service_description">يتيح لـ X3Pro تشغيل وضع المطوّر «خادم الوحدة الرئيسية» (head unit server) في Android Auto بنقرة واحدة بدلًا من القيام بذلك يدويًا (الإعدادات ← انقر على الإصدار 10 مرات ← ⋮ ← Start head unit server).</string>
+    <string name="set_advanced_title">متقدم</string>
+    <string name="set_advanced_summary">الفيديو، الصوت، Android Auto، الاتصال، التحديثات وتصحيح الأخطاء</string>
+    <string name="set_advanced_unlocked">تم تفعيل الإعدادات المتقدمة</string>
+    <string name="set_direct_video_title">فيديو مباشر (تجريبي)</string>
+    <string name="set_direct_video_summary">يرسل فيديو Android Auto مباشرة إلى السيارة بدون فك ترميزه وإعادة ترميزه: تأخير أقل وصورة أوضح. يملأ شاشة السيارة (لا تنطبق إعدادات الملاءمة/الملء والدقة). لا يظهر شريط الرجوع/الرئيسية داخل Android Auto: استخدم زر الرئيسية في السيارة. أوقفه إذا ظهرت صورة سوداء أو مشوهة.</string>
+    <string name="set_show_weather_title">عرض الأحوال الجوية</string>
+    <string name="set_show_weather_summary">إظهار بطاقة الطقس في الشاشة الرئيسية للسيارة</string>
+    <string name="set_show_speed_title">عرض عداد السرعة</string>
+    <string name="set_show_speed_summary">إظهار عداد السرعة المباشر عبر GPS في الشاشة الرئيسية</string>
+    <string name="set_auto_night_dim_title">تعتيم ليلي تلقائي</string>
+    <string name="set_auto_night_dim_summary">تخفيف إضاءة شاشة السيارة تلقائياً بين 19:00 و06:00</string>
+    <string name="set_reset_cards_title">إعادة ضبط مواقع البطاقات</string>
+    <string name="set_reset_cards_summary">إرجاع الساعة والسرعة والصلاة والدعاء إلى أماكنها الافتراضية</string>
+    <string name="set_reset_cards_done">تمت إعادة ضبط مواقع البطاقات</string>
+    <string name="set_cat_car_tiles">تطبيقات شاشة السيارة</string>
+    <string name="set_tile_youtube">YouTube</string>
+    <string name="set_tile_youtube_kids">YouTube Kids</string>
+    <string name="set_tile_cvt">عداد CVT (ليفان)</string>
+    <string name="set_tile_maps">خرائط Google</string>
+    <string name="set_tile_drama_live">دراما لايف</string>
+    <string name="set_tile_radio">الراديو</string>
+    <string name="set_tile_quran">القرآن الكريم</string>
+    <string name="set_tile_prayer">مواقيت الصلاة</string>
+    <string name="set_show_dua_title">عرض شريط الأدعية</string>
+    <string name="set_show_dua_summary">إظهار شريط الدعاء المصغّر في الشاشة الرئيسية للسيارة</string>
+    <string name="set_speed_theme_title">ثيم عداد السرعة</string>
+    <string name="set_obd_device_title">جهاز فحص السيارة (OBD-II ELM327)</string>
+    <string name="set_obd_device_none">غير محدد — اضغط لاختيار قطعة البلوتوث المقترنة</string>
+    <string name="set_tire_psi_title">مرجع ضغط الإطارات</string>
+    <string name="set_tile_readings">القراءات (OBD-II)</string>
+    <string name="set_car_bt_title">بلوتوث السيارة (اتصال تلقائي)</string>
+    <string name="set_car_bt_none">أي بلوتوث سيارة مقترن</string>
+    <string name="set_gemini_key_title">مفتاح Gemini API</string>
+    <string name="set_gemini_key_none">غير محدد (اختياري للمساعد الصوتي الذكي)</string>
+    <string name="set_voice_mode_title">وضع المساعد الصوتي</string>
+    <string name="set_voice_mic_title">ميكروفون المساعد</string>
+    <string name="set_voice_followup_title">متابعة الاستماع بعد الرد</string>
+    <string name="set_voice_followup_summary">يعيد فتح الميكروفون تلقائياً بعد إجابة Gemini لأسئلة المتابعة</string>
+</resources>

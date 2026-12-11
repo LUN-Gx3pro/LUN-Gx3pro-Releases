@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Arabic: Cairo for every themed TextView / preference screen. -->
+    <style name="Theme.X3Pro" parent="Base.Theme.X3Pro">
+        <item name="android:fontFamily">@font/cairo</item>
+        <item name="fontFamily">@font/cairo</item>
+    </style>
+</resources>

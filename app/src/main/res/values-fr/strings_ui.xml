@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phone app UI strings (home, nearby cars, onboarding, service notifications, updates). -->
+<resources>
+    <!-- Home screen -->
+    <string name="ui_home_tagline">Android Auto pour les écrans CarbitLink</string>
+    <string name="ui_home_start_server">Démarrer le serveur de l\'unité principale</string>
+    <string name="ui_home_start_server_hint">Activez-le avant de vous connecter pour qu\'Android Auto puisse joindre la voiture.</string>
+    <string name="ui_home_section_connect">Connexion</string>
+    <string name="ui_home_connect_wireless">Connexion sans fil</string>
+    <string name="ui_home_connect_wireless_sub">Trouvez votre voiture via Wi‑Fi Direct, sans câble</string>
+    <string name="ui_home_cable_title">Ou branchez un câble</string>
+    <string name="ui_home_cable_sub">Android Auto s\'ouvre automatiquement dans la voiture.</string>
+    <string name="ui_home_section_tools">Configuration et outils</string>
+    <string name="ui_home_tool_setup">Liste de configuration</string>
+    <string name="ui_home_tool_diagnostics">Diagnostic de connexion</string>
+    <string name="ui_home_tool_settings">Paramètres</string>
+    <string name="ui_home_tool_updates">Rechercher des mises à jour</string>
+
+    <!-- Home status card -->
+    <string name="ui_status_your_car">votre voiture</string>
+    <string name="ui_status_searching">Recherche de %1$s</string>
+    <string name="ui_status_searching_sub">Laissez la voiture sur sa page de connexion téléphone</string>
+    <string name="ui_status_connecting">Connexion à %1$s</string>
+    <string name="ui_status_over_wifi_direct">Via Wi‑Fi Direct</string>
+    <string name="ui_status_reconnecting_to">Reconnexion à %1$s</string>
+    <string name="ui_status_link_dropped">La liaison a été coupée — nouvelle tentative</string>
+    <string name="ui_status_not_found">Impossible de trouver %1$s</string>
+    <string name="ui_status_not_found_sub">Vérifiez que l\'écran de la voiture est sur sa page de connexion téléphone</string>
+    <string name="ui_status_failed">Échec de la connexion</string>
+    <string name="ui_status_failed_sub">Touchez Connexion sans fil pour réessayer</string>
+    <string name="ui_status_wifi_off">Le Wi‑Fi est désactivé</string>
+    <string name="ui_status_wifi_off_sub">Activez le Wi‑Fi pour vous connecter sans fil</string>
+    <string name="ui_status_connected">Connecté</string>
+    <string name="ui_status_connected_wireless">%1$s · Sans fil</string>
+    <string name="ui_status_connected_usb">Android Auto est actif · USB</string>
+    <string name="ui_status_cable_attached">Câble branché</string>
+    <string name="ui_status_starting_session">Démarrage de la session…</string>
+    <string name="ui_status_reconnecting">Reconnexion…</string>
+    <string name="ui_status_attempt">Tentative %1$d</string>
+    <string name="ui_status_diagnostic">Diagnostic en cours</string>
+    <string name="ui_status_bytes">%1$d octets</string>
+    <string name="ui_status_not_connected">Non connecté</string>
+    <string name="ui_status_error_generic">Une erreur s\'est produite</string>
+    <string name="ui_status_disconnected_sub">Branchez le câble USB pour démarrer</string>
+    <string name="ui_home_or_connect_wifi">ou connectez-vous sans fil via Wi‑Fi</string>
+
+    <!-- Nearby cars (wireless picker) -->
+    <string name="ui_nearby_title">Connexion sans fil</string>
+    <string name="ui_nearby_hint_default">Laissez l\'écran de la voiture sur sa page de connexion téléphone.</string>
+    <string name="ui_nearby_hint_permission">La recherche Wi‑Fi nécessite l\'autorisation Appareils à proximité / Position.</string>
+    <string name="ui_nearby_hint_wifi_off">Activez le Wi‑Fi pour vous connecter sans fil.</string>
+    <string name="ui_nearby_connecting_to">Connexion à %1$s…</string>
+    <string name="ui_nearby_back">Retour</string>
+    <string name="ui_nearby_remembered">Voiture mémorisée · %1$s</string>
+    <string name="ui_nearby_saved">Enregistrée</string>
+
+    <!-- Main activity -->
+    <string name="ui_main_restarted_after_crash">Redémarré après un plantage : %1$s</string>
+
+    <!-- Onboarding -->
+    <string name="ui_onb_intro_body">Fait de votre téléphone le cerveau d\'un écran de voiture qui ne parle que le protocole CarbitLink. Branchez-le : votre téléphone recopie son écran ou lance une vraie session Android Auto directement sur l\'écran de la voiture.</string>
+    <string name="ui_onb_intro_mirror_title">Affichez l\'écran du téléphone dans la voiture, avec le tactile</string>
+    <string name="ui_onb_intro_mirror_detail">Rien à configurer — touchez la vignette Écran du téléphone une fois connecté.</string>
+    <string name="ui_onb_intro_aa_title">Ou lancez une vraie session Android Auto</string>
+    <string name="ui_onb_intro_aa_detail">Cartes, médias, voix — comme sur un vrai écran de voiture.</string>
+    <string name="ui_onb_intro_perms_title">Quelques autorisations d\'abord</string>
+    <string name="ui_onb_intro_perms_detail">Ensuite : accessibilité, batterie et notifications — voici exactement pourquoi.</string>
+    <string name="ui_onb_continue">Continuer</string>
+    <string name="ui_onb_checklist_title">Liste de configuration</string>
+    <string name="ui_onb_accessibility_title">Service d\'accessibilité</string>
+    <string name="ui_onb_accessibility_detail">Requis pour « Démarrer le serveur » en un clic</string>
+    <string name="ui_onb_open_settings">Ouvrir les paramètres</string>
+    <string name="ui_onb_battery_title">Optimisation de la batterie</string>
+    <string name="ui_onb_battery_detail">Sans cela, Android peut couper la liaison USB en arrière-plan</string>
+    <string name="ui_onb_request_exemption">Demander l\'exemption</string>
+    <string name="ui_onb_notifications_title">Notifications</string>
+    <string name="ui_onb_notifications_detail">Nécessaire pour afficher l\'état de la connexion pendant la conduite</string>
+
+    <!-- USB link foreground service -->
+    <string name="ui_svc_no_usb_permission">Pas d\'autorisation pour l\'accessoire USB</string>
+    <string name="ui_svc_capture_title">Afficher l\'écran du téléphone dans la voiture</string>
+    <string name="ui_svc_capture_text">Touchez pour autoriser la recopie d\'écran</string>
+    <string name="ui_svc_channel_usb_link">Liaison USB</string>
+    <string name="ui_svc_status_disconnected">Déconnecté</string>
+    <string name="ui_svc_status_attached">USB branché</string>
+    <string name="ui_svc_status_sniffing">Analyseur de diagnostic actif (%1$d octets)</string>
+    <string name="ui_svc_status_streaming">Diffusion en cours</string>
+    <string name="ui_svc_status_reconnecting">Reconnexion (tentative %1$d)…</string>
+    <string name="ui_svc_status_error">Erreur : %1$s</string>
+    <string name="ui_svc_status_error_unknown">inconnue</string>
+    <string name="ui_svc_stop">Arrêter</string>
+
+    <!-- Update checker -->
+    <string name="ui_update_check_failed">Échec de la recherche de mise à jour : %1$s</string>
+    <string name="ui_update_latest_dev">Vous avez déjà la dernière version dev</string>
+    <string name="ui_update_latest_release">Vous avez déjà la dernière version</string>
+    <string name="ui_update_available">Mise à jour disponible : v%1$s</string>
+    <string name="ui_update_dev_updated">Version dev mise à jour (%1$s)</string>
+    <string name="ui_update_download_prompt">Télécharger et installer maintenant ?</string>
+    <string name="ui_update_no_apk">Aucun APK joint à cette version — ouverture de sa page GitHub.</string>
+    <string name="ui_update_download">Télécharger</string>
+    <string name="ui_update_later">Plus tard</string>
+    <string name="ui_update_downloading">Téléchargement de la mise à jour X3Pro</string>
+    <string name="ui_update_download_failed">Échec du téléchargement de la mise à jour</string>
+    <string name="ui_update_channel_name">Mises à jour de l\'application</string>
+    <string name="ui_update_tap_to_install">Touchez pour télécharger et installer</string>
+    <string name="ui_onb_hyperos_title">Protection arrière-plan HyperOS / MIUI</string>
+    <string name="ui_onb_hyperos_detail">Sur Xiaomi/Redmi, activez le démarrage automatique et réglez l\'économiseur de batterie sur « Aucune restriction ».</string>
+    <string name="ui_onb_oem_title">Protection arrière-plan</string>
+    <string name="ui_onb_oem_detail">Réglez la batterie sur « Sans restriction » pour garder la connexion active écran verrouillé.</string>
+    <string name="ui_home_tool_preview">Aperçu écran voiture</string>
+    <string name="ui_chip_wifi">Wi-Fi</string>
+    <string name="ui_chip_bt">Bluetooth</string>
+    <string name="ui_chip_gps">GPS</string>
+    <string name="ui_chip_aa">Serveur AA</string>
+    <string name="ui_home_settings_sub">Aperçu écran voiture, assistant de configuration et réglages</string>
+    <string name="ui_home_tool_setup_wizard">Assistant de configuration</string>
+    <string name="set_car_preview_summary">Aperçu de l’écran voiture sur votre téléphone</string>
+    <string name="set_car_header_title">Nom en haut de l’écran voiture</string>
+    <string name="set_car_header_summary">Titre intégré affiché en haut au centre de l’écran</string>
+</resources>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phone app UI strings (home, nearby cars, onboarding, service notifications, updates). -->
+<resources>
+    <!-- First-launch free-app / anti-scam notice. Intentionally Arabic in every locale. -->
+    <string name="ui_free_notice_title" translatable="false">⚠️ تنبيه مهم</string>
+    <string name="ui_free_notice_body" translatable="false">هذا التطبيق مجاني تمامًا.\n\nإذا قمت بشرائه فقد تعرّضت للاحتيال، اطلب استرداد أموالك من البائع.</string>
+    <string name="ui_free_notice_ok" translatable="false">فهمت</string>
+
+    <!-- Home screen -->
+    <string name="ui_home_tagline">Android Auto for CarbitLink head units</string>
+    <string name="ui_home_start_server">Start head unit server</string>
+    <string name="ui_home_start_server_hint">Turn this on before connecting, so Android Auto can reach the car.</string>
+    <string name="ui_home_section_connect">Connect</string>
+    <string name="ui_home_connect_wireless">Connect wirelessly</string>
+    <string name="ui_home_connect_wireless_sub">Find your car over Wi‑Fi Direct — no cable</string>
+    <string name="ui_home_cable_title">Or plug in with a cable</string>
+    <string name="ui_home_cable_sub">Android Auto opens on the car automatically.</string>
+    <string name="ui_home_section_tools">Set up &amp; tools</string>
+    <string name="ui_home_tool_setup">Setup checklist</string>
+    <string name="ui_home_tool_diagnostics">Connection diagnostics</string>
+    <string name="ui_home_tool_settings">Settings</string>
+    <string name="ui_home_tool_updates">Check for updates</string>
+
+    <!-- Home status card -->
+    <string name="ui_status_your_car">your car</string>
+    <string name="ui_status_searching">Searching for %1$s</string>
+    <string name="ui_status_searching_sub">Keep the car on its phone‑link page</string>
+    <string name="ui_status_connecting">Connecting to %1$s</string>
+    <string name="ui_status_over_wifi_direct">Over Wi‑Fi Direct</string>
+    <string name="ui_status_reconnecting_to">Reconnecting to %1$s</string>
+    <string name="ui_status_link_dropped">The link dropped — retrying</string>
+    <string name="ui_status_not_found">Couldn\'t find %1$s</string>
+    <string name="ui_status_not_found_sub">Make sure the car screen is on its phone‑link page</string>
+    <string name="ui_status_failed">Connection failed</string>
+    <string name="ui_status_failed_sub">Tap Connect wirelessly to try again</string>
+    <string name="ui_status_wifi_off">Wi‑Fi is off</string>
+    <string name="ui_status_wifi_off_sub">Turn on Wi‑Fi to connect wirelessly</string>
+    <string name="ui_status_connected">Connected</string>
+    <string name="ui_status_connected_wireless">%1$s · Wireless</string>
+    <string name="ui_status_connected_usb">Android Auto is running · USB</string>
+    <string name="ui_status_cable_attached">Cable attached</string>
+    <string name="ui_status_starting_session">Starting the session…</string>
+    <string name="ui_status_reconnecting">Reconnecting…</string>
+    <string name="ui_status_attempt">Attempt %1$d</string>
+    <string name="ui_status_diagnostic">Diagnostic running</string>
+    <string name="ui_status_bytes">%1$d bytes</string>
+    <string name="ui_status_not_connected">Not connected</string>
+    <string name="ui_status_error_generic">Something went wrong</string>
+    <string name="ui_status_disconnected_sub">Plug in the USB cable to start</string>
+    <string name="ui_home_or_connect_wifi">or connect wirelessly via Wi‑Fi</string>
+
+    <!-- Nearby cars (wireless picker) -->
+    <string name="ui_nearby_title">Connect wirelessly</string>
+    <string name="ui_nearby_hint_default">Keep the car screen on its phone‑link page.</string>
+    <string name="ui_nearby_hint_permission">Wi‑Fi scanning needs the Nearby devices / Location permission.</string>
+    <string name="ui_nearby_hint_wifi_off">Turn Wi‑Fi on to connect wirelessly.</string>
+    <string name="ui_nearby_connecting_to">Connecting to %1$s…</string>
+    <string name="ui_nearby_back">Back</string>
+    <string name="ui_nearby_remembered">Remembered car · %1$s</string>
+    <string name="ui_nearby_saved">Saved</string>
+
+    <!-- Main activity -->
+    <string name="ui_main_restarted_after_crash">Restarted after a crash: %1$s</string>
+
+    <!-- Onboarding -->
+    <string name="ui_onb_intro_body">Turns your phone into the brain for a car head unit that only speaks the CarbitLink protocol. Plug in, and your phone mirrors itself or hosts a real Android Auto session straight to the car\'s screen.</string>
+    <string name="ui_onb_intro_mirror_title">Mirror your phone\'s screen to the car, with touch</string>
+    <string name="ui_onb_intro_mirror_detail">Nothing to set up — tap the Phone screen tile once connected.</string>
+    <string name="ui_onb_intro_aa_title">Or run a real Android Auto session</string>
+    <string name="ui_onb_intro_aa_detail">Maps, media, voice — same as a real head unit would show.</string>
+    <string name="ui_onb_intro_perms_title">A couple of permissions needed first</string>
+    <string name="ui_onb_intro_perms_detail">Next: accessibility, battery, and notifications — here\'s exactly why.</string>
+    <string name="ui_onb_continue">Continue</string>
+    <string name="ui_onb_checklist_title">Setup checklist</string>
+    <string name="ui_onb_accessibility_title">Accessibility service</string>
+    <string name="ui_onb_accessibility_detail">Required for one-click \'Start head unit server\'</string>
+    <string name="ui_onb_open_settings">Open settings</string>
+    <string name="ui_onb_battery_title">Battery optimization</string>
+    <string name="ui_onb_battery_detail">Without this, Android may kill the USB link in the background</string>
+    <string name="ui_onb_request_exemption">Request exemption</string>
+    <string name="ui_onb_notifications_title">Notifications</string>
+    <string name="ui_onb_notifications_detail">Needed to show live connection status while driving</string>
+
+    <!-- USB link foreground service -->
+    <string name="ui_svc_no_usb_permission">No USB accessory permission</string>
+    <string name="ui_svc_capture_title">Show phone screen on the car</string>
+    <string name="ui_svc_capture_text">Tap to allow screen mirroring</string>
+    <string name="ui_svc_channel_usb_link">USB link</string>
+    <string name="ui_svc_status_disconnected">Disconnected</string>
+    <string name="ui_svc_status_attached">USB attached</string>
+    <string name="ui_svc_status_sniffing">Diagnostic sniffer running (%1$d bytes)</string>
+    <string name="ui_svc_status_streaming">Streaming</string>
+    <string name="ui_svc_status_reconnecting">Reconnecting (attempt %1$d)…</string>
+    <string name="ui_svc_status_error">Error: %1$s</string>
+    <string name="ui_svc_status_error_unknown">unknown</string>
+    <string name="ui_svc_stop">Stop</string>
+
+    <!-- Update checker -->
+    <string name="ui_update_check_failed">Update check failed: %1$s</string>
+    <string name="ui_update_latest_dev">Already on the latest dev build</string>
+    <string name="ui_update_latest_release">Already on the latest release</string>
+    <string name="ui_update_available">Update available: v%1$s</string>
+    <string name="ui_update_dev_updated">Dev build updated (%1$s)</string>
+    <string name="ui_update_download_prompt">Download and install now?</string>
+    <string name="ui_update_no_apk">No APK attached to this release — opening its GitHub page instead.</string>
+    <string name="ui_update_download">Download</string>
+    <string name="ui_update_later">Later</string>
+    <string name="ui_update_downloading">Downloading X3Pro update</string>
+    <string name="ui_update_download_failed">Update download failed</string>
+    <string name="ui_update_channel_name">App updates</string>
+    <string name="ui_update_tap_to_install">Tap to download and install</string>
+    <string name="ui_onb_hyperos_title">HyperOS / MIUI background protection</string>
+    <string name="ui_onb_hyperos_detail">On Xiaomi/Redmi devices, enable Autostart and set Battery saver to "No restrictions" so the car link stays alive when the screen locks.</string>
+    <string name="ui_onb_oem_title">Background battery protection</string>
+    <string name="ui_onb_oem_detail">Set battery usage to Unrestricted / Don\'t optimize so the car connection stays active when the phone locks.</string>
+    <string name="ui_home_tool_preview">Preview car screen</string>
+    <string name="ui_chip_wifi">Wi-Fi</string>
+    <string name="ui_chip_bt">Bluetooth</string>
+    <string name="ui_chip_gps">GPS</string>
+    <string name="ui_chip_aa">AA Server</string>
+    <string name="ui_home_settings_sub">Car preview, setup wizard &amp; preferences</string>
+    <string name="ui_home_tool_setup_wizard">Setup wizard</string>
+    <string name="set_car_preview_summary">Preview the car screen directly on your phone</string>
+    <string name="set_car_header_title">Car screen header name</string>
+    <string name="set_car_header_summary">Blended title shown at top-center of car screen</string>
+</resources>

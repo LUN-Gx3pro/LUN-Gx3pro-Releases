@@ -1,0 +1,473 @@
+package app.x3pro.settings
+
+import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.net.Uri
+import android.os.Bundle
+import android.provider.Settings
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.preference.Preference
+import androidx.preference.PreferenceFragmentCompat
+import app.x3pro.R
+import app.x3pro.video.CarHomePresentation
+
+class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStartScreenCallback {
+    companion object {
+        /** Advanced settings stay hidden until unlocked by tapping the home status 30 times. */
+        private const val PREF_ADVANCED_UNLOCKED = "advanced_unlocked"
+        fun isAdvancedUnlocked(context: android.content.Context) =
+            androidx.preference.PreferenceManager.getDefaultSharedPreferences(context).getBoolean(PREF_ADVANCED_UNLOCKED, false)
+        fun setAdvancedUnlocked(context: android.content.Context) =
+            androidx.preference.PreferenceManager.getDefaultSharedPreferences(context).edit().putBoolean(PREF_ADVANCED_UNLOCKED, true).apply()
+    }
+
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(app.x3pro.i18n.AppLanguage.wrap(newBase))
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) {
+            supportFragmentManager
+                .beginTransaction()
+                .replace(android.R.id.content, RootPreferenceFragment())
+                .commit()
+        }
+    }
+
+    /** Opens a nested <PreferenceScreen> (e.g. "Advanced") as its own page, with Back returning to the main list. */
+    override fun onPreferenceStartScreen(caller: PreferenceFragmentCompat, pref: androidx.preference.PreferenceScreen): Boolean {
+        val fragment = RootPreferenceFragment().apply {
+            arguments = Bundle().apply { putString(PreferenceFragmentCompat.ARG_PREFERENCE_ROOT, pref.key) }
+        }
+        supportFragmentManager.beginTransaction()
+            .replace(android.R.id.content, fragment)
+            .addToBackStack(pref.key)
+            .commit()
+        return true
+    }
+
+    class RootPreferenceFragment : PreferenceFragmentCompat() {
+
+        // AA has no mid-session resolution/DPI renegotiation (confirmed --
+        // see claude/roadmap.md): the only way a changed setting here takes
+        // effect on an already-running AA session is a full reconnect,
+        // which CarSession arms app.x3pro.aa.AaReconnectBus to do.
+        private val videoSettingKeys = setOf(
+            "car_orientation", "video_resolution_mode", "video_resolution_custom_width",
+            "video_resolution_custom_height", "video_frame_rate", "video_dpi_auto", "video_dpi_manual",
+            "aa_auto_crop", "video_downscale_720p", "aa_direct_video",
+        )
+        private val prefsListener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            // The car-side settings screen already did this; the phone settings never applied these live.
+            when (key) {
+                "wake_word_enabled", "voice_mic_source" ->
+                    if (app.x3pro.video.VoiceOverlayController.hasSession())
+                        app.x3pro.video.VoiceOverlayController.refreshWakeWordState(requireContext().applicationContext)
+                "show_voice_dock", "show_voice_text" -> app.x3pro.video.VoiceOverlayController.refreshDock()
+            }
+            if (key in videoSettingKeys) {
+                updateDpiSummary()
+                val reconnect = app.x3pro.aa.AaReconnectBus.onVideoSettingsChanged
+                if (reconnect != null) {
+                    Toast.makeText(requireContext(), R.string.set_toast_reconnecting, Toast.LENGTH_SHORT).show()
+                    reconnect()
+                }
+            }
+        }
+
+        override fun onResume() {
+            super.onResume()
+            updateYouTubeSummary()
+            updatePrayerSummary()
+            preferenceManager.sharedPreferences?.registerOnSharedPreferenceChangeListener(prefsListener)
+        }
+
+        override fun onPause() {
+            preferenceManager.sharedPreferences?.unregisterOnSharedPreferenceChangeListener(prefsListener)
+            super.onPause()
+        }
+
+        private val pickBackground = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri == null) return@registerForActivityResult
+            val ctx = requireContext().applicationContext
+            Thread {
+                // Downscale so a 50 MP photo doesn't blow up memory on every car connect.
+                val ok = runCatching {
+                    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                    ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
+                    var sample = 1
+                    while (bounds.outWidth / sample > 2560 || bounds.outHeight / sample > 2560) sample *= 2
+                    val bmp = ctx.contentResolver.openInputStream(uri)?.use {
+                        BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample })
+                    } ?: error("decode failed")
+                    AppSettings.saveCustomWallpaper(ctx, bmp)
+                }.isSuccess
+                if (ok) CarHomePresentation.notifyBackgroundChanged()
+                activity?.runOnUiThread {
+                    Toast.makeText(ctx, if (ok) R.string.set_toast_background_set else R.string.set_toast_background_failed, Toast.LENGTH_SHORT).show()
+                    updateBackgroundSummary()
+                }
+            }.start()
+        }
+
+        override fun onViewCreated(view: android.view.View, savedInstanceState: Bundle?) {
+            super.onViewCreated(view, savedInstanceState)
+            // Rows are rounded cards (see X3Pro.PreferenceTheme); give them the
+            // checklist's 24dp page margins and drop the default dividers.
+            setDivider(null)
+            val d = resources.displayMetrics.density
+            listView.setPadding((24 * d).toInt(), (24 * d).toInt(), (24 * d).toInt(), (16 * d).toInt())
+            listView.clipToPadding = false
+        }
+
+        override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+            setPreferencesFromResource(app.x3pro.R.xml.root_preferences, rootKey)
+            findPreference<Preference>("advanced_group")?.isVisible = isAdvancedUnlocked(requireContext())
+            updateDpiSummary()
+
+            findPreference<androidx.preference.ListPreference>(app.x3pro.i18n.AppLanguage.PREF_KEY)?.apply {
+                value = app.x3pro.i18n.AppLanguage.current(requireContext())
+                setOnPreferenceChangeListener { _, newValue ->
+                    app.x3pro.i18n.AppLanguage.set(requireActivity(), newValue as String)
+                    true
+                }
+            }
+
+            // Tools that used to live on the home screen.
+            findPreference<Preference>("tool_start_server")?.setOnPreferenceClickListener {
+                app.x3pro.accessibility.HeadUnitServerLauncher.start(requireContext())
+                true
+            }
+            findPreference<Preference>("tool_car_preview")?.setOnPreferenceClickListener {
+                startActivity(Intent(requireContext(), app.x3pro.aa.AaPreviewActivity::class.java))
+                true
+            }
+            findPreference<Preference>("tool_setup")?.setOnPreferenceClickListener {
+                startActivity(Intent(requireContext(), app.x3pro.onboarding.OnboardingActivity::class.java))
+                true
+            }
+            findPreference<androidx.preference.EditTextPreference>("car_header_title")?.apply {
+                val cur = AppSettings.carHeaderTitle(requireContext())
+                summary = if (cur.isNotEmpty()) cur else getString(R.string.set_car_header_summary)
+                setOnPreferenceChangeListener { _, newValue ->
+                    val v = (newValue as? String)?.trim() ?: ""
+                    summary = if (v.isNotEmpty()) v else getString(R.string.set_car_header_summary)
+                    CarHomePresentation.notifyBackgroundChanged()
+                    true
+                }
+            }
+            findPreference<Preference>("tool_diagnostics")?.setOnPreferenceClickListener {
+                startActivity(Intent(requireContext(), app.x3pro.diagnostics.ConnectionDiagnosticsActivity::class.java))
+                true
+            }
+
+            findPreference<Preference>("accessibility_service_shortcut")?.setOnPreferenceClickListener {
+                val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+                startActivity(intent)
+                true
+            }
+
+            findPreference<Preference>("car_background")?.setOnPreferenceClickListener {
+                val ctx = requireContext()
+                val items = AppSettings.listWallpapers(ctx)
+                val activeId = AppSettings.activeWallpaper(ctx)
+                val labels = arrayOf("+ إضافة صورة جديدة من المعرض") + items.map {
+                    if (it.id == activeId) "✓ ${it.label}" else it.label
+                }.toTypedArray()
+                androidx.appcompat.app.AlertDialog.Builder(ctx)
+                    .setTitle(R.string.set_background_title)
+                    .setItems(labels) { _, which ->
+                        if (which == 0) {
+                            pickBackground.launch(arrayOf("image/*"))
+                        } else {
+                            val chosen = items[which - 1]
+                            AppSettings.setActiveWallpaper(ctx, chosen.id)
+                            CarHomePresentation.notifyBackgroundChanged()
+                            updateBackgroundSummary()
+                        }
+                    }
+                    .show()
+                true
+            }
+            findPreference<Preference>("obd_device")?.apply {
+                summary = AppSettings.obdName(requireContext()) ?: getString(app.x3pro.R.string.set_obd_device_none)
+                setOnPreferenceClickListener {
+                    showObdPickerDialog(this)
+                    true
+                }
+            }
+            findPreference<Preference>("gemini_api_key")?.apply {
+                val cur = AppSettings.geminiApiKey(requireContext())
+                summary = if (cur.isNotEmpty()) "••••••••" + cur.takeLast(4) else getString(app.x3pro.R.string.set_gemini_key_none)
+                setOnPreferenceClickListener {
+                    showGeminiKeyDialog(this)
+                    true
+                }
+            }
+            findPreference<Preference>("car_bt_device")?.apply {
+                summary = AppSettings.carBluetoothName(requireContext()) ?: getString(app.x3pro.R.string.set_car_bt_none)
+                setOnPreferenceClickListener {
+                    showCarBtPickerDialog(this)
+                    true
+                }
+            }
+            findPreference<Preference>("tire_psi")?.apply {
+                summary = AppSettings.tirePsi(requireContext())
+                setOnPreferenceClickListener {
+                    showTireDialog(this)
+                    true
+                }
+            }
+            findPreference<Preference>("reset_card_positions")?.setOnPreferenceClickListener {
+                val p = androidx.preference.PreferenceManager.getDefaultSharedPreferences(requireContext())
+                val ed = p.edit()
+                p.all.keys.filter { it.startsWith("drag_") }.forEach { ed.remove(it) }
+                ed.apply()
+                android.widget.Toast.makeText(requireContext(), app.x3pro.R.string.set_reset_cards_done, android.widget.Toast.LENGTH_SHORT).show()
+                true
+            }
+            findPreference<Preference>("car_background_reset")?.setOnPreferenceClickListener {
+                val ctx = requireContext()
+                val activeId = AppSettings.activeWallpaper(ctx)
+                if (!activeId.startsWith("asset:") && activeId != AppSettings.WALLPAPER_NONE) {
+                    AppSettings.deleteCustomWallpaper(ctx, activeId)
+                } else {
+                    AppSettings.setActiveWallpaper(ctx, AppSettings.WALLPAPER_NONE)
+                }
+                CarHomePresentation.notifyBackgroundChanged()
+                updateBackgroundSummary()
+                true
+            }
+            findPreference<Preference>("developer_tools")?.setOnPreferenceClickListener {
+                startActivity(Intent(requireContext(), app.x3pro.diagnostics.DeveloperToolsActivity::class.java))
+                true
+            }
+            findPreference<Preference>("notification_access")?.setOnPreferenceClickListener {
+                startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+                true
+            }
+            findPreference<Preference>("car_profiles")?.setOnPreferenceClickListener {
+                showCarProfilesDialog()
+                true
+            }
+            findPreference<Preference>("prayer_location")?.setOnPreferenceClickListener {
+                startActivity(Intent(requireContext(), PrayerLocationActivity::class.java))
+                true
+            }
+            findPreference<androidx.preference.ListPreference>("prayer_method")?.apply {
+                entries = app.x3pro.prayer.PrayerMethods.entryLabels(requireContext())
+                entryValues = app.x3pro.prayer.PrayerMethods.entryValues
+                if (value == null) value = "mwl"
+            }
+            findPreference<Preference>("youtube_sign_in")?.setOnPreferenceClickListener {
+                startActivity(Intent(requireContext(), YouTubeAccountActivity::class.java))
+                true
+            }
+            findPreference<Preference>("youtube_sign_out")?.setOnPreferenceClickListener {
+                YouTubeAccountActivity.signOut {
+                    if (!isAdded) return@signOut
+                    Toast.makeText(requireContext(), R.string.set_toast_youtube_signed_out, Toast.LENGTH_SHORT).show()
+                    updateYouTubeSummary()
+                }
+                true
+            }
+            findPreference<Preference>("check_for_updates_now")?.setOnPreferenceClickListener {
+                app.x3pro.update.UpdateChecker.checkNow(requireContext(), manual = true)
+                true
+            }
+            updateBackgroundSummary()
+        }
+
+        private fun showCarProfilesDialog() {
+            val context = requireContext()
+            val profiles = CarProfiles.listProfiles(context)
+            val items = (profiles + getString(R.string.set_profiles_save_current)).toTypedArray()
+            android.app.AlertDialog.Builder(context)
+                .setTitle(R.string.set_car_profiles_title)
+                .setItems(items) { _, index ->
+                    if (index == profiles.size) {
+                        promptSaveProfile()
+                    } else {
+                        showProfileActionsDialog(profiles[index])
+                    }
+                }
+                .setNegativeButton(R.string.set_close, null)
+                .show()
+        }
+
+        private fun promptSaveProfile() {
+            val context = requireContext()
+            val input = android.widget.EditText(context).apply { setHint(R.string.set_profiles_name_hint) }
+            android.app.AlertDialog.Builder(context)
+                .setTitle(R.string.set_profiles_save_title)
+                .setView(input)
+                .setPositiveButton(R.string.set_save) { _, _ ->
+                    val name = input.text.toString().trim()
+                    if (name.isNotEmpty()) {
+                        CarProfiles.saveProfile(context, name)
+                        Toast.makeText(context, context.getString(R.string.set_profile_saved, name), Toast.LENGTH_SHORT).show()
+                    }
+                }
+                .setNegativeButton(R.string.set_cancel, null)
+                .show()
+        }
+
+        private fun showProfileActionsDialog(name: String) {
+            val context = requireContext()
+            android.app.AlertDialog.Builder(context)
+                .setTitle(name)
+                .setItems(arrayOf(getString(R.string.set_profile_load), getString(R.string.set_profile_delete))) { _, which ->
+                    if (which == 0) {
+                        CarProfiles.loadProfile(context, name)
+                        Toast.makeText(context, context.getString(R.string.set_profile_loaded, name), Toast.LENGTH_SHORT).show()
+                    } else {
+                        CarProfiles.deleteProfile(context, name)
+                        Toast.makeText(context, context.getString(R.string.set_profile_deleted, name), Toast.LENGTH_SHORT).show()
+                    }
+                }
+                .setNegativeButton(R.string.set_cancel, null)
+                .show()
+        }
+
+        private fun updatePrayerSummary() {
+            val city = app.x3pro.prayer.PrayerPrefs.city(requireContext())
+            findPreference<Preference>("prayer_location")?.summary =
+                if (city != null) getString(R.string.set_prayer_location_summary_city, city.name, city.country)
+                else getString(R.string.set_prayer_location_summary_none)
+            findPreference<androidx.preference.ListPreference>("prayer_method")?.summary =
+                app.x3pro.prayer.PrayerMethods.label(requireContext(), app.x3pro.prayer.PrayerPrefs.method(requireContext()))
+        }
+
+        private fun updateYouTubeSummary() {
+            val signedIn = YouTubeAccountActivity.isSignedIn()
+            findPreference<Preference>("youtube_sign_in")?.apply {
+                title = getString(if (signedIn) R.string.set_youtube_signed_in_title else R.string.set_youtube_sign_in_title)
+                summary = getString(if (signedIn) R.string.set_youtube_signed_in_summary
+                    else R.string.set_youtube_sign_in_summary)
+            }
+            findPreference<Preference>("youtube_sign_out")?.isVisible = signedIn
+        }
+
+        private fun updateBackgroundSummary() {
+            val ctx = requireContext()
+            val activeId = AppSettings.activeWallpaper(ctx)
+            val set = activeId != AppSettings.WALLPAPER_NONE
+            val activeLabel = AppSettings.listWallpapers(ctx).firstOrNull { it.id == activeId }?.label
+            findPreference<Preference>("car_background")?.summary =
+                if (set && activeLabel != null) activeLabel else getString(R.string.set_background_summary)
+            findPreference<Preference>("car_background_reset")?.isVisible = set
+        }
+
+        /**
+         * Shows the actual computed density value so the owner can see what's
+         * really being sent while calibrating manually -- empirically (not
+         * the simple dp=px*density/160 model originally assumed), a HIGHER
+         * declared density makes AA's UI look SMALLER on a real car screen,
+         * confirmed from live testing. No confirmed correct target value
+         * yet, so this doesn't change the formula, just makes the current
+         * number visible instead of hidden.
+         */
+
+        @android.annotation.SuppressLint("MissingPermission")
+        private fun showObdPickerDialog(pref: Preference) {
+            val ctx = requireContext()
+            if (android.os.Build.VERSION.SDK_INT >= 31 &&
+                ctx.checkSelfPermission(android.Manifest.permission.BLUETOOTH_CONNECT) != android.content.pm.PackageManager.PERMISSION_GRANTED
+            ) {
+                requestPermissions(arrayOf(android.Manifest.permission.BLUETOOTH_CONNECT), 44)
+                return
+            }
+            val adapter = ctx.getSystemService(android.bluetooth.BluetoothManager::class.java)?.adapter
+            val bonded = adapter?.bondedDevices?.toList().orEmpty()
+            val names = (listOf(getString(app.x3pro.R.string.set_obd_device_none)) + bonded.map { "${it.name ?: "BT"} (${it.address})" }).toTypedArray()
+            androidx.appcompat.app.AlertDialog.Builder(ctx)
+                .setTitle(app.x3pro.R.string.set_obd_device_title)
+                .setItems(names) { _, which ->
+                    if (which == 0) {
+                        AppSettings.setObdDevice(ctx, null, null)
+                        pref.summary = getString(app.x3pro.R.string.set_obd_device_none)
+                    } else {
+                        val dev = bonded[which - 1]
+                        AppSettings.setObdDevice(ctx, dev.name ?: dev.address, dev.address)
+                        pref.summary = dev.name ?: dev.address
+                    }
+                }
+                .show()
+        }
+
+        @android.annotation.SuppressLint("MissingPermission")
+        private fun showCarBtPickerDialog(pref: Preference) {
+            val ctx = requireContext()
+            if (android.os.Build.VERSION.SDK_INT >= 31 &&
+                ctx.checkSelfPermission(android.Manifest.permission.BLUETOOTH_CONNECT) != android.content.pm.PackageManager.PERMISSION_GRANTED
+            ) {
+                requestPermissions(arrayOf(android.Manifest.permission.BLUETOOTH_CONNECT), 45)
+                return
+            }
+            val adapter = ctx.getSystemService(android.bluetooth.BluetoothManager::class.java)?.adapter
+            val bonded = adapter?.bondedDevices?.toList().orEmpty()
+            val names = (listOf(getString(app.x3pro.R.string.set_car_bt_none)) + bonded.map { "${it.name ?: "BT"} (${it.address})" }).toTypedArray()
+            androidx.appcompat.app.AlertDialog.Builder(ctx)
+                .setTitle(app.x3pro.R.string.set_car_bt_title)
+                .setItems(names) { _, which ->
+                    if (which == 0) {
+                        AppSettings.setCarBluetoothDevice(ctx, null, null)
+                        pref.summary = getString(app.x3pro.R.string.set_car_bt_none)
+                    } else {
+                        val dev = bonded[which - 1]
+                        AppSettings.setCarBluetoothDevice(ctx, dev.name ?: dev.address, dev.address)
+                        pref.summary = dev.name ?: dev.address
+                    }
+                }
+                .show()
+        }
+
+        private fun showGeminiKeyDialog(pref: Preference) {
+            val ctx = requireContext()
+            val input = android.widget.EditText(ctx).apply {
+                hint = "AIza..."
+                setText(AppSettings.geminiApiKey(ctx))
+            }
+            androidx.appcompat.app.AlertDialog.Builder(ctx)
+                .setTitle(app.x3pro.R.string.set_gemini_key_title)
+                .setView(input)
+                .setPositiveButton(android.R.string.ok) { _, _ ->
+                    val k = input.text.toString().trim()
+                    AppSettings.setGeminiApiKey(ctx, k)
+                    pref.summary = if (k.isNotEmpty()) "••••••••" + k.takeLast(4) else getString(app.x3pro.R.string.set_gemini_key_none)
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
+
+        private fun showTireDialog(pref: Preference) {
+            val ctx = requireContext()
+            val input = android.widget.EditText(ctx).apply {
+                setText(AppSettings.tirePsi(ctx))
+            }
+            androidx.appcompat.app.AlertDialog.Builder(ctx)
+                .setTitle(app.x3pro.R.string.set_tire_psi_title)
+                .setView(input)
+                .setPositiveButton(android.R.string.ok) { _, _ ->
+                    val v = input.text.toString().trim().ifEmpty { "2.3 / 2.3 · 2.3 / 2.3 BAR" }
+                    AppSettings.setTirePsi(ctx, v)
+                    pref.summary = v
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
+
+        private fun updateDpiSummary() {
+            val context = requireContext()
+            val config = app.x3pro.aa.AaServiceDiscovery.configFromSettings(context)
+            findPreference<androidx.preference.SwitchPreferenceCompat>("video_dpi_auto")?.summary =
+                getString(R.string.set_dpi_auto_summary_current, config.density)
+            findPreference<Preference>("video_dpi_manual")?.summary =
+                getString(R.string.set_dpi_manual_summary_current, config.density)
+        }
+    }
+}

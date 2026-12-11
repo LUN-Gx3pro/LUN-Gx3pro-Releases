@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phone app UI strings (home, nearby cars, onboarding, service notifications, updates). -->
+<resources>
+    <!-- Home screen -->
+    <string name="ui_home_tagline">Android Auto لشاشات سيارات CarbitLink</string>
+    <string name="ui_home_start_server">تشغيل خادم الشاشة</string>
+    <string name="ui_home_start_server_hint">فعّله قبل الاتصال ليتمكن Android Auto من الوصول إلى السيارة.</string>
+    <string name="ui_home_section_connect">الاتصال</string>
+    <string name="ui_home_connect_wireless">اتصال لاسلكي</string>
+    <string name="ui_home_connect_wireless_sub">اعثر على سيارتك عبر Wi‑Fi Direct دون كابل</string>
+    <string name="ui_home_cable_title">أو صِل الهاتف بكابل</string>
+    <string name="ui_home_cable_sub">يفتح Android Auto على شاشة السيارة تلقائيًا.</string>
+    <string name="ui_home_section_tools">الإعداد والأدوات</string>
+    <string name="ui_home_tool_setup">قائمة الإعداد</string>
+    <string name="ui_home_tool_diagnostics">تشخيص الاتصال</string>
+    <string name="ui_home_tool_settings">الإعدادات</string>
+    <string name="ui_home_tool_updates">التحقق من التحديثات</string>
+
+    <!-- Home status card -->
+    <string name="ui_status_your_car">سيارتك</string>
+    <string name="ui_status_searching">جارٍ البحث عن %1$s</string>
+    <string name="ui_status_searching_sub">أبقِ السيارة على صفحة ربط الهاتف</string>
+    <string name="ui_status_connecting">جارٍ الاتصال بـ %1$s</string>
+    <string name="ui_status_over_wifi_direct">عبر Wi‑Fi Direct</string>
+    <string name="ui_status_reconnecting_to">جارٍ إعادة الاتصال بـ %1$s</string>
+    <string name="ui_status_link_dropped">انقطع الاتصال — جارٍ إعادة المحاولة</string>
+    <string name="ui_status_not_found">تعذّر العثور على %1$s</string>
+    <string name="ui_status_not_found_sub">تأكد أن شاشة السيارة على صفحة ربط الهاتف</string>
+    <string name="ui_status_failed">فشل الاتصال</string>
+    <string name="ui_status_failed_sub">اضغط «اتصال لاسلكي» للمحاولة مجددًا</string>
+    <string name="ui_status_wifi_off">Wi‑Fi متوقف</string>
+    <string name="ui_status_wifi_off_sub">شغّل Wi‑Fi للاتصال لاسلكيًا</string>
+    <string name="ui_status_connected">متصل</string>
+    <string name="ui_status_connected_wireless">%1$s · لاسلكي</string>
+    <string name="ui_status_connected_usb">Android Auto يعمل · USB</string>
+    <string name="ui_status_cable_attached">الكابل موصول</string>
+    <string name="ui_status_starting_session">جارٍ بدء الجلسة…</string>
+    <string name="ui_status_reconnecting">جارٍ إعادة الاتصال…</string>
+    <string name="ui_status_attempt">المحاولة %1$d</string>
+    <string name="ui_status_diagnostic">التشخيص قيد التشغيل</string>
+    <string name="ui_status_bytes">%1$d بايت</string>
+    <string name="ui_status_not_connected">غير متصل</string>
+    <string name="ui_status_error_generic">حدث خطأ ما</string>
+    <string name="ui_status_disconnected_sub">صِل كابل USB بالسيارة للبدء</string>
+    <string name="ui_home_or_connect_wifi">أو اتصل لاسلكيًا عبر Wi‑Fi</string>
+
+    <!-- Nearby cars (wireless picker) -->
+    <string name="ui_nearby_title">اتصال لاسلكي</string>
+    <string name="ui_nearby_hint_default">أبقِ شاشة السيارة على صفحة ربط الهاتف.</string>
+    <string name="ui_nearby_hint_permission">يتطلب البحث عبر Wi‑Fi إذن الأجهزة المجاورة / الموقع.</string>
+    <string name="ui_nearby_hint_wifi_off">شغّل Wi‑Fi للاتصال لاسلكيًا.</string>
+    <string name="ui_nearby_connecting_to">جارٍ الاتصال بـ %1$s…</string>
+    <string name="ui_nearby_back">رجوع</string>
+    <string name="ui_nearby_remembered">سيارة محفوظة · %1$s</string>
+    <string name="ui_nearby_saved">محفوظة</string>
+
+    <!-- Main activity -->
+    <string name="ui_main_restarted_after_crash">أُعيد التشغيل بعد تعطّل: %1$s</string>
+
+    <!-- Onboarding -->
+    <string name="ui_onb_intro_body">يحوّل هاتفك إلى عقل لشاشة سيارة لا تفهم إلا بروتوكول CarbitLink. صِل الهاتف، فيعرض شاشته على السيارة أو يشغّل جلسة Android Auto حقيقية مباشرة على شاشتها.</string>
+    <string name="ui_onb_intro_mirror_title">اعرض شاشة هاتفك على السيارة مع دعم اللمس</string>
+    <string name="ui_onb_intro_mirror_detail">لا شيء لإعداده — اضغط مربع «شاشة الهاتف» بعد الاتصال.</string>
+    <string name="ui_onb_intro_aa_title">أو شغّل جلسة Android Auto حقيقية</string>
+    <string name="ui_onb_intro_aa_detail">الخرائط والوسائط والأوامر الصوتية — تمامًا كما تعرضها شاشة سيارة أصلية.</string>
+    <string name="ui_onb_intro_perms_title">بعض الأذونات مطلوبة أولًا</string>
+    <string name="ui_onb_intro_perms_detail">التالي: إمكانية الوصول والبطارية والإشعارات — وإليك السبب بالضبط.</string>
+    <string name="ui_onb_continue">متابعة</string>
+    <string name="ui_onb_checklist_title">قائمة الإعداد</string>
+    <string name="ui_onb_accessibility_title">خدمة إمكانية الوصول</string>
+    <string name="ui_onb_accessibility_detail">مطلوبة لتشغيل «خادم الشاشة» بضغطة واحدة</string>
+    <string name="ui_onb_open_settings">فتح الإعدادات</string>
+    <string name="ui_onb_battery_title">تحسين البطارية</string>
+    <string name="ui_onb_battery_detail">بدون ذلك قد يوقف Android اتصال USB في الخلفية</string>
+    <string name="ui_onb_request_exemption">طلب الاستثناء</string>
+    <string name="ui_onb_notifications_title">الإشعارات</string>
+    <string name="ui_onb_notifications_detail">لازمة لعرض حالة الاتصال أثناء القيادة</string>
+
+    <!-- USB link foreground service -->
+    <string name="ui_svc_no_usb_permission">لا يوجد إذن لملحق USB</string>
+    <string name="ui_svc_capture_title">اعرض شاشة الهاتف على السيارة</string>
+    <string name="ui_svc_capture_text">اضغط للسماح بعرض الشاشة</string>
+    <string name="ui_svc_channel_usb_link">اتصال USB</string>
+    <string name="ui_svc_status_disconnected">غير متصل</string>
+    <string name="ui_svc_status_attached">USB موصول</string>
+    <string name="ui_svc_status_sniffing">أداة التشخيص تعمل (%1$d بايت)</string>
+    <string name="ui_svc_status_streaming">البث جارٍ</string>
+    <string name="ui_svc_status_reconnecting">جارٍ إعادة الاتصال (المحاولة %1$d)…</string>
+    <string name="ui_svc_status_error">خطأ: %1$s</string>
+    <string name="ui_svc_status_error_unknown">غير معروف</string>
+    <string name="ui_svc_stop">إيقاف</string>
+
+    <!-- Update checker -->
+    <string name="ui_update_check_failed">فشل التحقق من التحديث: %1$s</string>
+    <string name="ui_update_latest_dev">لديك أحدث إصدار تجريبي</string>
+    <string name="ui_update_latest_release">لديك أحدث إصدار</string>
+    <string name="ui_update_available">تحديث متاح: v%1$s</string>
+    <string name="ui_update_dev_updated">تم تحديث الإصدار التجريبي (%1$s)</string>
+    <string name="ui_update_download_prompt">تنزيل التحديث وتثبيته الآن؟</string>
+    <string name="ui_update_no_apk">لا يوجد ملف APK في هذا الإصدار — سيتم فتح صفحته على GitHub بدلًا من ذلك.</string>
+    <string name="ui_update_download">تنزيل</string>
+    <string name="ui_update_later">لاحقًا</string>
+    <string name="ui_update_downloading">جارٍ تنزيل تحديث X3Pro</string>
+    <string name="ui_update_download_failed">فشل تنزيل التحديث</string>
+    <string name="ui_update_channel_name">تحديثات التطبيق</string>
+    <string name="ui_update_tap_to_install">اضغط للتنزيل والتثبيت</string>
+    <string name="ui_onb_hyperos_title">حماية الخلفية في HyperOS / MIUI</string>
+    <string name="ui_onb_hyperos_detail">على هواتف Xiaomi/Redmi، فعّل التشغيل التلقائي (Autostart) واضبط موفر البطارية على «بلا قيود» كي لا ينقطع الربط عند قفل الشاشة.</string>
+    <string name="ui_onb_oem_title">حماية الاتصال في الخلفية</string>
+    <string name="ui_onb_oem_detail">اضبط استخدام البطارية على «بلا قيود / غير مقيد» حتى لا ينقطع الربط بالسيارة عند قفل الهاتف.</string>
+    <string name="ui_home_tool_preview">معاينة شاشة السيارة</string>
+    <string name="ui_chip_wifi">واي فاي</string>
+    <string name="ui_chip_bt">بلوتوث</string>
+    <string name="ui_chip_gps">GPS</string>
+    <string name="ui_chip_aa">خادم AA</string>
+    <string name="ui_home_settings_sub">معاينة شاشة السيارة، معالج الإعداد، وتخصيص المظهر</string>
+    <string name="ui_home_tool_setup_wizard">إعادة تشغيل معالج الإعداد</string>
+    <string name="set_car_preview_summary">معاينة شاشة السيارة مباشرة من الهاتف</string>
+    <string name="set_car_header_title">اسم شاشة السيارة (أعلى المنتصف)</string>
+    <string name="set_car_header_summary">اسم مدمج يظهر في أعلى منتصف شاشة السيارة</string>
+</resources>
