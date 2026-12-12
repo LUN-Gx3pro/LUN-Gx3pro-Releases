@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text shown on the car screen (and its on-phone preview). Keep it short: read at a glance while driving. -->
+<resources>
+    <!-- Home tiles (brand names such as Android Auto and YouTube stay in code, untranslated) -->
+    <string name="car_tile_phone_screen">Phone screen</string>
+    <string name="car_tile_radio">Radio</string>
+    <string name="car_tile_prayer">Prayer</string>
+
+    <!-- Home screen -->
+    <string name="car_home_next_prayer">Next prayer</string>
+    <string name="car_home_all_times">All times  ›</string>
+    <string name="car_home_prayer_times">Prayer times</string>
+    <string name="car_home_not_set">Not set</string>
+    <string name="car_home_now_playing">Now playing</string>
+    <string name="car_home_paused">Paused</string>
+    <string name="car_home_battery">Battery %1$d%%</string>
+    <!-- java.time / TextClock date pattern for the home clock and the prayer screen -->
+    <string name="car_date_pattern">EEEE, d MMMM yyyy</string>
+
+    <!-- Prayer -->
+    <string name="car_prayer_fajr">Fajr</string>
+    <string name="car_prayer_sunrise">Sunrise</string>
+    <string name="car_prayer_dhuhr">Dhuhr</string>
+    <string name="car_prayer_asr">Asr</string>
+    <string name="car_prayer_maghrib">Maghrib</string>
+    <string name="car_prayer_isha">Isha</string>
+    <string name="car_prayer_set_city_hint">Set your city in the phone app:\nSettings → Prayer</string>
+    <string name="car_prayer_next">Next: %1$s  ·  %2$s</string>
+    <string name="car_countdown_hm">in %1$dh %2$dm</string>
+    <string name="car_countdown_m">in %1$dm</string>
+    <string name="car_hijri_date">%1$d %2$s %3$d AH</string>
+    <string-array name="car_hijri_months">
+        <item>Muharram</item>
+        <item>Safar</item>
+        <item>Rabiʿ I</item>
+        <item>Rabiʿ II</item>
+        <item>Jumada I</item>
+        <item>Jumada II</item>
+        <item>Rajab</item>
+        <item>Shaʿban</item>
+        <item>Ramadan</item>
+        <item>Shawwal</item>
+        <item>Dhuʾl-Qaʿda</item>
+        <item>Dhuʾl-Hijja</item>
+    </string-array>
+
+    <!-- Shared list / player controls -->
+    <string name="car_back">‹  Back</string>
+    <string name="car_channels">☰  Channels</string>
+    <string name="car_close">✕  Close</string>
+    <string name="car_stop">■  Stop</string>
+    <string name="car_loading">Loading %1$s…</string>
+    <string name="car_load_failed">Couldn\'t load %1$s. %2$s</string>
+    <string name="car_what_channels">channels</string>
+    <string name="car_what_categories">categories</string>
+    <string name="car_what_subcategories">sub-categories</string>
+    <string name="car_what_movie_categories">movie categories</string>
+    <string name="car_what_series_categories">series categories</string>
+    <string name="car_no_channels_in">No channels in %1$s.</string>
+
+    <!-- Radio -->
+    <string name="car_radio_title">Internet Radio</string>
+    <string name="car_radio_loading_countries">Loading countries…</string>
+    <string name="car_radio_load_countries_failed">Couldn\'t load countries. %1$s</string>
+    <string name="car_radio_loading_stations">Loading %1$s stations…</string>
+    <string name="car_radio_load_stations_failed">Couldn\'t load stations. %1$s</string>
+    <string name="car_radio_no_stations">No stations found for %1$s.</string>
+    <plurals name="car_radio_station_count">
+        <item quantity="one">%1$d station</item>
+        <item quantity="other">%1$d stations</item>
+    </plurals>
+
+    <!-- On-screen keyboard -->
+    <string name="car_kb_space">space</string>
+    <string name="car_kb_search">Search ⏎</string>
+
+    <!-- Weather (WMO codes) -->
+    <string name="car_weather_clear">Clear</string>
+    <string name="car_weather_partly_cloudy">Partly cloudy</string>
+    <string name="car_weather_cloudy">Cloudy</string>
+    <string name="car_weather_fog">Fog</string>
+    <string name="car_weather_drizzle">Drizzle</string>
+    <string name="car_weather_rain">Rain</string>
+    <string name="car_weather_snow">Snow</string>
+    <string name="car_weather_thunderstorm">Thunderstorm</string>
+
+    <!-- Status line on the car home screen -->
+    <string name="car_status_connected">Connected</string>
+    <string name="car_status_aa_running">AA: already running</string>
+    <string name="car_status_aa_checking">AA: checking head unit server…</string>
+    <string name="car_status_aa_starting">AA: starting head unit server…</string>
+    <string name="car_status_aa_start_manually">AA: start the head unit server on your phone</string>
+    <string name="car_status_allow_capture">Tap \"Start now\" on your phone to allow screen mirroring</string>
+
+    <!-- On-phone car preview -->
+    <string name="car_preview_mirror_unavailable">Phone-screen mirroring only does something with a real car plugged in -- nothing to preview here</string>
+    <string name="car_preview_back_home">Back to car home</string>
+    <!-- Weather card on the car home screen -->
+    <string name="car_weather_title">Weather</string>
+    <string name="car_weather_now">Now</string>
+    <string name="car_weather_feels">Feels like %1$d°</string>
+    <string name="car_weather_high_low">High %1$d° · Low %2$d°</string>
+    <string name="car_weather_wind">Wind %1$d km/h</string>
+    <string name="car_weather_humidity">Humidity %1$d%%</string>
+    <string name="car_weather_unavailable">No weather yet</string>
+    <string name="car_weather_unavailable_hint">Needs location and internet</string>
+
+    <!-- Quran -->
+    <string name="car_tile_quran">Quran</string>
+    <string name="car_quran_title">The Holy Quran</string>
+    <string name="car_quran_favorites">Favorites</string>
+    <string name="car_quran_favorites_hint">Tap ☆ on any surah or reciter to add it here</string>
+    <string name="car_quran_tab_featured">Famous</string>
+    <string name="car_quran_tab_all">All reciters</string>
+    <string name="car_quran_makki">Meccan</string>
+    <string name="car_quran_madani">Medinan</string>
+    <string name="car_quran_now_playing">Now reciting</string>
+    <string name="car_quran_paused">Paused</string>
+    <string name="car_quran_continue">Continue listening</string>
+    <string name="car_quran_buffering">Loading…</string>
+    <string name="car_quran_choose">Choose a reciter, then a surah</string>
+    <string name="car_quran_play_error">Couldn\'t play this surah. Check the internet connection.</string>
+    <plurals name="car_quran_ayahs">
+        <item quantity="one">%1$d ayah</item>
+        <item quantity="other">%1$d ayahs</item>
+    </plurals>
+    <plurals name="car_quran_surahs">
+        <item quantity="one">%1$d surah</item>
+        <item quantity="other">%1$d surahs</item>
+    </plurals>
+    <plurals name="car_quran_recitations">
+        <item quantity="one">%1$d recitation</item>
+        <item quantity="other">%1$d recitations</item>
+    </plurals>
+    <plurals name="car_quran_reciters">
+        <item quantity="one">%1$d reciter</item>
+        <item quantity="other">%1$d reciters</item>
+    </plurals>
+    <string name="car_tile_maps">Google Maps</string>
+    <string name="car_tile_drama_live">Drama Live</string>
+    <string name="car_tile_readings">Readings</string>
+    <string name="car_readings_header">Readings · OBD-II</string>
+    <string name="car_readings_obd_connected">OBD-II Connected</string>
+    <string name="car_readings_obd_connecting">Connecting OBD-II…</string>
+    <string name="car_readings_obd_gps_only">GPS Mode (No OBD)</string>
+    <string name="car_readings_coolant">Coolant Temp</string>
+    <string name="car_readings_battery">Battery Voltage</string>
+    <string name="car_readings_load">Engine Load</string>
+    <string name="car_readings_tires">Tires (FL/FR · RL/RR)</string>
+    <string name="car_readings_dtc_title">Fault Status</string>
+    <string name="car_readings_dtc_ok">No Faults · Check Engine OK</string>
+    <string name="car_readings_scan_dtc">Scan</string>
+    <string name="car_readings_clear_dtc">Clear</string>
+    <string name="car_tile_settings">Settings</string>
+    <string name="car_tile_assistant">Gemini</string>
+</resources>

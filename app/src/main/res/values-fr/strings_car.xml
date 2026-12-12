@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Car-screen text (French). Short and glanceable while driving. -->
+<resources>
+    <!-- Home tiles -->
+    <string name="car_tile_phone_screen">Écran du téléphone</string>
+    <string name="car_tile_radio">Radio</string>
+    <string name="car_tile_prayer">Prière</string>
+
+    <!-- Home screen -->
+    <string name="car_home_next_prayer">Prochaine prière</string>
+    <string name="car_home_all_times">Tous les horaires  ›</string>
+    <string name="car_home_prayer_times">Horaires de prière</string>
+    <string name="car_home_not_set">Non défini</string>
+    <string name="car_home_now_playing">En cours de lecture</string>
+    <string name="car_home_paused">En pause</string>
+    <string name="car_home_battery">Batterie %1$d %%</string>
+    <string name="car_date_pattern">EEEE d MMMM yyyy</string>
+
+    <!-- Prayer -->
+    <string name="car_prayer_fajr">Fajr</string>
+    <string name="car_prayer_sunrise">Chourouk</string>
+    <string name="car_prayer_dhuhr">Dohr</string>
+    <string name="car_prayer_asr">Asr</string>
+    <string name="car_prayer_maghrib">Maghreb</string>
+    <string name="car_prayer_isha">Icha</string>
+    <string name="car_prayer_set_city_hint">Choisissez votre ville dans l\'appli du téléphone :\nParamètres → Prière</string>
+    <string name="car_prayer_next">Prochaine : %1$s  ·  %2$s</string>
+    <string name="car_countdown_hm">dans %1$d h %2$d min</string>
+    <string name="car_countdown_m">dans %1$d min</string>
+    <string name="car_hijri_date">%1$d %2$s %3$d H</string>
+    <string-array name="car_hijri_months">
+        <item>Mouharram</item>
+        <item>Safar</item>
+        <item>Rabia al-awal</item>
+        <item>Rabia ath-thani</item>
+        <item>Joumada al-oula</item>
+        <item>Joumada ath-thania</item>
+        <item>Rajab</item>
+        <item>Chaabane</item>
+        <item>Ramadan</item>
+        <item>Chawwal</item>
+        <item>Dhou al-qi\'da</item>
+        <item>Dhou al-hijja</item>
+    </string-array>
+
+    <!-- Shared list / player controls -->
+    <string name="car_back">‹  Retour</string>
+    <string name="car_channels">☰  Chaînes</string>
+    <string name="car_close">✕  Fermer</string>
+    <string name="car_stop">■  Arrêter</string>
+    <string name="car_loading">Chargement : %1$s…</string>
+    <string name="car_load_failed">Impossible de charger %1$s. %2$s</string>
+    <string name="car_what_channels">chaînes</string>
+    <string name="car_what_categories">catégories</string>
+    <string name="car_what_subcategories">sous-catégories</string>
+    <string name="car_what_movie_categories">catégories de films</string>
+    <string name="car_what_series_categories">catégories de séries</string>
+    <string name="car_no_channels_in">Aucune chaîne dans %1$s.</string>
+
+    <!-- Radio -->
+    <string name="car_radio_title">Radio Internet</string>
+    <string name="car_radio_loading_countries">Chargement des pays…</string>
+    <string name="car_radio_load_countries_failed">Impossible de charger les pays. %1$s</string>
+    <string name="car_radio_loading_stations">Chargement des stations (%1$s)…</string>
+    <string name="car_radio_load_stations_failed">Impossible de charger les stations. %1$s</string>
+    <string name="car_radio_no_stations">Aucune station trouvée pour %1$s.</string>
+    <plurals name="car_radio_station_count">
+        <item quantity="one">%1$d station</item>
+        <item quantity="many">%1$d stations</item>
+        <item quantity="other">%1$d stations</item>
+    </plurals>
+
+    <!-- On-screen keyboard -->
+    <string name="car_kb_space">espace</string>
+    <string name="car_kb_search">Rechercher ⏎</string>
+
+    <!-- Weather -->
+    <string name="car_weather_clear">Dégagé</string>
+    <string name="car_weather_partly_cloudy">Partiellement nuageux</string>
+    <string name="car_weather_cloudy">Nuageux</string>
+    <string name="car_weather_fog">Brouillard</string>
+    <string name="car_weather_drizzle">Bruine</string>
+    <string name="car_weather_rain">Pluie</string>
+    <string name="car_weather_snow">Neige</string>
+    <string name="car_weather_thunderstorm">Orage</string>
+
+    <!-- Status line -->
+    <string name="car_status_connected">Connecté</string>
+    <string name="car_status_aa_running">AA : déjà en cours</string>
+    <string name="car_status_aa_checking">AA : vérification du serveur de l\'unité principale…</string>
+    <string name="car_status_aa_starting">AA : démarrage du serveur de l\'unité principale…</string>
+    <string name="car_status_aa_start_manually">AA : démarrez le serveur de l\'unité principale sur votre téléphone</string>
+    <string name="car_status_allow_capture">Appuyez sur « Commencer » sur votre téléphone pour autoriser la recopie de l\'écran</string>
+
+    <!-- On-phone car preview -->
+    <string name="car_preview_mirror_unavailable">La recopie de l\'écran du téléphone ne fonctionne qu\'avec une vraie voiture branchée – rien à prévisualiser ici</string>
+    <string name="car_preview_back_home">Retour à l\'accueil voiture</string>
+    <!-- Weather card on the car home screen -->
+    <string name="car_weather_title">Météo</string>
+    <string name="car_weather_now">Maintenant</string>
+    <string name="car_weather_feels">Ressenti %1$d°</string>
+    <string name="car_weather_high_low">Max %1$d° · Min %2$d°</string>
+    <string name="car_weather_wind">Vent %1$d km/h</string>
+    <string name="car_weather_humidity">Humidité %1$d %%</string>
+    <string name="car_weather_unavailable">Météo indisponible</string>
+    <string name="car_weather_unavailable_hint">Nécessite la localisation et Internet</string>
+
+    <!-- Coran -->
+    <string name="car_tile_quran">Coran</string>
+    <string name="car_quran_title">Le Saint Coran</string>
+    <string name="car_quran_favorites">Favoris</string>
+    <string name="car_quran_favorites_hint">Touchez ☆ sur une sourate ou un récitant pour l\'ajouter ici</string>
+    <string name="car_quran_tab_featured">Célèbres</string>
+    <string name="car_quran_tab_all">Tous les récitateurs</string>
+    <string name="car_quran_makki">Mecquoise</string>
+    <string name="car_quran_madani">Médinoise</string>
+    <string name="car_quran_now_playing">Récitation en cours</string>
+    <string name="car_quran_paused">En pause</string>
+    <string name="car_quran_continue">Reprendre l\'écoute</string>
+    <string name="car_quran_buffering">Chargement…</string>
+    <string name="car_quran_choose">Choisissez un récitateur, puis une sourate</string>
+    <string name="car_quran_play_error">Impossible de lire cette sourate. Vérifiez la connexion internet.</string>
+    <plurals name="car_quran_ayahs">
+        <item quantity="one">%1$d verset</item>
+        <item quantity="many">%1$d versets</item>
+        <item quantity="other">%1$d versets</item>
+    </plurals>
+    <plurals name="car_quran_surahs">
+        <item quantity="one">%1$d sourate</item>
+        <item quantity="many">%1$d sourates</item>
+        <item quantity="other">%1$d sourates</item>
+    </plurals>
+    <plurals name="car_quran_recitations">
+        <item quantity="one">%1$d récitation</item>
+        <item quantity="many">%1$d récitations</item>
+        <item quantity="other">%1$d récitations</item>
+    </plurals>
+    <plurals name="car_quran_reciters">
+        <item quantity="one">%1$d récitateur</item>
+        <item quantity="many">%1$d récitateurs</item>
+        <item quantity="other">%1$d récitateurs</item>
+    </plurals>
+    <string name="car_tile_maps">Google Maps</string>
+    <string name="car_tile_drama_live">Drama Live</string>
+    <string name="car_tile_readings">Lectures</string>
+    <string name="car_readings_header">Lectures · OBD-II</string>
+    <string name="car_readings_obd_connected">OBD-II Connecté</string>
+    <string name="car_readings_obd_connecting">Connexion OBD-II…</string>
+    <string name="car_readings_obd_gps_only">Mode GPS (Sans OBD)</string>
+    <string name="car_readings_coolant">Temp. Moteur</string>
+    <string name="car_readings_battery">Batterie</string>
+    <string name="car_readings_load">Charge Moteur</string>
+    <string name="car_readings_tires">Pneus (AVG/AVD · ARG/ARD)</string>
+    <string name="car_readings_dtc_title">Codes Défaut</string>
+    <string name="car_readings_dtc_ok">Aucun défaut · OK</string>
+    <string name="car_readings_scan_dtc">Analyser</string>
+    <string name="car_readings_clear_dtc">Effacer</string>
+    <string name="car_tile_settings">Paramètres</string>
+    <string name="car_tile_assistant">Assistant Gemini</string>
+</resources>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Material-family parent is required: SettingsActivity extends
+      AppCompatActivity, which throws IllegalStateException at runtime if the
+      app theme isn't a Theme.AppCompat (or Theme.MaterialComponents, which
+      extends it) descendant. The app previously had no android:theme at all,
+      so it fell back to the platform's default theme -> that crash.
+    -->
+    <style name="Base.Theme.X3Pro" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/x3pro_primary</item>
+        <item name="colorPrimaryDark">@color/x3pro_primary_dark</item>
+        <item name="colorAccent">@color/x3pro_primary</item>
+        <item name="android:windowBackground">@color/x3pro_background</item>
+        <item name="android:textColorPrimary">@color/x3pro_text_primary</item>
+        <item name="android:textColorSecondary">@color/x3pro_text_secondary</item>
+        <item name="preferenceTheme">@style/X3Pro.PreferenceTheme</item>
+    </style>
+
+    <!-- Settings rows as rounded cards, matching the setup checklist (OnboardingActivity). -->
+    <style name="X3Pro.PreferenceTheme" parent="PreferenceThemeOverlay">
+        <item name="preferenceStyle">@style/X3Pro.Preference</item>
+        <item name="preferenceScreenStyle">@style/X3Pro.Preference.Screen</item>
+        <item name="preferenceCategoryStyle">@style/X3Pro.Preference.Category</item>
+        <item name="switchPreferenceCompatStyle">@style/X3Pro.Preference.Switch</item>
+        <item name="dialogPreferenceStyle">@style/X3Pro.Preference.Dialog</item>
+        <item name="editTextPreferenceStyle">@style/X3Pro.Preference.EditText</item>
+    </style>
+
+    <style name="X3Pro.Preference" parent="Preference.Material">
+        <item name="android:layout">@layout/pref_card</item>
+        <item name="iconSpaceReserved">false</item>
+    </style>
+    <style name="X3Pro.Preference.Screen" parent="Preference.PreferenceScreen.Material">
+        <item name="android:layout">@layout/pref_card</item>
+        <item name="iconSpaceReserved">false</item>
+    </style>
+    <style name="X3Pro.Preference.Category" parent="Preference.Category.Material">
+        <item name="android:layout">@layout/pref_category</item>
+        <item name="iconSpaceReserved">false</item>
+    </style>
+    <style name="X3Pro.Preference.Switch" parent="Preference.SwitchPreferenceCompat.Material">
+        <item name="android:layout">@layout/pref_card</item>
+        <item name="iconSpaceReserved">false</item>
+    </style>
+    <style name="X3Pro.Preference.Dialog" parent="Preference.DialogPreference.Material">
+        <item name="android:layout">@layout/pref_card</item>
+        <item name="iconSpaceReserved">false</item>
+    </style>
+    <style name="X3Pro.Preference.EditText" parent="Preference.DialogPreference.EditTextPreference.Material">
+        <item name="android:layout">@layout/pref_card</item>
+        <item name="iconSpaceReserved">false</item>
+    </style>
+
+    <style name="Theme.X3Pro" parent="Base.Theme.X3Pro" />
+</resources>

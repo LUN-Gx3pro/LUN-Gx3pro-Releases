@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Car-screen text (Arabic). Short and glanceable while driving. -->
+<resources>
+    <!-- Home tiles -->
+    <string name="car_tile_phone_screen">شاشة الهاتف</string>
+    <string name="car_tile_radio">الراديو</string>
+    <string name="car_tile_prayer">الصلاة</string>
+
+    <!-- Home screen -->
+    <string name="car_home_next_prayer">الصلاة القادمة</string>
+    <string name="car_home_all_times">كل المواقيت  ›</string>
+    <string name="car_home_prayer_times">مواقيت الصلاة</string>
+    <string name="car_home_not_set">غير محدد</string>
+    <string name="car_home_now_playing">قيد التشغيل</string>
+    <string name="car_home_paused">متوقف مؤقتاً</string>
+    <string name="car_home_battery">البطارية %1$d%%</string>
+    <string name="car_date_pattern">EEEE، d MMMM yyyy</string>
+
+    <!-- Prayer -->
+    <string name="car_prayer_fajr">الفجر</string>
+    <string name="car_prayer_sunrise">الشروق</string>
+    <string name="car_prayer_dhuhr">الظهر</string>
+    <string name="car_prayer_asr">العصر</string>
+    <string name="car_prayer_maghrib">المغرب</string>
+    <string name="car_prayer_isha">العشاء</string>
+    <string name="car_prayer_set_city_hint">حدّد مدينتك في تطبيق الهاتف:\nالإعدادات ← الصلاة</string>
+    <string name="car_prayer_next">التالية: %1$s  ·  %2$s</string>
+    <string name="car_countdown_hm">بعد %1$d سا %2$d د</string>
+    <string name="car_countdown_m">بعد %1$d د</string>
+    <string name="car_hijri_date">%1$d %2$s %3$d هـ</string>
+    <string-array name="car_hijri_months">
+        <item>محرم</item>
+        <item>صفر</item>
+        <item>ربيع الأول</item>
+        <item>ربيع الآخر</item>
+        <item>جمادى الأولى</item>
+        <item>جمادى الآخرة</item>
+        <item>رجب</item>
+        <item>شعبان</item>
+        <item>رمضان</item>
+        <item>شوال</item>
+        <item>ذو القعدة</item>
+        <item>ذو الحجة</item>
+    </string-array>
+
+    <!-- Shared list / player controls -->
+    <string name="car_back">‹  رجوع</string>
+    <string name="car_channels">☰  القنوات</string>
+    <string name="car_close">✕  إغلاق</string>
+    <string name="car_stop">■  إيقاف</string>
+    <string name="car_loading">جارٍ تحميل %1$s…</string>
+    <string name="car_load_failed">تعذّر تحميل %1$s. %2$s</string>
+    <string name="car_what_channels">القنوات</string>
+    <string name="car_what_categories">الفئات</string>
+    <string name="car_what_subcategories">الفئات الفرعية</string>
+    <string name="car_what_movie_categories">فئات الأفلام</string>
+    <string name="car_what_series_categories">فئات المسلسلات</string>
+    <string name="car_no_channels_in">لا توجد قنوات في %1$s.</string>
+
+    <!-- Radio -->
+    <string name="car_radio_title">راديو الإنترنت</string>
+    <string name="car_radio_loading_countries">جارٍ تحميل الدول…</string>
+    <string name="car_radio_load_countries_failed">تعذّر تحميل الدول. %1$s</string>
+    <string name="car_radio_loading_stations">جارٍ تحميل محطات %1$s…</string>
+    <string name="car_radio_load_stations_failed">تعذّر تحميل المحطات. %1$s</string>
+    <string name="car_radio_no_stations">لا توجد محطات في %1$s.</string>
+    <plurals name="car_radio_station_count">
+        <item quantity="zero">لا محطات</item>
+        <item quantity="one">محطة واحدة</item>
+        <item quantity="two">محطتان</item>
+        <item quantity="few">%1$d محطات</item>
+        <item quantity="many">%1$d محطة</item>
+        <item quantity="other">%1$d محطة</item>
+    </plurals>
+
+    <!-- On-screen keyboard -->
+    <string name="car_kb_space">مسافة</string>
+    <string name="car_kb_search">بحث ⏎</string>
+
+    <!-- Weather -->
+    <string name="car_weather_clear">صحو</string>
+    <string name="car_weather_partly_cloudy">غائم جزئياً</string>
+    <string name="car_weather_cloudy">غائم</string>
+    <string name="car_weather_fog">ضباب</string>
+    <string name="car_weather_drizzle">رذاذ</string>
+    <string name="car_weather_rain">مطر</string>
+    <string name="car_weather_snow">ثلج</string>
+    <string name="car_weather_thunderstorm">عاصفة رعدية</string>
+
+    <!-- Status line (Arabic first so the line reads right-to-left) -->
+    <string name="car_status_connected">متصل</string>
+    <string name="car_status_aa_running">يعمل Android Auto بالفعل</string>
+    <string name="car_status_aa_checking">جارٍ التحقق من خادم الوحدة الرئيسية (AA)…</string>
+    <string name="car_status_aa_starting">جارٍ تشغيل خادم الوحدة الرئيسية (AA)…</string>
+    <string name="car_status_aa_start_manually">شغّل خادم الوحدة الرئيسية في Android Auto على هاتفك</string>
+    <string name="car_status_allow_capture">اضغط «البدء الآن» على هاتفك للسماح بعرض الشاشة</string>
+
+    <!-- On-phone car preview -->
+    <string name="car_preview_mirror_unavailable">عرض شاشة الهاتف يعمل فقط مع سيارة موصولة فعلياً – لا شيء للمعاينة هنا</string>
+    <string name="car_preview_back_home">العودة إلى واجهة السيارة</string>
+    <!-- Weather card on the car home screen -->
+    <string name="car_weather_title">الطقس</string>
+    <string name="car_weather_now">الآن</string>
+    <string name="car_weather_feels">الإحساس %1$d°</string>
+    <string name="car_weather_high_low">العظمى %1$d° · الصغرى %2$d°</string>
+    <string name="car_weather_wind">الرياح %1$d كم/س</string>
+    <string name="car_weather_humidity">الرطوبة %1$d%%</string>
+    <string name="car_weather_unavailable">الطقس غير متاح</string>
+    <string name="car_weather_unavailable_hint">يتطلب الموقع والإنترنت</string>
+
+    <!-- القرآن -->
+    <string name="car_tile_quran">القرآن</string>
+    <string name="car_quran_title">القرآن الكريم</string>
+    <string name="car_quran_favorites">المفضلة</string>
+    <string name="car_quran_favorites_hint">اضغط ☆ على أي سورة أو قارئ لإضافته هنا</string>
+    <string name="car_quran_tab_featured">أشهر القراء</string>
+    <string name="car_quran_tab_all">جميع القراء</string>
+    <string name="car_quran_makki">مكية</string>
+    <string name="car_quran_madani">مدنية</string>
+    <string name="car_quran_now_playing">يُتلى الآن</string>
+    <string name="car_quran_paused">متوقف مؤقتًا</string>
+    <string name="car_quran_continue">تابع الاستماع</string>
+    <string name="car_quran_buffering">جارٍ التحميل…</string>
+    <string name="car_quran_choose">اختر القارئ ثم السورة</string>
+    <string name="car_quran_play_error">تعذّر تشغيل السورة. تحقّق من الاتصال بالإنترنت.</string>
+    <plurals name="car_quran_ayahs">
+        <item quantity="zero">%1$d آية</item>
+        <item quantity="one">آية واحدة</item>
+        <item quantity="two">آيتان</item>
+        <item quantity="few">%1$d آيات</item>
+        <item quantity="many">%1$d آية</item>
+        <item quantity="other">%1$d آية</item>
+    </plurals>
+    <plurals name="car_quran_surahs">
+        <item quantity="zero">%1$d سورة</item>
+        <item quantity="one">سورة واحدة</item>
+        <item quantity="two">سورتان</item>
+        <item quantity="few">%1$d سور</item>
+        <item quantity="many">%1$d سورة</item>
+        <item quantity="other">%1$d سورة</item>
+    </plurals>
+    <plurals name="car_quran_recitations">
+        <item quantity="zero">%1$d رواية</item>
+        <item quantity="one">رواية واحدة</item>
+        <item quantity="two">روايتان</item>
+        <item quantity="few">%1$d روايات</item>
+        <item quantity="many">%1$d رواية</item>
+        <item quantity="other">%1$d رواية</item>
+    </plurals>
+    <plurals name="car_quran_reciters">
+        <item quantity="zero">%1$d قارئ</item>
+        <item quantity="one">قارئ واحد</item>
+        <item quantity="two">قارئان</item>
+        <item quantity="few">%1$d قرّاء</item>
+        <item quantity="many">%1$d قارئًا</item>
+        <item quantity="other">%1$d قارئ</item>
+    </plurals>
+    <string name="car_tile_maps">خرائط Google</string>
+    <string name="car_tile_drama_live">دراما لايف</string>
+    <string name="car_tile_readings">القراءات</string>
+    <string name="car_readings_header">القراءات · OBD-II</string>
+    <string name="car_readings_obd_connected">OBD-II متصل</string>
+    <string name="car_readings_obd_connecting">جارٍ الاتصال بـ OBD-II…</string>
+    <string name="car_readings_obd_gps_only">وضع GPS (بدون OBD)</string>
+    <string name="car_readings_coolant">حرارة المحرك</string>
+    <string name="car_readings_battery">جهد البطارية</string>
+    <string name="car_readings_load">حمل المحرك</string>
+    <string name="car_readings_tires">حالة الإطارات</string>
+    <string name="car_readings_dtc_title">حالة الأعطال</string>
+    <string name="car_readings_dtc_ok">لا توجد أعطال · المحرك سليم</string>
+    <string name="car_readings_scan_dtc">فحص</string>
+    <string name="car_readings_clear_dtc">مسح</string>
+    <string name="car_tile_settings">الإعدادات</string>
+    <string name="car_tile_assistant">مساعد Gemini</string>
+</resources>
