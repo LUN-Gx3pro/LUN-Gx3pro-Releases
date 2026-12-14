@@ -37,7 +37,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -95,13 +94,40 @@ class NearbyCarsActivity : ComponentActivity() {
         ) needed += android.Manifest.permission.NEARBY_WIFI_DEVICES
         if (checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) != android.content.pm.PackageManager.PERMISSION_GRANTED)
             needed += android.Manifest.permission.ACCESS_FINE_LOCATION
-        if (needed.isEmpty()) startScan() else requestPermissions(needed.toTypedArray(), 42)
+        if (needed.isEmpty()) {
+            startScan()
+        } else if (needed.any { shouldShowRequestPermissionRationale(it) }) {
+            android.app.AlertDialog.Builder(this)
+                .setTitle("أذونات البحث اللاسلكي")
+                .setMessage("يحتاج التطبيق إلى إذن الأجهزة القريبة والموقع للبحث عن سيارتك عبر Wi-Fi Direct.")
+                .setPositiveButton(android.R.string.ok) { _, _ -> requestPermissions(needed.toTypedArray(), 42) }
+                .setNegativeButton(android.R.string.cancel) { _, _ -> hint = getString(R.string.ui_nearby_hint_permission) }
+                .show()
+        } else {
+            requestPermissions(needed.toTypedArray(), 42)
+        }
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (grantResults.any { it == android.content.pm.PackageManager.PERMISSION_GRANTED }) startScan()
-        else hint = getString(R.string.ui_nearby_hint_permission)
+        if (grantResults.any { it == android.content.pm.PackageManager.PERMISSION_GRANTED }) {
+            startScan()
+        } else {
+            hint = getString(R.string.ui_nearby_hint_permission)
+            val permanentlyDenied = permissions.isNotEmpty() && permissions.none { shouldShowRequestPermissionRationale(it) }
+            if (permanentlyDenied) {
+                android.app.AlertDialog.Builder(this)
+                    .setTitle("إذن البحث مرفوض")
+                    .setMessage("تم رفض أذونات البحث بشكل دائم. فعّلها من إعدادات التطبيق للاتصال اللاسلكي بالسيارة.")
+                    .setPositiveButton("فتح الإعدادات") { _, _ ->
+                        startActivity(
+                            Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:$packageName"))
+                        )
+                    }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+            }
+        }
     }
 
     private fun startScan() {

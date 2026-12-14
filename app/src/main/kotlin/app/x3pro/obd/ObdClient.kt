@@ -303,47 +303,55 @@ class ObdClient(
         return sb.toString().replace("\\s+".toRegex(), "").uppercase()
     }
 
-    private fun parseOneByte(resp: String, header: String): Int? {
-        val idx = resp.indexOf(header)
-        if (idx < 0 || idx + 6 > resp.length) return null
-        return resp.substring(idx + 4, idx + 6).toIntOrNull(16)
-    }
+    private fun parseOneByte(resp: String, header: String): Int? = Companion.parseOneByte(resp, header)
 
-    private fun parseRpm(resp: String): Int? {
-        val idx = resp.indexOf("410C")
-        if (idx < 0 || idx + 8 > resp.length) return null
-        val a = resp.substring(idx + 4, idx + 6).toIntOrNull(16) ?: return null
-        val b = resp.substring(idx + 6, idx + 8).toIntOrNull(16) ?: return null
-        return ((a * 256) + b) / 4
-    }
+    private fun parseRpm(resp: String): Int? = Companion.parseRpm(resp)
 
-    private fun parseVoltage(resp: String): String? {
-        val m = Regex("([0-9]+\\.[0-9]+)").find(resp) ?: return null
-        return m.groupValues[1] + "V"
-    }
+    private fun parseVoltage(resp: String): String? = Companion.parseVoltage(resp)
 
-    private fun parseDtcs(resp: String): List<String> {
-        val idx = resp.indexOf("43")
-        if (idx < 0) return emptyList()
-        val hex = resp.substring(idx + 2)
-        val out = mutableListOf<String>()
-        var i = 0
-        while (i + 4 <= hex.length) {
-            val w = hex.substring(i, i + 4)
-            i += 4
-            if (w == "0000") continue
-            val first = w[0].digitToIntOrNull(16) ?: continue
-            val prefix = when (first shr 2) {
-                0 -> 'P'; 1 -> 'C'; 2 -> 'B'; else -> 'U'
-            }
-            val second = (first and 0x3).toString()
-            out.add("$prefix$second${w.substring(1)}")
-        }
-        return out
-    }
+    private fun parseDtcs(resp: String): List<String> = Companion.parseDtcs(resp)
 
     companion object {
         private const val TAG = "ObdClient"
         private val SPP_UUID: UUID = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB")
+
+        internal fun parseOneByte(resp: String, header: String): Int? {
+            val idx = resp.indexOf(header)
+            if (idx < 0 || idx + 6 > resp.length) return null
+            return resp.substring(idx + 4, idx + 6).toIntOrNull(16)
+        }
+
+        internal fun parseRpm(resp: String): Int? {
+            val idx = resp.indexOf("410C")
+            if (idx < 0 || idx + 8 > resp.length) return null
+            val a = resp.substring(idx + 4, idx + 6).toIntOrNull(16) ?: return null
+            val b = resp.substring(idx + 6, idx + 8).toIntOrNull(16) ?: return null
+            return ((a * 256) + b) / 4
+        }
+
+        internal fun parseVoltage(resp: String): String? {
+            val m = Regex("([0-9]+\\.[0-9]+)").find(resp) ?: return null
+            return m.groupValues[1] + "V"
+        }
+
+        internal fun parseDtcs(resp: String): List<String> {
+            val idx = resp.indexOf("43")
+            if (idx < 0) return emptyList()
+            val hex = resp.substring(idx + 2)
+            val out = mutableListOf<String>()
+            var i = 0
+            while (i + 4 <= hex.length) {
+                val w = hex.substring(i, i + 4)
+                i += 4
+                if (w == "0000") continue
+                val first = w[0].digitToIntOrNull(16) ?: continue
+                val prefix = when (first shr 2) {
+                    0 -> 'P'; 1 -> 'C'; 2 -> 'B'; else -> 'U'
+                }
+                val second = (first and 0x3).toString()
+                out.add("$prefix$second${w.substring(1)}")
+            }
+            return out
+        }
     }
 }

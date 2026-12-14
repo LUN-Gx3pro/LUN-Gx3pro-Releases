@@ -109,7 +109,7 @@ class CarPreviewActivity : Activity() {
             ).show()
         })
         add(CarHomePresentation.Tile("YouTube", R.drawable.ic_tile_youtube, "tile_youtube") { showWeb(YOUTUBE_URL) })
-        add(CarHomePresentation.Tile("YouTube Kids", R.drawable.ic_tile_youtube_kids, "tile_youtube_kids") { showWeb(YOUTUBE_KIDS_URL) })
+        add(CarHomePresentation.Tile("YouTube Music", R.drawable.ic_tile_youtube_music, "tile_youtube_music") { showWeb(YOUTUBE_MUSIC_URL) })
         add(CarHomePresentation.Tile(getString(R.string.car_tile_drama_live), R.drawable.ic_tile_drama_live, "tile_drama_live") { showWeb(DRAMA_LIVE_URL) })
         add(CarHomePresentation.Tile(getString(R.string.car_tile_radio), R.drawable.ic_tile_radio, "tile_radio") { showRadio() })
         add(CarHomePresentation.Tile(getString(R.string.car_tile_quran), R.drawable.ic_tile_quran, "tile_quran") { showQuran() })

@@ -10,7 +10,7 @@ import java.io.FileOutputStream
 
 /**
  * Thin wrapper over [UsbManager.openAccessory] — opens the fd and exposes it
- * as raw streams. CONFIRMED by RE pass 1 (claude/roadmap.md): the phone is
+ * as raw streams. CONFIRMED by RE pass 1 (internal protocol notes): the phone is
  * the accessory here, matching how the real CarbitLink app's
  * EPSDK.openAccessory() uses this exact API.
  */
@@ -34,7 +34,7 @@ class UsbAccessoryConnection private constructor(
         private const val TAG = "UsbAccessoryConnection"
 
         /**
-         * Crash seen on real hardware (claude/roadmap.md): UsbManager.openAccessory()
+         * Crash seen on real hardware (internal protocol notes): UsbManager.openAccessory()
          * THROWS IllegalArgumentException("no accessory attached") -- it does not
          * just return null -- when the accessory has been physically detached
          * since the caller last saw it (e.g. a stale reference reused by a

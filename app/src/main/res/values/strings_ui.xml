@@ -102,11 +102,8 @@
     <string name="ui_update_available">Update available: v%1$s</string>
     <string name="ui_update_dev_updated">Dev build updated (%1$s)</string>
     <string name="ui_update_download_prompt">Download and install now?</string>
-    <string name="ui_update_no_apk">No APK attached to this release — opening its GitHub page instead.</string>
     <string name="ui_update_download">Download</string>
     <string name="ui_update_later">Later</string>
-    <string name="ui_update_downloading">Downloading X3Pro update</string>
-    <string name="ui_update_download_failed">Update download failed</string>
     <string name="ui_update_channel_name">App updates</string>
     <string name="ui_update_tap_to_install">Tap to download and install</string>
     <string name="ui_onb_hyperos_title">HyperOS / MIUI background protection</string>

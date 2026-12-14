@@ -125,7 +125,7 @@
     <string name="set_auto_reconnect_title">Reconnexion automatique</string>
     <string name="set_auto_reconnect_summary">Se reconnecter automatiquement si la liaison USB est coupée</string>
     <string name="set_usb_role_title">Forcer le rôle USB (débogage)</string>
-    <string name="set_usb_role_summary">Confirmé : le téléphone est l\'accessoire USB, l\'unité principale est l\'hôte (voir claude/roadmap.md). À modifier uniquement pour des tests.</string>
+    <string name="set_usb_role_summary">Confirmé : le téléphone est l\'accessoire USB, l\'unité principale est l\'hôte. À modifier uniquement pour des tests.</string>
 
     <!-- Updates -->
     <string name="set_update_channel_title">Canal de mise à jour</string>
@@ -171,7 +171,7 @@
     <string name="set_reset_cards_done">Positions des cartes réinitialisées</string>
     <string name="set_cat_car_tiles">Applications écran voiture</string>
     <string name="set_tile_youtube">YouTube</string>
-    <string name="set_tile_youtube_kids">YouTube Kids</string>
+    <string name="set_tile_youtube_music">YouTube Music</string>
     <string name="set_tile_cvt">Tableau CVT (Livan)</string>
     <string name="set_tile_maps">Google Maps</string>
     <string name="set_tile_drama_live">Drama Live</string>
@@ -186,7 +186,7 @@
     <string name="set_tire_psi_title">Pression des pneus (référence)</string>
     <string name="set_tile_readings">Lectures (OBD-II)</string>
     <string name="set_car_bt_title">Bluetooth voiture (connexion auto)</string>
-    <string name="set_car_bt_none">N\'importe quel audio BT</string>
+    <string name="set_car_bt_none">Non défini — sélectionnez le BT voiture pour la connexion auto</string>
     <string name="set_gemini_key_title">Clé API Gemini</string>
     <string name="set_gemini_key_none">Non définie (optionnel pour l\'assistant)</string>
     <string name="set_voice_mode_title">Mode de l\'assistant vocal</string>

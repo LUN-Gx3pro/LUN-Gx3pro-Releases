@@ -25,7 +25,7 @@ import android.view.accessibility.AccessibilityNodeInfo
  * developer-mode toggle is deliberately NOT automated here.
  *
  * CONFIRMED by decompiling PhoneAuto-beta-2027-01-19.apk (jadx, this
- * session — see claude/roadmap.md): its own
+ * session): its own
  * com.google.android.projection.sink.ui.HeadUnitServerAccessibilityService
  * does exactly this and nothing more. The Version-tap stays a one-time
  * manual step guided by that app's own on-screen instructions, not something
@@ -141,8 +141,7 @@ class HeadUnitServerAccessibilityService : AccessibilityService() {
         try {
             if (overflowOpened) {
                 // Was a real toggle (tap whichever of Start/Stop the menu
-                // shows) -- confirmed real bug (ChatGPT, grounded against a
-                // real log, 2026-11-04): the only caller (arm() has exactly
+                // shows) -- confirmed real bug (verified against runtime log): the only caller (arm() has exactly
                 // one call site, HeadUnitServerLauncher.start()) always
                 // means "ensure the server is running," never "toggle it."
                 // A TCP probe that treats a failed connect as "server off"

@@ -11,7 +11,7 @@ import java.io.InputStreamReader
  * Starts a persistent, in-app logger the moment the process starts, so
  * diagnostic data stops depending on a live adb/wireless-debugging
  * connection staying up (that connection has repeatedly died mid-test this
- * session -- see claude/roadmap.md). Captures this process's own logcat
+ * session). Captures this process's own logcat
  * output, crashes included, to a rotating on-device file via
  * [DiagnosticLogger]. For now this overlaps with the USB sniffer's own
  * logging (both land in the same logs/ directory) rather than being fully

@@ -111,8 +111,8 @@
             android:title="@string/set_tile_youtube"
             android:defaultValue="true" />
         <SwitchPreferenceCompat
-            android:key="tile_youtube_kids"
-            android:title="@string/set_tile_youtube_kids"
+            android:key="tile_youtube_music"
+            android:title="@string/set_tile_youtube_music"
             android:defaultValue="true" />
         <SwitchPreferenceCompat
             android:key="tile_drama_live"

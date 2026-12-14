@@ -101,7 +101,7 @@ private class ThemedTileDrawable(
         when (key) {
             "tile_mirror" -> drawPhoneMirror(canvas, u)
             "tile_youtube" -> drawYouTube(canvas, u)
-            "tile_youtube_kids" -> drawYouTubeKids(canvas, u)
+            "tile_youtube_music" -> drawYouTubeMusic(canvas, u)
             "tile_drama_live" -> drawDramaLive(canvas, u)
             "tile_radio" -> drawRadio(canvas, u)
             "tile_quran" -> drawQuran(canvas, u)
@@ -149,26 +149,23 @@ private class ThemedTileDrawable(
         c.drawPath(play, fillPaint)
     }
 
-    private fun drawYouTubeKids(c: Canvas, u: Float) {
-        c.save()
-        c.rotate(-6f, 50f * u, 50f * u)
-        val r = RectF(12f * u, 24f * u, 88f * u, 76f * u)
+    private fun drawYouTubeMusic(c: Canvas, u: Float) {
         strokePaint.shader = null
-        strokePaint.color = cPrimary
-        c.drawRoundRect(r, 18f * u, 18f * u, strokePaint)
+        strokePaint.color = if (isFem) cWarm else cSecondary
+        glowPaint.color = strokePaint.color
+        c.drawCircle(50f * u, 50f * u, 37f * u, glowPaint)
+        c.drawCircle(50f * u, 50f * u, 37f * u, strokePaint)
+        strokePaint.color = if (isFem) cAccent else Color.WHITE
+        c.drawCircle(50f * u, 50f * u, 22f * u, strokePaint)
         val play = Path().apply {
-            moveTo(43f * u, 38f * u)
-            lineTo(64f * u, 50f * u)
-            lineTo(43f * u, 62f * u)
+            moveTo(43f * u, 39f * u)
+            lineTo(63f * u, 50f * u)
+            lineTo(43f * u, 61f * u)
             close()
         }
         fillPaint.shader = null
-        fillPaint.color = cWarm
+        fillPaint.color = if (isFem) cAccent else Color.WHITE
         c.drawPath(play, fillPaint)
-        c.restore()
-        // Sparkle
-        fillPaint.color = cAccent
-        c.drawCircle(79f * u, 18f * u, 4.5f * u, fillPaint)
     }
 
     private fun drawDramaLive(c: Canvas, u: Float) {

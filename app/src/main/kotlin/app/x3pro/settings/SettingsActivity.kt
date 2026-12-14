@@ -1,7 +1,6 @@
 package app.x3pro.settings
 
 import android.content.Intent
-import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
@@ -54,7 +53,7 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
     class RootPreferenceFragment : PreferenceFragmentCompat() {
 
         // AA has no mid-session resolution/DPI renegotiation (confirmed --
-        // see claude/roadmap.md): the only way a changed setting here takes
+        // see internal protocol notes): the only way a changed setting here takes
         // effect on an already-running AA session is a full reconnect,
         // which CarSession arms app.x3pro.aa.AaReconnectBus to do.
         private val videoSettingKeys = setOf(
@@ -439,7 +438,17 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
             if (android.os.Build.VERSION.SDK_INT >= 31 &&
                 ctx.checkSelfPermission(android.Manifest.permission.BLUETOOTH_CONNECT) != android.content.pm.PackageManager.PERMISSION_GRANTED
             ) {
-                requestPermissions(arrayOf(android.Manifest.permission.BLUETOOTH_CONNECT), 44)
+                val perm = android.Manifest.permission.BLUETOOTH_CONNECT
+                if (shouldShowRequestPermissionRationale(perm)) {
+                    androidx.appcompat.app.AlertDialog.Builder(ctx)
+                        .setTitle("إذن البلوتوث")
+                        .setMessage("يحتاج التطبيق إلى إذن البلوتوث لعرض الأجهزة المقترنة واختيار محول OBD-II.")
+                        .setPositiveButton(android.R.string.ok) { _, _ -> requestPermissions(arrayOf(perm), 44) }
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show()
+                } else {
+                    requestPermissions(arrayOf(perm), 44)
+                }
                 return
             }
             val adapter = ctx.getSystemService(android.bluetooth.BluetoothManager::class.java)?.adapter
@@ -466,7 +475,17 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
             if (android.os.Build.VERSION.SDK_INT >= 31 &&
                 ctx.checkSelfPermission(android.Manifest.permission.BLUETOOTH_CONNECT) != android.content.pm.PackageManager.PERMISSION_GRANTED
             ) {
-                requestPermissions(arrayOf(android.Manifest.permission.BLUETOOTH_CONNECT), 45)
+                val perm = android.Manifest.permission.BLUETOOTH_CONNECT
+                if (shouldShowRequestPermissionRationale(perm)) {
+                    androidx.appcompat.app.AlertDialog.Builder(ctx)
+                        .setTitle("إذن البلوتوث")
+                        .setMessage("يحتاج التطبيق إلى إذن البلوتوث لعرض الأجهزة المقترنة واختيار بلوتوث السيارة.")
+                        .setPositiveButton(android.R.string.ok) { _, _ -> requestPermissions(arrayOf(perm), 45) }
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show()
+                } else {
+                    requestPermissions(arrayOf(perm), 45)
+                }
                 return
             }
             val adapter = ctx.getSystemService(android.bluetooth.BluetoothManager::class.java)?.adapter
@@ -485,6 +504,30 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
                     }
                 }
                 .show()
+        }
+
+        @Deprecated("Deprecated in Java")
+        override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+            super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+            if ((requestCode == 44 || requestCode == 45) && grantResults.isNotEmpty() &&
+                grantResults[0] != android.content.pm.PackageManager.PERMISSION_GRANTED &&
+                !shouldShowRequestPermissionRationale(android.Manifest.permission.BLUETOOTH_CONNECT)
+            ) {
+                val ctx = context ?: return
+                androidx.appcompat.app.AlertDialog.Builder(ctx)
+                    .setTitle("إذن البلوتوث مطلوب")
+                    .setMessage("تم رفض إذن البلوتوث بشكل دائم. يمكنك تفعيله من إعدادات التطبيق.")
+                    .setPositiveButton("فتح الإعدادات") { _, _ ->
+                        startActivity(
+                            android.content.Intent(
+                                android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                android.net.Uri.parse("package:${ctx.packageName}"),
+                            )
+                        )
+                    }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+            }
         }
 
         private fun showGeminiKeyDialog(pref: Preference) {
@@ -562,7 +605,7 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
                             val chosen = packs[which]
                             Toast.makeText(ctx, "جارٍ تحميل ${chosen.name}...", Toast.LENGTH_SHORT).show()
                             Thread {
-                                val res = ThemePackManager.downloadAndInstall(ctx, chosen.downloadUrl)
+                                val res = ThemePackManager.downloadAndInstall(ctx, chosen.downloadUrl, chosen.sha256)
                                 if (res.ok) CarHomePresentation.notifyBackgroundChanged()
                                 act.runOnUiThread {
                                     if (!isAdded) return@runOnUiThread

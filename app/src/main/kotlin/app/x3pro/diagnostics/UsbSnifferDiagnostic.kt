@@ -14,7 +14,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * accessory role as the real protocol will eventually use) and just logs
  * every byte the head unit sends — no response, no protocol logic. The goal
  * is a real packet dump to work from, without needing a rooted phone for
- * usbmon (see claude/roadmap.md Phase 1's open "needs usbmon capture" item).
+ * usbmon.
  *
  * Caveat, stated plainly: since this doesn't speak the real CarbitLink
  * handshake, the head unit may retry or give up after a timeout. Whatever it

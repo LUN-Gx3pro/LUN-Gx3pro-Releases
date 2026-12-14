@@ -97,11 +97,8 @@
     <string name="ui_update_available">Mise à jour disponible : v%1$s</string>
     <string name="ui_update_dev_updated">Version dev mise à jour (%1$s)</string>
     <string name="ui_update_download_prompt">Télécharger et installer maintenant ?</string>
-    <string name="ui_update_no_apk">Aucun APK joint à cette version — ouverture de sa page GitHub.</string>
     <string name="ui_update_download">Télécharger</string>
     <string name="ui_update_later">Plus tard</string>
-    <string name="ui_update_downloading">Téléchargement de la mise à jour X3Pro</string>
-    <string name="ui_update_download_failed">Échec du téléchargement de la mise à jour</string>
     <string name="ui_update_channel_name">Mises à jour de l\'application</string>
     <string name="ui_update_tap_to_install">Touchez pour télécharger et installer</string>
     <string name="ui_onb_hyperos_title">Protection arrière-plan HyperOS / MIUI</string>

@@ -14,7 +14,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 /**
  * ACTIVE diagnostic -- unlike [UsbSnifferDiagnostic], which only listens.
  *
- * CONFIRMED by live capture (claude/roadmap.md): the head unit's first move
+ * CONFIRMED by live capture (internal protocol notes): the head unit's first move
  * over the USB accessory link is a standard ADB protocol CONNECT ("CNXN" +
  * a "host::..." banner), reproduced identically twice. Both times, nothing
  * answered it, so it gave up after ~8s. The ADB wire protocol is fully
@@ -128,7 +128,7 @@ class AdbHandshakeProbe(private val context: Context) {
 
     /**
      * Reply values CONFIRMED from libjadbd.so TransportBase::handleConn
-     * (disassembly, see claude/roadmap.md): if the host's maxdata isn't
+     * (disassembly, see internal protocol notes): if the host's maxdata isn't
      * 0x1000 (ours sends 0x4000), jadbd replies version 0x01000001 and
      * echoes the host's maxdata; otherwise 0x01000000 / 4096. Banner has
      * no trailing NUL (data_length = snprintf return).

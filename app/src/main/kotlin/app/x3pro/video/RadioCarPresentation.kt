@@ -253,6 +253,7 @@ fun buildRadioContent(context: Context): RadioContent {
     fun play(station: RadioStation) {
         if (station.url.isBlank()) return
         QuranPlayerHolder.stop(context)
+        YouTubeMusicHolder.pause()
         RadioPlayerHolder.stop()
         // applicationContext: the player now outlives this screen, so it must not pin a Presentation context.
         // Audio focus + becoming-noisy + network wake lock: the radio keeps playing in the background.

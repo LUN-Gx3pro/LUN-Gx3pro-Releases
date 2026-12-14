@@ -8,7 +8,7 @@ import org.junit.Test
 /**
  * Pure-JVM tests for the CarbitLink mirror channel's wire-level structs --
  * no device, no `AdbTransport`/`UsbAccessory` needed. Start of the headless
- * testing harness from claude/roadmap.md's "Future ideas": regressions in
+ * testing harness from the "Future ideas": regressions in
  * these byte layouts should fail here, not only live against a car.
  *
  * `MirrorControlChannel`/`MirrorDataChannel` themselves aren't covered yet --
@@ -21,7 +21,7 @@ class MirrorChannelsTest {
 
     @Test
     fun `CaptureConfig parse matches this exact car's live CONFIG_CAPTURE`() {
-        // Confirmed live (2026-11-02, see claude/handoff.md): this car's
+        // Confirmed live (2026-11-02, see hardware capture notes): this car's
         // head unit reports CaptureConfig(width=1920, height=720, wantFps=0,
         // wantEncoder=2, bitRate=4194304, orientation=1, displayId=0,
         // supportExtendProtocol=0) -- the 2.67:1 panel behind the whole
@@ -29,7 +29,7 @@ class MirrorChannelsTest {
         // match CaptureConfig.parse()'s own documented field layout, pinning
         // that parser against this real confirmed shape rather than a
         // synthetic one.
-        val bb = ByteBuffer.allocate(20).order(ByteOrder.LITTLE_ENDIAN)
+        val bb = ByteBuffer.allocate(24).order(ByteOrder.LITTLE_ENDIAN)
             .putShort(1920)   // width
             .putShort(720)    // height
             .putInt(0)        // wantFps
@@ -39,7 +39,7 @@ class MirrorChannelsTest {
             .putShort(0)      // maxQuality
             .putInt(4_194_304) // bitRate
         val base = bb.array()
-        val extended = base + byteArrayOf(0, 0, 1 /* orientation */, 0 /* displayId */, 0, 0 /* supportExtendProtocol */)
+        val extended = base + byteArrayOf(0, 0, 1 /* orientation */, 0 /* displayId */, 0, 0 /* supportExtendProtocol */, 0, 0)
 
         val config = CaptureConfig.parse(extended)
 
@@ -59,7 +59,7 @@ class MirrorChannelsTest {
 
     @Test
     fun `CaptureConfig without the optional tail defaults orientation and displayId to 0`() {
-        val base = ByteBuffer.allocate(20).order(ByteOrder.LITTLE_ENDIAN)
+        val base = ByteBuffer.allocate(24).order(ByteOrder.LITTLE_ENDIAN)
             .putShort(1280).putShort(720).putInt(30).putInt(1).putInt(0)
             .putShort(0).putShort(0).putInt(3_000_000)
             .array()

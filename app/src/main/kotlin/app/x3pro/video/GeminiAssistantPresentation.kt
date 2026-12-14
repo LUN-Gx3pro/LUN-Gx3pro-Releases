@@ -23,6 +23,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import app.x3pro.settings.AppSettings
+import app.x3pro.voice.GeminiClient
 import app.x3pro.voice.VoiceBrain
 import java.util.Locale
 
@@ -155,7 +156,7 @@ fun buildGeminiAssistantContent(
             ctx = context,
             spoken = spoken,
             hostHandler = onCommand,
-            systemPrompt = GEMINI_SCREEN_PROMPT,
+            systemPrompt = GeminiClient.carSystemPrompt(context),
             onThinking = {
                 orbView.setState(SiriGeminiOrbView.OrbState.THINKING)
                 statusTv.text = "جاري التفكير..."
@@ -258,5 +259,3 @@ fun buildGeminiAssistantContent(
     }
 }
 
-private const val GEMINI_SCREEN_PROMPT =
-    "أنت مساعد قيادة ذكي ومختصر جداً باللغة العربية لسيارة Geely GX3 Pro. أجب بجمل قصيرة وواضحة ومناسبة للقراءة الصوتية أثناء القيادة بدون رموز أو تنسيق معقد."

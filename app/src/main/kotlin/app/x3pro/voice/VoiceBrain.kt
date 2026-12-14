@@ -14,6 +14,8 @@ import java.util.Locale
 import java.util.concurrent.Executors
 import app.x3pro.video.QuranPlayerHolder
 import app.x3pro.video.RadioPlayerHolder
+import app.x3pro.video.YouTubeMusicHolder
+import app.x3pro.widgets.NowPlayingInfo
 
 /**
  * One decision point for every spoken sentence, shared by the car overlay and the full-screen
@@ -152,6 +154,75 @@ object VoiceBrain {
             VoiceIntent.QURAN_NEXT -> { onOutcome(Outcome.Done(QuranVoiceControl.next(app), "القرآن الكريم")); return }
             VoiceIntent.WEATHER_NOW -> { answerWeather(app, onThinking, onOutcome); return }
             // Closing a player works without any screen; the host (below) then leaves its screen.
+            VoiceIntent.MEDIA_NEXT -> {
+                when {
+                    YouTubeMusicHolder.isActive() -> {
+                        YouTubeMusicHolder.nextTrack()
+                        onOutcome(Outcome.Done("انتقلت إلى المقطع التالي", "YouTube Music"))
+                    }
+                    QuranPlayerHolder.isActive() -> onOutcome(Outcome.Done(QuranVoiceControl.next(app), "القرآن الكريم"))
+                    else -> {
+                        NowPlayingInfo.nextTrack(app)
+                        onOutcome(Outcome.Done("المقطع التالي", "الوسائط"))
+                    }
+                }
+                return
+            }
+            VoiceIntent.MEDIA_PREV -> {
+                when {
+                    YouTubeMusicHolder.isActive() -> {
+                        YouTubeMusicHolder.prevTrack()
+                        onOutcome(Outcome.Done("عدت إلى المقطع السابق", "YouTube Music"))
+                    }
+                    QuranPlayerHolder.isActive() -> {
+                        QuranPlayerHolder.player?.seekToPreviousMediaItem()
+                        onOutcome(Outcome.Done("السورة السابقة", "القرآن الكريم"))
+                    }
+                    else -> {
+                        NowPlayingInfo.prevTrack(app)
+                        onOutcome(Outcome.Done("المقطع السابق", "الوسائط"))
+                    }
+                }
+                return
+            }
+            VoiceIntent.MEDIA_PAUSE -> {
+                when {
+                    YouTubeMusicHolder.isActive() -> {
+                        YouTubeMusicHolder.pause()
+                        onOutcome(Outcome.Done("أوقفت الموسيقى مؤقتاً", "YouTube Music"))
+                    }
+                    RadioPlayerHolder.isActive() -> {
+                        RadioPlayerHolder.stop()
+                        onOutcome(Outcome.Done("أوقفت الإذاعة", "الإذاعة"))
+                    }
+                    QuranPlayerHolder.isActive() -> {
+                        QuranPlayerHolder.player?.playWhenReady = false
+                        onOutcome(Outcome.Done("أوقفت التلاوة مؤقتاً", "القرآن الكريم"))
+                    }
+                    else -> {
+                        NowPlayingInfo.stopPlayback(app)
+                        onOutcome(Outcome.Done("أوقفت التشغيل", "الوسائط"))
+                    }
+                }
+                return
+            }
+            VoiceIntent.MEDIA_RESUME -> {
+                when {
+                    YouTubeMusicHolder.isActive() -> {
+                        if (!YouTubeMusicHolder.isPlaying) YouTubeMusicHolder.togglePlayPause()
+                        onOutcome(Outcome.Done("أكملت التشغيل", "YouTube Music"))
+                    }
+                    QuranPlayerHolder.player != null -> {
+                        QuranPlayerHolder.player?.playWhenReady = true
+                        onOutcome(Outcome.Done("أكملت التلاوة", "القرآن الكريم"))
+                    }
+                    else -> {
+                        NowPlayingInfo.togglePlayPause(app)
+                        onOutcome(Outcome.Done("أكملت التشغيل", "الوسائط"))
+                    }
+                }
+                return
+            }
             VoiceIntent.CLOSE_RADIO -> RadioPlayerHolder.stop()
             VoiceIntent.CLOSE_QURAN -> QuranPlayerHolder.stop(app)
             else -> Unit

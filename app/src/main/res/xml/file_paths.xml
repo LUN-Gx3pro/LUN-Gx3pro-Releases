@@ -2,6 +2,5 @@
 <paths>
     <external-files-path name="logs" path="logs/" />
     <external-files-path name="updates" path="updates/" />
-    <!-- Diagnostics bundle shared from HomeScreen is written under cacheDir. -->
-    <cache-path name="cache" path="." />
+    <cache-path name="diagnostics" path="diagnostics/" />
 </paths>

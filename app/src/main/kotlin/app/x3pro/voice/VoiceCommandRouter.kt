@@ -2,13 +2,14 @@ package app.x3pro.voice
 
 /** Screens / actions the voice assistant can trigger without any network. */
 enum class VoiceIntent {
-    MAPS, QURAN, RADIO, YOUTUBE, DRAMA, SETTINGS, READINGS, PRAYER, HOME,
+    MAPS, QURAN, RADIO, YOUTUBE, YOUTUBE_MUSIC, DRAMA, SETTINGS, READINGS, PRAYER, HOME,
     VOLUME_UP, VOLUME_DOWN, TIME,
     // v1.6.0-beta: answered on-device from CarTelemetryStore / the Quran player / Maps
     CAR_STATUS, ENGINE_TEMP, BATTERY_VOLTAGE, PRAYER_NEXT, WEATHER_NOW,
     NAVIGATE, QURAN_STOP, QURAN_NEXT,
     // v1.7: "close ..." commands -- stop the player and/or go back to the car home screen
     CLOSE_RADIO, CLOSE_QURAN, CLOSE_YOUTUBE, CLOSE_SCREEN,
+    MEDIA_NEXT, MEDIA_PREV, MEDIA_PAUSE, MEDIA_RESUME,
 }
 
 enum class NavKind { DESTINATION, NEAREST }
@@ -40,6 +41,10 @@ object VoiceCommandRouter {
             "اوقف القران", "ايقاف القران", "وقف القران", "اوقف التلاوه", "وقف التلاوه", "ايقاف التلاوه", "stop quran",
         ),
         VoiceIntent.QURAN_NEXT to listOf("السوره التاليه", "السوره القادمه", "السوره بعدها", "next surah"),
+        VoiceIntent.MEDIA_NEXT to listOf("المقطع التالي", "الاغنيه التاليه", "التالي", "next track", "next song"),
+        VoiceIntent.MEDIA_PREV to listOf("المقطع السابق", "الاغنيه السابقه", "السابق", "previous track", "previous song"),
+        VoiceIntent.MEDIA_PAUSE to listOf("اوقف الموسيقى", "ايقاف الموسيقى", "وقف الموسيقى", "اوقف التشغيل", "pause music", "stop music"),
+        VoiceIntent.MEDIA_RESUME to listOf("اكمل الموسيقى", "شغل الموسيقى", "استئناف الموسيقى", "resume music", "play music"),
         VoiceIntent.CAR_STATUS to listOf("حاله السياره", "حاله المركبه", "تقرير السياره", "car status"),
         VoiceIntent.ENGINE_TEMP to listOf("حراره المحرك", "درجه حراره المحرك", "حراره الماء", "engine temp"),
         VoiceIntent.BATTERY_VOLTAGE to listOf("جهد البطاريه", "فولت البطاريه", "فولتيه البطاريه", "battery voltage"),
@@ -53,6 +58,7 @@ object VoiceCommandRouter {
         VoiceIntent.MAPS to listOf("خرائط", "خريطه", "maps"),
         VoiceIntent.QURAN to listOf("قران", "quran"),
         VoiceIntent.RADIO to listOf("راديو", "radio"),
+        VoiceIntent.YOUTUBE_MUSIC to listOf("يوتيوب ميوزيك", "يوتيوب موسيقى", "youtube music"),
         VoiceIntent.YOUTUBE to listOf("يوتيوب", "youtube"),
         VoiceIntent.DRAMA to listOf("دراما", "drama"),
         VoiceIntent.SETTINGS to listOf("اعدادات", "settings"),
@@ -83,7 +89,7 @@ object VoiceCommandRouter {
     private val closeTargets: List<Pair<VoiceIntent, List<String>>> = listOf(
         VoiceIntent.CLOSE_RADIO to listOf("راديو", "اذاعه", "radio"),
         VoiceIntent.CLOSE_QURAN to listOf("قران", "تلاوه", "quran"),
-        VoiceIntent.CLOSE_YOUTUBE to listOf("يوتيوب", "youtube"),
+        VoiceIntent.CLOSE_YOUTUBE to listOf("يوتيوب ميوزيك", "youtube music", "يوتيوب", "youtube"),
         VoiceIntent.CLOSE_SCREEN to listOf(
             "خرائط", "خريطه", "maps", "دراما", "drama", "اعدادات", "settings",
             "قراءات", "قراءه", "صلاه", "مواقيت", "الشاشه", "التطبيق", "البرنامج",

@@ -125,7 +125,7 @@
     <string name="set_auto_reconnect_title">إعادة الاتصال تلقائيًا</string>
     <string name="set_auto_reconnect_summary">إعادة الاتصال تلقائيًا إذا انقطع اتصال USB</string>
     <string name="set_usb_role_title">تجاوز دور USB (تصحيح)</string>
-    <string name="set_usb_role_summary">مؤكَّد: الهاتف هو ملحق USB والوحدة الرئيسية هي المضيف (راجع claude/roadmap.md). غيّره للاختبار فقط.</string>
+    <string name="set_usb_role_summary">مؤكَّد: الهاتف هو ملحق USB والوحدة الرئيسية هي المضيف. غيّره للاختبار فقط.</string>
 
     <!-- Updates -->
     <string name="set_update_channel_title">قناة التحديث</string>
@@ -171,7 +171,7 @@
     <string name="set_reset_cards_done">تمت إعادة ضبط مواقع البطاقات</string>
     <string name="set_cat_car_tiles">تطبيقات شاشة السيارة</string>
     <string name="set_tile_youtube">YouTube</string>
-    <string name="set_tile_youtube_kids">YouTube Kids</string>
+    <string name="set_tile_youtube_music">YouTube Music</string>
     <string name="set_tile_cvt">عداد CVT (ليفان)</string>
     <string name="set_tile_maps">خرائط Google</string>
     <string name="set_tile_drama_live">دراما لايف</string>
@@ -186,7 +186,7 @@
     <string name="set_tire_psi_title">مرجع ضغط الإطارات</string>
     <string name="set_tile_readings">القراءات (OBD-II)</string>
     <string name="set_car_bt_title">بلوتوث السيارة (اتصال تلقائي)</string>
-    <string name="set_car_bt_none">أي بلوتوث سيارة مقترن</string>
+    <string name="set_car_bt_none">غير محدّد — اختر بلوتوث السيارة لتفعيل الاتصال التلقائي</string>
     <string name="set_gemini_key_title">مفتاح Gemini API</string>
     <string name="set_gemini_key_none">غير محدد (اختياري للمساعد الصوتي الذكي)</string>
     <string name="set_voice_mode_title">وضع المساعد الصوتي</string>

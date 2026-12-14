@@ -2,17 +2,11 @@ package app.x3pro
 
 import android.app.Activity
 import android.content.Intent
-import android.graphics.Color
 import android.widget.Toast
 import android.hardware.usb.UsbAccessory
 import android.hardware.usb.UsbManager
 import android.os.Bundle
 import android.util.Log
-import android.util.TypedValue
-import android.view.ViewGroup
-import android.widget.LinearLayout
-import android.widget.TextView
-import com.google.android.material.button.MaterialButton
 import androidx.activity.compose.setContent
 import app.x3pro.connection.ConnectionStateHolder
 import app.x3pro.onboarding.OnboardingActivity
@@ -22,7 +16,7 @@ import app.x3pro.settings.SettingsActivity
 /**
  * Placeholder entry point. Real bring-up flow (MediaProjection capture, USB
  * transport) lands once the CarbitLink wire protocol is confirmed — see
- * claude/roadmap.md. The buttons below are all real and usable today;
+ * internal protocol notes. The buttons below are all real and usable today;
  * everything else in the app is still a stub.
  */
 class MainActivity : androidx.activity.ComponentActivity() {
@@ -48,12 +42,12 @@ class MainActivity : androidx.activity.ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (!app.x3pro.security.SignatureVerifier.verify(this)) {
+        if (!app.x3pro.security.AppIntegrityGuard.isIntact(this)) {
             Toast.makeText(this, "تنبيه أمني: توقيع التطبيق غير صالح أو تم التلاعب بالملف.", Toast.LENGTH_LONG).show()
             finishAffinity()
             return
         }
-        Log.i(TAG, "onCreate: launch intent action=${intent?.action} extras=${intent?.extras}")
+        Log.d(TAG, "onCreate: launch intent action=${intent?.action}")
         app.x3pro.diagnostics.CrashMarker.consumeLastCrash(this)?.let { summary ->
             Toast.makeText(this, getString(R.string.ui_main_restarted_after_crash, summary), Toast.LENGTH_LONG).show()
         }
@@ -117,10 +111,20 @@ class MainActivity : androidx.activity.ComponentActivity() {
             checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) != android.content.pm.PackageManager.PERMISSION_GRANTED
         ) {
             // The car asks the phone for GPS (its own nav/clock), plus weather on the home screen.
-            requestPermissions(arrayOf(
+            val perms = arrayOf(
                 android.Manifest.permission.ACCESS_FINE_LOCATION,
                 android.Manifest.permission.ACCESS_COARSE_LOCATION,
-            ), 8)
+            )
+            if (shouldShowRequestPermissionRationale(android.Manifest.permission.ACCESS_FINE_LOCATION)) {
+                android.app.AlertDialog.Builder(this)
+                    .setTitle("إذن الموقع الجغرافي")
+                    .setMessage("يحتاج التطبيق إلى إذن الموقع لتزويد شاشة السيارة بإحداثيات GPS وعرض الطقس المحلي.")
+                    .setPositiveButton(android.R.string.ok) { _, _ -> requestPermissions(perms, 8) }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+            } else {
+                requestPermissions(perms, 8)
+            }
         }
     }
 
@@ -128,7 +132,7 @@ class MainActivity : androidx.activity.ComponentActivity() {
      * Auto-starts the ADB handshake probe, but ONLY when this Activity was
      * actually launched by the USB_ACCESSORY_ATTACHED intent -- i.e. only
      * when the user picked X3Pro in Android's resolver chooser. This is
-     * the fix for the previous attempt (claude/roadmap.md): wiring this to
+     * the fix for the previous attempt (internal protocol notes): wiring this to
      * UsbAttachReceiver instead fired on EVERY attach regardless of which
      * app was chosen, racing against CarbitLink even when CarbitLink was
      * picked. MainActivity only ever gets this intent when X3Pro is the
@@ -148,10 +152,32 @@ class MainActivity : androidx.activity.ComponentActivity() {
      * can't be poked into opening a listener from the shell.
      */
 
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 8 && grantResults.isNotEmpty() && grantResults.all { it != android.content.pm.PackageManager.PERMISSION_GRANTED }) {
+            val permanentlyDenied = !shouldShowRequestPermissionRationale(android.Manifest.permission.ACCESS_FINE_LOCATION)
+            if (permanentlyDenied) {
+                android.app.AlertDialog.Builder(this)
+                    .setTitle("إذن الموقع مطلوب")
+                    .setMessage("تم رفض إذن الموقع بشكل دائم. يمكنك تفعيله من إعدادات التطبيق لتعمل خدمة الطقس وGPS السيارة.")
+                    .setPositiveButton("فتح الإعدادات") { _, _ ->
+                        startActivity(
+                            Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:$packageName"))
+                        )
+                    }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+            }
+        }
+    }
+
     private fun maybeAutoStartOnAttach(intent: Intent?) {
         if (intent?.action != UsbManager.ACTION_USB_ACCESSORY_ATTACHED) return
-        @Suppress("DEPRECATION")
-        val accessory = intent.getParcelableExtra<UsbAccessory>(UsbManager.EXTRA_ACCESSORY) ?: return
+        val accessory = androidx.core.content.IntentCompat.getParcelableExtra(
+            intent,
+            UsbManager.EXTRA_ACCESSORY,
+            UsbAccessory::class.java,
+        ) ?: return
         Log.i(TAG, "maybeAutoStartOnAttach: launched via attach intent, starting car session")
         val serviceIntent = Intent(this, UsbLinkForegroundService::class.java)
             .setAction(UsbLinkForegroundService.ACTION_START_SESSION)

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- CONFIRMED by RE pass 1 (claude/roadmap.md): phone is the USB
+    <!-- CONFIRMED by RE pass 1 (internal protocol notes): phone is the USB
          *accessory*, head unit is the USB *host*. -->
     <uses-feature android:name="android.hardware.usb.accessory" android:required="true" />
 
@@ -28,10 +28,6 @@
     <!-- Without this, ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS silently
          fails on many OEM builds instead of showing the system dialog. -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
-    <!-- Installing the downloaded update APK ourselves (instead of just
-         opening the release page and making the user do it) needs this on
-         API 26+, same as any app distributed outside the Play Store. -->
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <!-- Package visibility (API 30+): needed to launch Android Auto for the
          one-click head-unit-server start. -->
@@ -151,7 +147,7 @@
 
         <receiver
             android:name=".wireless.BluetoothAutoConnectReceiver"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="android.bluetooth.a2dp.profile.action.CONNECTION_STATE_CHANGED" />
                 <action android:name="android.bluetooth.headset.profile.action.CONNECTION_STATE_CHANGED" />

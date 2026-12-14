@@ -97,11 +97,8 @@
     <string name="ui_update_available">تحديث متاح: v%1$s</string>
     <string name="ui_update_dev_updated">تم تحديث الإصدار التجريبي (%1$s)</string>
     <string name="ui_update_download_prompt">تنزيل التحديث وتثبيته الآن؟</string>
-    <string name="ui_update_no_apk">لا يوجد ملف APK في هذا الإصدار — سيتم فتح صفحته على GitHub بدلًا من ذلك.</string>
     <string name="ui_update_download">تنزيل</string>
     <string name="ui_update_later">لاحقًا</string>
-    <string name="ui_update_downloading">جارٍ تنزيل تحديث X3Pro</string>
-    <string name="ui_update_download_failed">فشل تنزيل التحديث</string>
     <string name="ui_update_channel_name">تحديثات التطبيق</string>
     <string name="ui_update_tap_to_install">اضغط للتنزيل والتثبيت</string>
     <string name="ui_onb_hyperos_title">حماية الخلفية في HyperOS / MIUI</string>

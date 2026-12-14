@@ -7,7 +7,7 @@ import androidx.preference.PreferenceManager
 /**
  * Typed reads over the preferences declared in res/xml/root_preferences.xml.
  * Nothing in the capture/protocol pipeline consumes these yet — they're wired
- * up as that code lands (see claude/roadmap.md Phase 2/3). Keys here must
+ * up as that code lands. Keys here must
  * stay in sync with root_preferences.xml.
  */
 object AppSettings {
@@ -97,7 +97,7 @@ object AppSettings {
     fun autoReconnectUsb(context: Context): Boolean =
         prefs(context).getBoolean("auto_reconnect_usb", true)
 
-    /** Debug-only. USB role is CONFIRMED (phone = accessory) — see claude/roadmap.md. */
+    /** Debug-only. USB role is CONFIRMED (phone = accessory) */
     fun usbRoleOverride(context: Context): UsbRoleOverride =
         when (prefs(context).getString("usb_role_override", "auto")) {
             "accessory" -> UsbRoleOverride.FORCE_ACCESSORY
@@ -120,7 +120,7 @@ object AppSettings {
      * reported screen size (CarScreenInfo) vs. the chosen AA resolution's
      * aspect ratio, instead of leaving it at 0 (plain letterbox/pillarbox)
      * or requiring a manually-typed debug value. The per-side-vs-total
-     * semantics of the wire field are still unconfirmed (claude/roadmap.md)
+     * semantics of the wire field are still unconfirmed (internal protocol notes)
      * -- turn this off if a live test shows the crop going the wrong way.
      */
     fun aaAutoCrop(context: Context): Boolean =
@@ -201,6 +201,23 @@ object AppSettings {
 
     fun showTile(context: Context, key: String, default: Boolean = true): Boolean =
         if (key == "tile_quran") true else prefs(context).getBoolean(key, default)
+
+    fun tileOrder(context: Context): List<String> =
+        prefs(context).getString("tile_order", "")?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() } ?: emptyList()
+
+    fun setTileOrder(context: Context, keys: List<String>) {
+        prefs(context).edit().putString("tile_order", keys.joinToString(",")).apply()
+    }
+
+    fun sortTiles(context: Context, tiles: List<app.x3pro.video.CarHomePresentation.Tile>): List<app.x3pro.video.CarHomePresentation.Tile> {
+        val order = tileOrder(context)
+        if (order.isEmpty()) return tiles
+        val rank = order.withIndex().associate { it.value to it.index }
+        return tiles.withIndex().sortedWith(compareBy(
+            { rank[it.value.key] ?: Int.MAX_VALUE },
+            { it.index },
+        )).map { it.value }
+    }
 
     fun showDua(context: Context): Boolean =
         prefs(context).getBoolean("show_dua", true)
@@ -339,11 +356,20 @@ object AppSettings {
         else -> android.graphics.Color.parseColor("#0B0D0E")
     }
 
-    fun geminiApiKey(context: Context): String =
-        prefs(context).getString("gemini_api_key", "")?.trim() ?: ""
+    fun geminiApiKey(context: Context): String {
+        val raw = prefs(context).getString("gemini_api_key", "")?.trim().orEmpty()
+        if (raw.isEmpty()) return ""
+        if (!raw.startsWith(KeystoreCrypto.PREFIX)) {
+            setGeminiApiKey(context, raw)
+            return raw
+        }
+        return KeystoreCrypto.decrypt(raw)
+    }
 
     fun setGeminiApiKey(context: Context, key: String) {
-        prefs(context).edit().putString("gemini_api_key", key.trim()).apply()
+        val trimmed = key.trim()
+        val stored = if (trimmed.isEmpty()) "" else KeystoreCrypto.encrypt(trimmed)
+        prefs(context).edit().putString("gemini_api_key", stored).apply()
     }
 
     /** "auto" (default: offline <-> Gemini by connectivity) | "offline" | "api". */

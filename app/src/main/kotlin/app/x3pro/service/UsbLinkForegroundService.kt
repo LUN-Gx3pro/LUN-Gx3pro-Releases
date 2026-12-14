@@ -39,12 +39,13 @@ import app.x3pro.R
 import app.x3pro.connection.ConnectionPhase
 import app.x3pro.connection.ConnectionSnapshot
 import app.x3pro.connection.ConnectionStateHolder
+import app.x3pro.BuildConfig
 import app.x3pro.diagnostics.AdbHandshakeProbe
 import app.x3pro.diagnostics.UsbSnifferDiagnostic
 
 /**
  * Keeps the USB link alive while the app is backgrounded (screen off is
- * expected and fine — see claude/roadmap.md; this does NOT force the screen
+ * expected and fine; this does NOT force the screen
  * on, only holds a partial wake lock so the CPU doesn't doze mid-read).
  * Currently only drives [UsbSnifferDiagnostic]; swap in the real protocol
  * once Phase 3 lands.
@@ -118,12 +119,12 @@ class UsbLinkForegroundService : Service() {
         createNotificationChannel()
         ConnectionStateHolder.addListener(stateListener)
         val filter = IntentFilter(UsbManager.ACTION_USB_ACCESSORY_DETACHED)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            registerReceiver(detachReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
-        } else {
-            @Suppress("UnspecifiedRegisterReceiverFlag")
-            registerReceiver(detachReceiver, filter)
-        }
+        androidx.core.content.ContextCompat.registerReceiver(
+            this,
+            detachReceiver,
+            filter,
+            androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -195,7 +196,11 @@ class UsbLinkForegroundService : Service() {
     }
 
     private fun handleStart(intent: Intent, begin: (UsbAccessory) -> Unit) {
-        val accessory = intent.getParcelableExtra<UsbAccessory>(UsbManager.EXTRA_ACCESSORY)
+        val accessory = androidx.core.content.IntentCompat.getParcelableExtra(
+            intent,
+            UsbManager.EXTRA_ACCESSORY,
+            UsbAccessory::class.java,
+        )
         if (accessory == null) {
             Log.w(TAG, "handleStart: ${intent.action} with no EXTRA_ACCESSORY")
             return
@@ -212,7 +217,7 @@ class UsbLinkForegroundService : Service() {
         transportReconnectRunnable = null
         transportReconnectAttempts = 0
         stopping = false
-        // CRASH SEEN ON REAL HARDWARE (claude/roadmap.md): starting a
+        // CRASH SEEN ON REAL HARDWARE (internal protocol notes): starting a
         // connectedDevice-typed foreground service throws SecurityException
         // once the accessory's permission grant has lapsed (e.g. it was
         // unplugged between the intent being sent and this running). Don't
@@ -234,6 +239,7 @@ class UsbLinkForegroundService : Service() {
     }
 
     private fun beginSniffing(accessory: UsbAccessory) {
+        if (!BuildConfig.DEBUG) { beginSession(accessory); return }
         Log.i(TAG, "beginSniffing: ${accessory.manufacturer}/${accessory.model}")
         adbProbe?.stop()
         sniffer?.stop()
@@ -244,6 +250,7 @@ class UsbLinkForegroundService : Service() {
     }
 
     private fun beginAdbProbe(accessory: UsbAccessory) {
+        if (!BuildConfig.DEBUG) { beginSession(accessory); return }
         Log.i(TAG, "beginAdbProbe: ${accessory.manufacturer}/${accessory.model}")
         sniffer?.stop()
         adbProbe?.stop()
@@ -297,8 +304,11 @@ class UsbLinkForegroundService : Service() {
 
     private fun onProjectionGranted(intent: Intent) {
         val code = intent.getIntExtra(EXTRA_RESULT_CODE, 0)
-        @Suppress("DEPRECATION")
-        val data = intent.getParcelableExtra<Intent>(EXTRA_RESULT_DATA) ?: return
+        val data = androidx.core.content.IntentCompat.getParcelableExtra(
+            intent,
+            EXTRA_RESULT_DATA,
+            Intent::class.java,
+        ) ?: return
         if (session == null) {
             // Consent can arrive before the session's foreground start; hold it until then.
             pendingProjection = code to data

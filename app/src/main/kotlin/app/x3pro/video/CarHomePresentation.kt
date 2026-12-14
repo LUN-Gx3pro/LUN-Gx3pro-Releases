@@ -2,7 +2,6 @@ package app.x3pro.video
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -10,7 +9,6 @@ import android.graphics.Path
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.StateListDrawable
-import android.os.BatteryManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -21,7 +19,9 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import android.widget.HorizontalScrollView
 import android.widget.ImageView
+import android.widget.ScrollView
 import android.widget.LinearLayout
 import android.widget.TextClock
 import android.widget.TextView
@@ -186,7 +186,7 @@ fun buildHomeContent(
     val accent = app.x3pro.settings.AppSettings.carAccentColor(context)
     val bgColor = app.x3pro.settings.AppSettings.carBgColor(context)
     val clockStyle = app.x3pro.settings.AppSettings.carClockStyle(context)
-    val visibleTiles = tiles.filter { it.key.isEmpty() || app.x3pro.settings.AppSettings.showTile(context, it.key) }
+    val visibleTiles = app.x3pro.settings.AppSettings.sortTiles(context, tiles).filter { it.key.isEmpty() || app.x3pro.settings.AppSettings.showTile(context, it.key) }
     val frame = FrameLayout(context).apply { setBackgroundColor(bgColor) }
     val bgImageView = ImageView(context).apply {
         scaleType = ImageView.ScaleType.CENTER_CROP
@@ -203,6 +203,8 @@ fun buildHomeContent(
         )
         visibility = View.GONE
     }
+    val bgFillView = View(context).apply { setBackgroundColor(bgColor) }
+    frame.addView(bgFillView, FrameLayout.LayoutParams(match, match))
     frame.addView(bgImageView, FrameLayout.LayoutParams(match, match))
     frame.addView(bgScrimView, FrameLayout.LayoutParams(match, match))
     fun applyActiveWallpaper() {
@@ -221,7 +223,7 @@ fun buildHomeContent(
 
     val root = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(24), dp(16), dp(24), dp(16))
+        setPadding(dp(24), dp(14), dp(24), dp(10))
     }
 
     // ===== hero: clock column (start) + next-prayer card (end) =====
@@ -565,77 +567,167 @@ fun buildHomeContent(
         addView(mainLine, LinearLayout.LayoutParams(0, wrap, 1f))
         addView(subLine, LinearLayout.LayoutParams(wrap, wrap).apply { marginStart = dp(10) })
     }
-    // ===== central media bar (Quran / Radio playback controls) =====
+    // ===== compact floating media capsule (Dribbble-inspired Automotive HMI) =====
     val mediaBar = LinearLayout(context).apply {
-        orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
-        setPadding(dp(16), dp(8), dp(16), dp(8))
+        orientation = LinearLayout.VERTICAL
+        gravity = Gravity.CENTER_HORIZONTAL
+        setPadding(dp(10), dp(6), dp(10), dp(4))
         background = GradientDrawable().apply {
-            cornerRadius = dp(16).toFloat()
-            setColor(HOME_CARD)
-            setStroke(dp(1), accent)
+            cornerRadius = dp(24).toFloat()
+            setColor(Color.parseColor("#EB11161D"))
+            setStroke(dp(1), Color.parseColor("#2A3544"))
         }
+        elevation = dp(4).toFloat()
         visibility = View.GONE
     }
-    val mediaTitleTv = label(15f, HOME_TEXT, bold = true).apply {
+    val mediaRow = LinearLayout(context).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+    }
+    val mediaSourceIcon = ImageView(context).apply {
+        scaleType = ImageView.ScaleType.FIT_CENTER
+        setPadding(dp(6), dp(6), dp(6), dp(6))
+        background = GradientDrawable().apply {
+            cornerRadius = dp(17).toFloat()
+            setColor(Color.parseColor("#1A222D"))
+            setStroke(dp(1), Color.parseColor("#2E3A4B"))
+        }
+        isClickable = true
+        isFocusable = true
+    }
+    fun openActiveMediaSource() {
+        val targetKey = when {
+            QuranPlayerHolder.isActive() -> "tile_quran"
+            RadioPlayerHolder.isActive() -> "tile_radio"
+            YouTubeMusicHolder.isActive() -> "tile_youtube_music"
+            else -> null
+        }
+        if (targetKey != null) {
+            tiles.firstOrNull { it.key == targetKey }?.onTap?.invoke()
+        }
+    }
+    mediaSourceIcon.setOnClickListener { openActiveMediaSource() }
+    val mediaTextCol = LinearLayout(context).apply {
+        orientation = LinearLayout.VERTICAL
+        gravity = Gravity.CENTER_VERTICAL
+        isClickable = true
+        isFocusable = true
+        CarMotion.attachPressMotion(this, accent)
+        setOnClickListener { openActiveMediaSource() }
+    }
+    val mediaTitleTv = label(13f, HOME_TEXT, bold = true).apply {
         maxLines = 1
         ellipsize = TextUtils.TruncateAt.END
     }
-    fun mediaBtn(sym: String, primary: Boolean = false, danger: Boolean = false, onTap: () -> Unit) = TextView(context).apply {
+    val mediaSubTv = label(10.5f, Color.parseColor("#94A3B8"), bold = false).apply {
+        maxLines = 1
+        ellipsize = TextUtils.TruncateAt.END
+    }
+    mediaTextCol.addView(mediaTitleTv, LinearLayout.LayoutParams(match, wrap))
+    mediaTextCol.addView(mediaSubTv, LinearLayout.LayoutParams(match, wrap))
+
+    fun mediaBtn(sym: String, sizeDp: Int, primary: Boolean = false, neutralClose: Boolean = false, onTap: () -> Unit) = TextView(context).apply {
         text = sym
-        setTextColor(if (primary) Color.BLACK else Color.WHITE)
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, if (danger) 13f else 16f)
+        setTextColor(when {
+            primary -> Color.BLACK
+            neutralClose -> Color.parseColor("#94A3B8")
+            else -> HOME_TEXT
+        })
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, if (neutralClose) 12.5f else 15f)
         typeface = AppFonts.bold(context)
         gravity = Gravity.CENTER
         background = GradientDrawable().apply {
-            cornerRadius = dp(10).toFloat()
+            cornerRadius = dp(sizeDp / 2).toFloat()
             setColor(when {
                 primary -> accent
-                danger -> Color.parseColor("#DC2626")
-                else -> Color.parseColor("#262B33")
+                neutralClose -> Color.parseColor("#171E28")
+                else -> Color.parseColor("#1C2430")
             })
+            setStroke(dp(1), if (primary) accent else Color.parseColor("#2B3646"))
         }
-        setPadding(dp(14), dp(8), dp(14), dp(8))
         isClickable = true
         isFocusable = true
         CarMotion.attachPressMotion(this, accent)
         setOnClickListener { onTap() }
     }
-    val mediaPrevBtn = mediaBtn("⏮") {
+    val mediaPrevBtn = mediaBtn("‹", 34) {
         when {
             QuranPlayerHolder.isActive() -> QuranPlayerHolder.player?.seekToPreviousMediaItem()
+            YouTubeMusicHolder.isActive() -> YouTubeMusicHolder.prevTrack()
             NowPlayingInfo.hasExternalSession() -> NowPlayingInfo.prevTrack(context)
         }
     }
-    val mediaPlayPauseBtn = mediaBtn("⏸", primary = true) {
+    lateinit var mediaPlayPauseBtn: TextView
+    mediaPlayPauseBtn = mediaBtn("⏸", 36, primary = true) {
         val qp = QuranPlayerHolder.player
         val rp = RadioPlayerHolder.player
         when {
-            qp != null -> qp.playWhenReady = !qp.playWhenReady
-            rp != null -> rp.playWhenReady = !rp.playWhenReady
+            qp != null -> {
+                qp.playWhenReady = !qp.playWhenReady
+                mediaPlayPauseBtn.text = if (qp.playWhenReady) "⏸" else "▶"
+            }
+            rp != null -> {
+                rp.playWhenReady = !rp.playWhenReady
+                mediaPlayPauseBtn.text = if (rp.playWhenReady) "⏸" else "▶"
+            }
+            YouTubeMusicHolder.isActive() -> {
+                YouTubeMusicHolder.togglePlayPause()
+                mediaPlayPauseBtn.text = if (YouTubeMusicHolder.isPlaying) "⏸" else "▶"
+            }
             NowPlayingInfo.hasExternalSession() -> NowPlayingInfo.togglePlayPause(context)
         }
     }
-    val mediaNextBtn = mediaBtn("⏭") {
+    val mediaNextBtn = mediaBtn("›", 34) {
         when {
             QuranPlayerHolder.isActive() -> QuranPlayerHolder.player?.seekToNextMediaItem()
+            YouTubeMusicHolder.isActive() -> YouTubeMusicHolder.nextTrack()
             NowPlayingInfo.hasExternalSession() -> NowPlayingInfo.nextTrack(context)
         }
     }
-    val mediaCloseBtn = mediaBtn("✕ إغلاق", danger = true) {
+    val mediaCloseBtn = mediaBtn("✕", 30, neutralClose = true) {
         RadioPlayerHolder.stop()
         QuranPlayerHolder.stop(context)
+        YouTubeMusicHolder.stop()
         if (NowPlayingInfo.hasExternalSession()) {
             NowPlayingInfo.stopPlayback(context)
         }
         mediaBar.visibility = View.GONE
     }
-    mediaBar.addView(mediaTitleTv, LinearLayout.LayoutParams(0, wrap, 1f).apply { marginEnd = dp(10) })
-    mediaBar.addView(mediaPrevBtn, LinearLayout.LayoutParams(dp(56), dp(46)).apply { marginEnd = dp(6) })
-    mediaBar.addView(mediaPlayPauseBtn, LinearLayout.LayoutParams(dp(64), dp(46)).apply { marginEnd = dp(6) })
-    mediaBar.addView(mediaNextBtn, LinearLayout.LayoutParams(dp(56), dp(46)).apply { marginEnd = dp(6) })
-    mediaBar.addView(mediaCloseBtn, LinearLayout.LayoutParams(wrap, dp(46)))
-    root.addView(mediaBar, LinearLayout.LayoutParams(match, wrap).apply { topMargin = dp(8) })
+    mediaRow.addView(mediaSourceIcon, LinearLayout.LayoutParams(dp(34), dp(34)).apply { marginEnd = dp(10) })
+    mediaRow.addView(mediaTextCol, LinearLayout.LayoutParams(dp(190), wrap).apply { marginEnd = dp(10) })
+    mediaRow.addView(mediaPrevBtn, LinearLayout.LayoutParams(dp(34), dp(34)).apply { marginEnd = dp(6) })
+    mediaRow.addView(mediaPlayPauseBtn, LinearLayout.LayoutParams(dp(36), dp(36)).apply { marginEnd = dp(6) })
+    mediaRow.addView(mediaNextBtn, LinearLayout.LayoutParams(dp(34), dp(34)).apply { marginEnd = dp(8) })
+    mediaRow.addView(mediaCloseBtn, LinearLayout.LayoutParams(dp(30), dp(30)))
+    mediaBar.addView(mediaRow, LinearLayout.LayoutParams(wrap, wrap))
+
+    val mediaProgressFill = View(context).apply {
+        background = GradientDrawable().apply {
+            cornerRadius = dp(1).toFloat()
+            setColor(accent)
+        }
+    }
+    val mediaProgressRest = View(context)
+    val mediaProgressTrack = LinearLayout(context).apply {
+        orientation = LinearLayout.HORIZONTAL
+        setPadding(dp(12), 0, dp(12), 0)
+        background = GradientDrawable().apply {
+            cornerRadius = dp(1).toFloat()
+            setColor(Color.parseColor("#243040"))
+        }
+        addView(mediaProgressFill, LinearLayout.LayoutParams(0, match, 0f))
+        addView(mediaProgressRest, LinearLayout.LayoutParams(0, match, 1f))
+        visibility = View.GONE
+    }
+    mediaBar.addView(mediaProgressTrack, LinearLayout.LayoutParams(match, dp(2)).apply {
+        topMargin = dp(4)
+        marginStart = dp(10)
+        marginEnd = dp(10)
+    })
+    root.addView(mediaBar, LinearLayout.LayoutParams(wrap, wrap).apply {
+        gravity = Gravity.CENTER_HORIZONTAL
+        topMargin = dp(4)
+    })
 
     root.addView(middle, LinearLayout.LayoutParams(match, wrap).apply { topMargin = dp(8) })
     makeDraggable(middle, "dua")
@@ -690,15 +782,15 @@ fun buildHomeContent(
         refreshMiddle()
     }
 
-    // ===== tiles (Frameless, fill-less icons occupying full space + crisp labels) =====
+    // ===== tiles (Single horizontal scrollable strip + 4-squares All Apps button) =====
     val currentIconTheme = app.x3pro.settings.AppSettings.iconTheme(context)
     val currentIconShape = app.x3pro.settings.AppSettings.iconShape(context)
     val iconScale = app.x3pro.settings.AppSettings.iconScale(context) / 100f
-    fun makeTileButton(tile: CarHomePresentation.Tile, twoRows: Boolean): LinearLayout {
-        val baseIconDp = if (twoRows) 58 else 76
+    fun makeTileButton(tile: CarHomePresentation.Tile, compact: Boolean = false): LinearLayout {
+        val baseIconDp = if (compact) 60 else 62
         val iconSize = dp((baseIconDp * iconScale).toInt())
-        val padV = if (twoRows) dp(4) else dp(6)
-        val labelSize = if (twoRows) 14f else 16f
+        val padV = dp(4)
+        val labelSize = if (compact) 13f else 13.5f
         return LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
@@ -718,50 +810,162 @@ fun buildHomeContent(
                 maxLines = 1
                 ellipsize = TextUtils.TruncateAt.END
                 setShadowLayer(8f, 0f, 2f, Color.argb(230, 0, 0, 0))
-            }, LinearLayout.LayoutParams(match, wrap).apply { topMargin = dp(6) })
+            }, LinearLayout.LayoutParams(match, wrap).apply { topMargin = dp(5) })
         }
     }
 
-    val useTwoRows = visibleTiles.size > 6
-    if (!useTwoRows) {
-        val row = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
-        visibleTiles.forEachIndexed { i, tile ->
-            row.addView(makeTileButton(tile, false), LinearLayout.LayoutParams(0, match, 1f).apply {
-                if (i > 0) marginStart = dp(10)
-            })
+    // All-Apps modal overlay (opened by the 4-squares button)
+    val allAppsOverlay = FrameLayout(context).apply {
+        setBackgroundColor(Color.parseColor("#CC090D12"))
+        visibility = View.GONE
+        isClickable = true
+        isFocusable = true
+    }
+    fun closeAllAppsOverlay() {
+        allAppsOverlay.animate().alpha(0f).setDuration(160).withEndAction {
+            allAppsOverlay.visibility = View.GONE
+            allAppsOverlay.alpha = 1f
+        }.start()
+    }
+    allAppsOverlay.setOnClickListener { closeAllAppsOverlay() }
+
+    val allAppsCard = LinearLayout(context).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(20), dp(16), dp(20), dp(18))
+        background = GradientDrawable().apply {
+            cornerRadius = dp(18).toFloat()
+            setColor(Color.parseColor("#141A22"))
+            setStroke(dp(1), Color.parseColor("#2A3442"))
         }
-        root.addView(row, LinearLayout.LayoutParams(match, dp(124)).apply { topMargin = dp(12) })
-    } else {
-        val split = (visibleTiles.size + 1) / 2
-        val topTiles = visibleTiles.subList(0, split)
-        val botTiles = visibleTiles.subList(split, visibleTiles.size)
-        val grid = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
-        fun addGridRow(items: List<CarHomePresentation.Tile>, topMarginDp: Int) {
-            val r = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
-            items.forEachIndexed { i, tile ->
-                r.addView(makeTileButton(tile, true), LinearLayout.LayoutParams(0, match, 1f).apply {
-                    if (i > 0) marginStart = dp(8)
-                })
-            }
-            // Keep columns balanced if odd count
-            if (items.size < split) {
-                repeat(split - items.size) {
-                    r.addView(View(context), LinearLayout.LayoutParams(0, match, 1f).apply { marginStart = dp(8) })
+        elevation = dp(8).toFloat()
+        isClickable = true
+    }
+    val allAppsHeader = LinearLayout(context).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+    }
+    allAppsHeader.addView(label(17f, HOME_TEXT, bold = true).apply {
+        text = context.getString(R.string.car_home_all_apps_title)
+    }, LinearLayout.LayoutParams(0, wrap, 1f))
+    val allAppsCloseBtn = TextView(context).apply {
+        text = "✕"
+        setTextColor(Color.parseColor("#CBD5E1"))
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+        typeface = AppFonts.bold(context)
+        gravity = Gravity.CENTER
+        background = GradientDrawable().apply {
+            cornerRadius = dp(17).toFloat()
+            setColor(Color.parseColor("#1E2633"))
+            setStroke(dp(1), Color.parseColor("#334155"))
+        }
+        isClickable = true
+        isFocusable = true
+        CarMotion.attachPressMotion(this, accent)
+        setOnClickListener { closeAllAppsOverlay() }
+    }
+    allAppsHeader.addView(allAppsCloseBtn, LinearLayout.LayoutParams(dp(34), dp(34)))
+    allAppsCard.addView(allAppsHeader, LinearLayout.LayoutParams(match, wrap).apply { bottomMargin = dp(14) })
+
+    val allAppsGridContainer = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+    val cols = 5
+    visibleTiles.chunked(cols).forEachIndexed { rowIdx, rowItems ->
+        val gridRow = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
+        rowItems.forEachIndexed { colIdx, tile ->
+            val btn = makeTileButton(tile, compact = true).apply {
+                setOnClickListener {
+                    closeAllAppsOverlay()
+                    tile.onTap()
                 }
             }
-            grid.addView(r, LinearLayout.LayoutParams(match, dp(96)).apply {
-                if (topMarginDp > 0) topMargin = dp(topMarginDp)
+            gridRow.addView(btn, LinearLayout.LayoutParams(0, wrap, 1f).apply {
+                if (colIdx > 0) marginStart = dp(8)
             })
         }
-        addGridRow(topTiles, 0)
-        addGridRow(botTiles, 8)
-        root.addView(grid, LinearLayout.LayoutParams(match, wrap).apply { topMargin = dp(10) })
+        if (rowItems.size < cols) {
+            repeat(cols - rowItems.size) {
+                gridRow.addView(View(context), LinearLayout.LayoutParams(0, wrap, 1f).apply { marginStart = dp(8) })
+            }
+        }
+        allAppsGridContainer.addView(gridRow, LinearLayout.LayoutParams(match, wrap).apply {
+            if (rowIdx > 0) topMargin = dp(12)
+        })
     }
+    val allAppsScroll = ScrollView(context).apply {
+        isVerticalScrollBarEnabled = false
+        addView(allAppsGridContainer, FrameLayout.LayoutParams(match, wrap))
+    }
+    allAppsCard.addView(allAppsScroll, LinearLayout.LayoutParams(match, wrap))
+    allAppsOverlay.addView(allAppsCard, FrameLayout.LayoutParams(match, wrap, Gravity.CENTER).apply {
+        setMargins(dp(36), dp(24), dp(36), dp(24))
+    })
+
+    fun openAllAppsOverlay() {
+        allAppsOverlay.alpha = 0f
+        allAppsOverlay.visibility = View.VISIBLE
+        allAppsOverlay.animate().alpha(1f).setDuration(180).start()
+    }
+
+    val tilesBar = LinearLayout(context).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+    }
+    val tilesScroll = HorizontalScrollView(context).apply {
+        isHorizontalScrollBarEnabled = false
+        isFillViewport = true
+        overScrollMode = View.OVER_SCROLL_IF_CONTENT_SCROLLS
+        clipToPadding = false
+    }
+    val tilesStrip = LinearLayout(context).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER
+    }
+    visibleTiles.forEachIndexed { i, tile ->
+        tilesStrip.addView(makeTileButton(tile, compact = false), LinearLayout.LayoutParams(dp(106), match).apply {
+            if (i > 0) marginStart = dp(8)
+        })
+    }
+    tilesScroll.addView(tilesStrip, FrameLayout.LayoutParams(wrap, match))
+    if (AppLanguage.isArabic(context)) {
+        tilesScroll.post { tilesScroll.fullScroll(View.FOCUS_RIGHT) }
+    }
+
+    val allAppsBtn = LinearLayout(context).apply {
+        orientation = LinearLayout.VERTICAL
+        gravity = Gravity.CENTER
+        setPadding(dp(6), dp(6), dp(6), dp(4))
+        background = GradientDrawable().apply {
+            cornerRadius = dp(16).toFloat()
+            setColor(Color.parseColor("#141B24"))
+            setStroke(dp(1), Color.parseColor("#2A3544"))
+        }
+        isClickable = true
+        isFocusable = true
+        CarMotion.attachPressMotion(this, accent)
+        setOnClickListener { openAllAppsOverlay() }
+        val gridIconSize = dp((54 * iconScale).toInt().coerceIn(40, 66))
+        addView(ImageView(context).apply {
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            setImageResource(R.drawable.ic_tile_all_apps)
+        }, LinearLayout.LayoutParams(gridIconSize, gridIconSize))
+        addView(label(13f, HOME_TEXT, bold = true).apply {
+            text = context.getString(R.string.car_home_all_apps)
+            gravity = Gravity.CENTER
+            maxLines = 1
+            ellipsize = TextUtils.TruncateAt.END
+            setShadowLayer(8f, 0f, 2f, Color.argb(230, 0, 0, 0))
+        }, LinearLayout.LayoutParams(match, wrap).apply { topMargin = dp(5) })
+    }
+
+    tilesBar.addView(tilesScroll, LinearLayout.LayoutParams(0, match, 1f))
+    tilesBar.addView(allAppsBtn, LinearLayout.LayoutParams(dp(92), dp(102)).apply { marginStart = dp(10) })
+    root.addView(tilesBar, LinearLayout.LayoutParams(match, dp(110)).apply { topMargin = dp(6) })
 
     // Lay the screen out on a fixed-height design canvas and scale it to fit,
     // so the car (any resolution/density) and the shorter on-phone preview
     // show the same proportions instead of squeezing the hero away.
     frame.addView(FitHeightCanvas(context, dp(HOME_DESIGN_HEIGHT_DP)).apply { addView(root) }, FrameLayout.LayoutParams(match, match))
+    frame.addView(allAppsOverlay, FrameLayout.LayoutParams(match, match))
+    YouTubeMusicHolder.attachBackgroundHost(frame)
     val customHeader = app.x3pro.settings.AppSettings.carHeaderTitle(context)
     if (customHeader.isNotBlank()) {
         val headerTv = TextView(context).apply {
@@ -784,8 +988,17 @@ fun buildHomeContent(
         )
     }
     if (app.x3pro.settings.AppSettings.autoNightDim(context)) {
-        val hr = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
-        if (hr >= 19 || hr < 6) {
+        val prayerToday = PrayerPrefs.today(context)
+        val isNight = if (prayerToday != null) {
+            val nowMin = PrayerPrefs.nowMinutes(context)
+            val fajrMin = prayerToday.minutes["fajr"] ?: 360
+            val maghribMin = prayerToday.minutes["maghrib"] ?: 1140
+            nowMin >= maghribMin || nowMin < fajrMin
+        } else {
+            val hr = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+            hr >= 19 || hr < 6
+        }
+        if (isNight) {
             frame.addView(View(context).apply {
                 setBackgroundColor(Color.argb(65, 0, 0, 0))
                 isClickable = false
@@ -799,29 +1012,61 @@ fun buildHomeContent(
     val tick = object : Runnable {
         override fun run() {
             batteryView.visibility = View.GONE
+            YouTubeMusicHolder.refreshState()
             val radioPlaying = RadioPlayerHolder.isActive()
             val quranPlaying = QuranPlayerHolder.isActive()
-            val extPlaying = !radioPlaying && !quranPlaying && NowPlayingInfo.hasExternalSession()
-            if (radioPlaying || quranPlaying || extPlaying) {
-                bgStopBtn.text = when {
-                    extPlaying -> "■ إيقاف الصوت"
-                    radioPlaying -> "■ إيقاف الإذاعة"
-                    else -> "■ إيقاف القرآن"
-                }
-                bgStopBtn.visibility = if (radioPlaying || quranPlaying) View.VISIBLE else View.GONE
+            val ytMusicPlaying = !radioPlaying && !quranPlaying && YouTubeMusicHolder.isActive()
+            val extPlaying = !radioPlaying && !quranPlaying && !ytMusicPlaying && NowPlayingInfo.hasExternalSession()
+            if (radioPlaying || quranPlaying || ytMusicPlaying || extPlaying) {
+                bgStopBtn.visibility = View.GONE
                 val activeTitle = when {
-                    extPlaying -> NowPlayingInfo.summary() ?: "الصوت الخارجي"
-                    else -> NowPlayingInfo.title?.takeIf { it.isNotBlank() }
-                        ?: if (radioPlaying) "الإذاعة المباشرة" else "القرآن الكريم"
+                    ytMusicPlaying -> YouTubeMusicHolder.title?.takeIf { it.isNotBlank() } ?: "YouTube Music"
+                    else -> NowPlayingInfo.title?.takeIf { it.isNotBlank() } ?: when {
+                        radioPlaying -> "الإذاعة المباشرة"
+                        quranPlaying -> "القرآن الكريم"
+                        else -> "الصوت الخارجي"
+                    }
+                }
+                val activeSub = when {
+                    ytMusicPlaying -> YouTubeMusicHolder.artist?.takeIf { it.isNotBlank() } ?: "YouTube Music"
+                    else -> NowPlayingInfo.artist?.takeIf { it.isNotBlank() } ?: when {
+                        radioPlaying -> "البث الإذاعي"
+                        quranPlaying -> "تلاوة القرآن"
+                        else -> "مشغّل الهاتف"
+                    }
                 }
                 mediaTitleTv.text = activeTitle
+                mediaSubTv.text = activeSub
+                mediaSourceIcon.setImageResource(when {
+                    radioPlaying -> R.drawable.ic_tile_radio
+                    quranPlaying -> R.drawable.ic_tile_quran
+                    else -> R.drawable.ic_tile_youtube_music
+                })
                 val isPlayingNow = when {
+                    ytMusicPlaying -> YouTubeMusicHolder.isPlaying
                     extPlaying -> NowPlayingInfo.isPlaying
                     else -> (QuranPlayerHolder.player?.playWhenReady ?: RadioPlayerHolder.player?.playWhenReady) ?: NowPlayingInfo.isPlaying
                 }
                 mediaPlayPauseBtn.text = if (isPlayingNow) "⏸" else "▶"
-                mediaPrevBtn.visibility = if (quranPlaying || extPlaying) View.VISIBLE else View.GONE
-                mediaNextBtn.visibility = if (quranPlaying || extPlaying) View.VISIBLE else View.GONE
+                val hasTrackControls = quranPlaying || ytMusicPlaying || extPlaying
+                mediaPrevBtn.visibility = if (hasTrackControls) View.VISIBLE else View.GONE
+                mediaNextBtn.visibility = if (hasTrackControls) View.VISIBLE else View.GONE
+                val progFrac = when {
+                    quranPlaying -> {
+                        val qp = QuranPlayerHolder.player
+                        if (qp != null && qp.duration > 0L) (qp.currentPosition.toFloat() / qp.duration.toFloat()).coerceIn(0f, 1f) else -1f
+                    }
+                    ytMusicPlaying -> YouTubeMusicHolder.progressFraction
+                    else -> -1f
+                }
+                if (progFrac >= 0f) {
+                    (mediaProgressFill.layoutParams as LinearLayout.LayoutParams).weight = progFrac.coerceAtLeast(0.01f)
+                    (mediaProgressRest.layoutParams as LinearLayout.LayoutParams).weight = (1f - progFrac).coerceAtLeast(0.01f)
+                    mediaProgressTrack.requestLayout()
+                    mediaProgressTrack.visibility = View.VISIBLE
+                } else {
+                    mediaProgressTrack.visibility = View.GONE
+                }
                 mediaBar.visibility = View.VISIBLE
             } else {
                 bgStopBtn.visibility = View.GONE

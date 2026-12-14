@@ -426,6 +426,7 @@ fun buildQuranContent(context: Context): QuranContent {
             }
         }
         RadioPlayerHolder.stop()
+        YouTubeMusicHolder.pause()
         saveNow()
         existing?.release()
         val p = ExoPlayer.Builder(context.applicationContext)

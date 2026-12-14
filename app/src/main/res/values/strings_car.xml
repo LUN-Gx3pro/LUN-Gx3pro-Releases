@@ -155,4 +155,6 @@
     <string name="car_readings_dtc_failed">Scan failed</string>
     <string name="car_tile_settings">Settings</string>
     <string name="car_tile_assistant">Gemini</string>
+    <string name="car_home_all_apps">All Apps</string>
+    <string name="car_home_all_apps_title">Enabled Apps</string>
 </resources>

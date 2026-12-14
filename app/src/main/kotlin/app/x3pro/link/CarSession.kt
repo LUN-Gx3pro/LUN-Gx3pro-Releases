@@ -12,14 +12,13 @@ import app.x3pro.usb.UsbAccessoryConnection
 import app.x3pro.video.CarDisplay
 import app.x3pro.video.CarHomePresentation
 import app.x3pro.video.DRAMA_LIVE_URL
-import app.x3pro.video.YOUTUBE_KIDS_URL
+import app.x3pro.video.YOUTUBE_MUSIC_URL
 import app.x3pro.video.YOUTUBE_URL
 import app.x3pro.video.CarVideoEncoder
 import app.x3pro.video.VideoEncoder
 import app.x3pro.video.WeatherProvider
 import org.json.JSONObject
 import java.util.ArrayDeque
-import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * One connection to the head unit: ADB transport, PXC control, mirror
@@ -44,13 +43,14 @@ class CarSession(
     private var transport: CarTransport? = null
     private var config: CaptureConfig? = null
     private var lastBitRate: Int = -1
+    private var playedConnectChime: Boolean = false
     private var encoder: VideoEncoder? = null
     private var pxc: PxcChannel? = null
     private val features = CarFeatures(context)
     private val display = CarDisplay(context, buildList {
         add(CarHomePresentation.Tile(ui.getString(R.string.car_tile_phone_screen), R.drawable.ic_tile_phone_screen, "tile_mirror") { openMirror() })
         add(CarHomePresentation.Tile("YouTube", R.drawable.ic_tile_youtube, "tile_youtube") { openYouTube() })
-        add(CarHomePresentation.Tile("YouTube Kids", R.drawable.ic_tile_youtube_kids, "tile_youtube_kids") { openYouTubeKids() })
+        add(CarHomePresentation.Tile("YouTube Music", R.drawable.ic_tile_youtube_music, "tile_youtube_music") { openYouTubeMusic() })
         add(CarHomePresentation.Tile(ui.getString(R.string.car_tile_drama_live), R.drawable.ic_tile_drama_live, "tile_drama_live") { openDramaLive() })
         add(CarHomePresentation.Tile(ui.getString(R.string.car_tile_radio), R.drawable.ic_tile_radio, "tile_radio") { openRadio() })
         add(CarHomePresentation.Tile(ui.getString(R.string.car_tile_quran), R.drawable.ic_tile_quran, "tile_quran") { openQuran() })
@@ -304,6 +304,7 @@ class CarSession(
         android.os.Handler(android.os.Looper.getMainLooper()).post {
             app.x3pro.video.RadioPlayerHolder.stop()
             app.x3pro.video.QuranPlayerHolder.stop(context)
+            app.x3pro.video.YouTubeMusicHolder.stop()
         }
         app.x3pro.video.VoiceOverlayController.clearSession()
         statsHandler.removeCallbacks(streamHealthTick)
@@ -336,9 +337,9 @@ class CarSession(
         setVideoMode(true)
     }
 
-    private fun openYouTubeKids() {
-        display.showWeb(YOUTUBE_KIDS_URL)
-        setVideoMode(true)
+    private fun openYouTubeMusic() {
+        display.showWeb(YOUTUBE_MUSIC_URL)
+        setVideoMode(false)
     }
 
     private fun openDramaLive() {
@@ -401,6 +402,7 @@ class CarSession(
             app.x3pro.voice.VoiceIntent.MAPS -> Unit
             app.x3pro.voice.VoiceIntent.QURAN -> openQuran()
             app.x3pro.voice.VoiceIntent.RADIO -> openRadio()
+            app.x3pro.voice.VoiceIntent.YOUTUBE_MUSIC -> openYouTubeMusic()
             app.x3pro.voice.VoiceIntent.YOUTUBE -> openYouTube()
             app.x3pro.voice.VoiceIntent.DRAMA -> openDramaLive()
             app.x3pro.voice.VoiceIntent.SETTINGS -> openSettings()
@@ -416,7 +418,10 @@ class CarSession(
                 if (display.mode == CarDisplay.Mode.QURAN) exitToHome()
             }
             // The WebView (YouTube / Maps / drama) is destroyed on leaving, which also ends its audio.
-            app.x3pro.voice.VoiceIntent.CLOSE_YOUTUBE -> if (display.mode == CarDisplay.Mode.WEB) exitToHome()
+            app.x3pro.voice.VoiceIntent.CLOSE_YOUTUBE -> {
+                app.x3pro.video.YouTubeMusicHolder.stop()
+                if (display.mode == CarDisplay.Mode.WEB) exitToHome()
+            }
             app.x3pro.voice.VoiceIntent.CLOSE_SCREEN -> if (display.mode != CarDisplay.Mode.HOME) exitToHome()
             else -> return false
         }
@@ -527,6 +532,10 @@ class CarSession(
         }
         logger.log("data stream open; encoded so far=$framesEncoded, requesting keyframe")
         ConnectionStateHolder.update { it.copy(phase = ConnectionPhase.STREAMING) }
+        if (!playedConnectChime) {
+            playedConnectChime = true
+            app.x3pro.video.CarAudioRouter.playConnectionChime()
+        }
         encoder?.requestKeyFrame()
         startStreamHealthLog()
     }

@@ -174,4 +174,6 @@
     <string name="car_readings_dtc_failed">تعذّر الفحص</string>
     <string name="car_tile_settings">الإعدادات</string>
     <string name="car_tile_assistant">مساعد Gemini</string>
+    <string name="car_home_all_apps">كل التطبيقات</string>
+    <string name="car_home_all_apps_title">التطبيقات المفعّلة</string>
 </resources>

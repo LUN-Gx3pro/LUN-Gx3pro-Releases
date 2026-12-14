@@ -9,11 +9,13 @@ import android.graphics.drawable.Drawable
 import android.util.LruCache
 import app.x3pro.settings.AppSettings
 import org.json.JSONObject
+import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.InputStream
 import java.net.HttpURLConnection
 import java.net.URL
+import java.security.MessageDigest
 import java.util.zip.ZipInputStream
 
 /**
@@ -47,6 +49,7 @@ object ThemePackManager {
         val type: String,
         val sizeKb: Int,
         val downloadUrl: String,
+        val sha256: String = "",
     )
 
     data class ImportResult(
@@ -90,8 +93,10 @@ object ThemePackManager {
         }
         val iconsDir = File(packDirFor(packsRoot(context), packId) ?: return null, "icons")
         if (!iconsDir.isDirectory) return null
-        val candidate = listOf("$key.png", "$key.webp", "$key.jpg", "$key.jpeg")
-            .map { File(iconsDir, it) }
+        val baseKey = key.removePrefix("tile_")
+        val keys = listOf(key, "tile_$baseKey", baseKey).distinct()
+        val exts = listOf("png", "webp", "jpg", "jpeg")
+        val candidate = keys.flatMap { k -> exts.map { ext -> File(iconsDir, "$k.$ext") } }
             .firstOrNull { it.isFile } ?: return null
 
         val bmp = decodeBoundedBitmap(candidate, 256) ?: return null
@@ -242,9 +247,10 @@ object ThemePackManager {
                 val type = obj.optString("type", "bundle")
                 val sizeKb = obj.optInt("sizeKb", 0)
                 val rawUrl = obj.optString("downloadUrl")
+                val sha256 = obj.optString("sha256", "").trim().lowercase()
                 if (id.isBlank() || rawUrl.isBlank()) continue
                 val fullUrl = if (rawUrl.startsWith("http")) rawUrl else SITE_BASE_URL + rawUrl.trimStart('/')
-                out.add(RemotePack(id, name, subtitle, type, sizeKb, fullUrl))
+                out.add(RemotePack(id, name, subtitle, type, sizeKb, fullUrl, sha256))
             }
             return out
         } finally {
@@ -252,7 +258,11 @@ object ThemePackManager {
         }
     }
 
-    fun downloadAndInstall(context: Context, downloadUrl: String): ImportResult {
+    fun downloadAndInstall(
+        context: Context,
+        downloadUrl: String,
+        expectedSha256: String = "",
+    ): ImportResult {
         return runCatching {
             val conn = (URL(downloadUrl).openConnection() as HttpURLConnection).apply {
                 connectTimeout = 10000
@@ -261,7 +271,29 @@ object ThemePackManager {
             }
             try {
                 if (conn.responseCode !in 200..299) error("HTTP ${conn.responseCode}")
-                conn.inputStream.use { importFromStream(context, it) }
+                val bytes = conn.inputStream.use { input ->
+                    val out = ByteArrayOutputStream()
+                    val buf = ByteArray(8192)
+                    var total = 0
+                    while (true) {
+                        val n = input.read(buf)
+                        if (n <= 0) break
+                        total += n
+                        if (total > MAX_TOTAL_BYTES) error("Pack exceeds size limit")
+                        out.write(buf, 0, n)
+                    }
+                    out.toByteArray()
+                }
+                if (expectedSha256.isBlank()) {
+                    error("Missing SHA-256 checksum in catalog")
+                }
+                val actual = MessageDigest.getInstance("SHA-256")
+                    .digest(bytes)
+                    .joinToString("") { "%02x".format(it) }
+                if (!actual.equals(expectedSha256.trim(), ignoreCase = true)) {
+                    error("Checksum mismatch")
+                }
+                ByteArrayInputStream(bytes).use { importFromStream(context, it) }
             } finally {
                 conn.disconnect()
             }

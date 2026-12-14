@@ -5,7 +5,7 @@ import app.x3pro.diagnostics.DiagnosticLogger
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
-/** Head unit's CONFIG_CAPTURE request (layout in claude/roadmap.md). */
+/** Head unit's CONFIG_CAPTURE request (layout in internal protocol notes). */
 data class CaptureConfig(
     val width: Int,
     val height: Int,

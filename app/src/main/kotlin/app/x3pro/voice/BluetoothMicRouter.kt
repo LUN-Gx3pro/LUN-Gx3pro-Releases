@@ -174,12 +174,12 @@ object BluetoothMicRouter {
         receiver = r
         runCatching {
             // ACTION_SCO_AUDIO_STATE_UPDATED is a protected system broadcast.
-            if (Build.VERSION.SDK_INT >= 33) {
-                app.registerReceiver(r, IntentFilter(AudioManager.ACTION_SCO_AUDIO_STATE_UPDATED), Context.RECEIVER_NOT_EXPORTED)
-            } else {
-                @Suppress("UnspecifiedRegisterReceiverFlag")
-                app.registerReceiver(r, IntentFilter(AudioManager.ACTION_SCO_AUDIO_STATE_UPDATED))
-            }
+            androidx.core.content.ContextCompat.registerReceiver(
+                app,
+                r,
+                IntentFilter(AudioManager.ACTION_SCO_AUDIO_STATE_UPDATED),
+                androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED,
+            )
         }.onFailure { receiver = null }
     }
 

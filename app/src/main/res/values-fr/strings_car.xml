@@ -159,4 +159,6 @@
     <string name="car_readings_dtc_failed">Échec de l’analyse</string>
     <string name="car_tile_settings">Paramètres</string>
     <string name="car_tile_assistant">Assistant Gemini</string>
+    <string name="car_home_all_apps">Toutes</string>
+    <string name="car_home_all_apps_title">Applications activées</string>
 </resources>

@@ -13,7 +13,7 @@ import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * Device side of the ADB-over-AOA link the head unit speaks. Wire behaviour
- * matches what was confirmed from CarbitLink's libjadbd (claude/roadmap.md):
+ * matches what was confirmed from CarbitLink's libjadbd (internal protocol notes):
  * a 24-byte zero write before reading, jadbd's exact CNXN reply, and header
  * and payload sent as separate writes. Streams follow the public ADB spec:
  * OPEN -> OKAY(local, remote), WRTE needs an OKAY before the next WRTE.
@@ -196,7 +196,7 @@ class AdbTransport(
     private fun handlePacket(cmd: Int, arg0: Int, arg1: Int, payload: ByteArray) {
         when (cmd) {
             CMD_CNXN -> {
-                // Values per libjadbd TransportBase::handleConn (claude/roadmap.md).
+                // Values per libjadbd TransportBase::handleConn (internal protocol notes).
                 val isNew = (arg0 == VERSION || arg0 == VERSION_SKIP_CHECKSUM) && arg1 != 0x1000
                 maxData = if (isNew) arg1 else 4096
                 logger.log("CNXN from head unit v=0x${Integer.toHexString(arg0)} maxdata=$arg1 '${ascii(payload)}'")

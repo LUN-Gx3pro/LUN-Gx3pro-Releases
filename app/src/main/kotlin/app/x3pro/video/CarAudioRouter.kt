@@ -14,7 +14,7 @@ import app.x3pro.settings.AppSettings
  * car's Bluetooth speakers, the same path Android Auto audio already uses.
  *
  * Why this is needed: CarbitLink's USB wire protocol carries no audio (see
- * AaAudioPlayer / claude/roadmap.md), so sound reaches the car over the car's
+ * AaAudioPlayer / internal protocol notes), so sound reaches the car over the car's
  * own Bluetooth A2DP. Android Auto works because AaAudioPlayer explicitly
  * points its AudioTrack at the A2DP device, which also wakes A2DP out of its
  * "suspended" state. YouTube and the players used default routing, so with A2DP idle
@@ -92,7 +92,52 @@ class CarAudioRouter(private val context: Context) {
         keepAlive = null
     }
 
-    private companion object {
-        const val TAG = "CarAudioRouter"
+    companion object {
+        private const val TAG = "CarAudioRouter"
+        /** Plays a soft two-note ascending chime when the car connection goes live. */
+        fun playConnectionChime() {
+            Thread {
+                runCatching {
+                    val sampleRate = 44100
+                    val note1Samples = (sampleRate * 0.14).toInt()
+                    val note2Samples = (sampleRate * 0.24).toInt()
+                    val total = note1Samples + note2Samples
+                    val pcm = ShortArray(total)
+                    for (i in 0 until total) {
+                        val inFirst = i < note1Samples
+                        val freq = if (inFirst) 523.25 else 783.99
+                        val localIdx = if (inFirst) i else i - note1Samples
+                        val localLen = if (inFirst) note1Samples else note2Samples
+                        val t = localIdx.toDouble() / sampleRate
+                        val attack = (localIdx / (sampleRate * 0.015)).coerceAtMost(1.0)
+                        val decay = 1.0 - (localIdx.toDouble() / localLen)
+                        val env = attack * decay * decay
+                        val sample = kotlin.math.sin(2.0 * Math.PI * freq * t) * env * 0.20
+                        pcm[i] = (sample * Short.MAX_VALUE).toInt().coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt()).toShort()
+                    }
+                    val attrs = android.media.AudioAttributes.Builder()
+                        .setUsage(android.media.AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                        .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .build()
+                    val format = android.media.AudioFormat.Builder()
+                        .setSampleRate(sampleRate)
+                        .setEncoding(android.media.AudioFormat.ENCODING_PCM_16BIT)
+                        .setChannelMask(android.media.AudioFormat.CHANNEL_OUT_MONO)
+                        .build()
+                    val track = android.media.AudioTrack.Builder()
+                        .setAudioAttributes(attrs)
+                        .setAudioFormat(format)
+                        .setTransferMode(android.media.AudioTrack.MODE_STATIC)
+                        .setBufferSizeInBytes(pcm.size * 2)
+                        .build()
+                    track.write(pcm, 0, pcm.size)
+                    track.play()
+                    Thread.sleep(420L)
+                    runCatching { track.stop() }
+                    track.release()
+                }
+            }.apply { isDaemon = true; name = "car-connect-chime" }.start()
+        }
     }
+
 }

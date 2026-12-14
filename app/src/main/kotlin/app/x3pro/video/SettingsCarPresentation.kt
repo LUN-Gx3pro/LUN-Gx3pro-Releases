@@ -85,7 +85,7 @@ fun buildLiveSettingsOverlay(
         }
     }
     leftScrim.setOnClickListener { animatedClose() }
-    settingsPanel = buildSettingsContent(context, onLiveChange = { rebuildPreview() }, onClose = animatedClose)
+    settingsPanel = buildSettingsContent(context, tiles = tiles, onLiveChange = { rebuildPreview() }, onClose = animatedClose)
 
     halfRow.addView(leftScrim, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 0.7f))
     val panelLp = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1.3f).apply {
@@ -101,6 +101,7 @@ fun buildLiveSettingsOverlay(
 
 fun buildSettingsContent(
     context: Context,
+    tiles: List<CarHomePresentation.Tile> = emptyList(),
     onLiveChange: () -> Unit = {},
     onClose: () -> Unit,
 ): SettingsCarContent {
@@ -114,11 +115,11 @@ fun buildSettingsContent(
     val root = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
         background = GradientDrawable().apply {
-            cornerRadius = dp(20).toFloat()
-            setColor(Color.parseColor("#EB12151B"))
-            setStroke(dp(1), Color.parseColor("#334155"))
+            cornerRadius = dp(12).toFloat()
+            setColor(Color.parseColor("#F511161D"))
+            setStroke(dp(1), Color.parseColor("#2A3340"))
         }
-        elevation = dp(18).toFloat()
+        elevation = dp(2).toFloat()
         setPadding(dp(16), dp(12), dp(16), dp(12))
     }
 
@@ -128,20 +129,23 @@ fun buildSettingsContent(
         setPadding(0, 0, 0, dp(10))
     }
     val titleTv = TextView(context).apply {
-        text = "⚙️ إعدادات شاشة السيارة"
+        text = "إعدادات شاشة السيارة"
         setTextColor(Color.WHITE)
-        textSize = 17f
+        textSize = 16.5f
         setTypeface(null, android.graphics.Typeface.BOLD)
     }
     val closeBtn = Button(context).apply {
         text = "حفظ وعودة"
         setTextColor(Color.BLACK)
+        textSize = 13.5f
+        isAllCaps = false
+        minHeight = dp(38)
+        minimumHeight = dp(38)
         background = GradientDrawable().apply {
-            cornerRadius = dp(12).toFloat()
+            cornerRadius = dp(8).toFloat()
             setColor(accent)
         }
-        setPadding(dp(20), dp(8), dp(20), dp(8))
-        CarMotion.attachPressMotion(this, accent)
+        setPadding(dp(18), dp(6), dp(18), dp(6))
         setOnClickListener { onClose() }
     }
     header.addView(titleTv, LinearLayout.LayoutParams(0, wrap, 1f))
@@ -153,8 +157,9 @@ fun buildSettingsContent(
 
     fun styleSwitch(sw: Switch) = sw.apply {
         val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
-        thumbTintList = ColorStateList(states, intArrayOf(Color.parseColor("#22C55E"), Color.parseColor("#9CA3AF")))
-        trackTintList = ColorStateList(states, intArrayOf(Color.parseColor("#6622C55E"), Color.parseColor("#4B5563")))
+        val trackOn = Color.argb(102, Color.red(accent), Color.green(accent), Color.blue(accent))
+        thumbTintList = ColorStateList(states, intArrayOf(accent, Color.parseColor("#94A3B8")))
+        trackTintList = ColorStateList(states, intArrayOf(trackOn, Color.parseColor("#334155")))
     }
 
     fun subLabel(txt: String) = TextView(context).apply {
@@ -199,21 +204,28 @@ fun buildSettingsContent(
         items.forEachIndexed { idx, (key, title) ->
             val btn = Button(context).apply {
                 text = title
-                textSize = 13f
-                setPadding(dp(8), dp(8), dp(8), dp(8))
+                textSize = 12f
+                maxLines = 1
+                ellipsize = TextUtils.TruncateAt.END
+                gravity = Gravity.CENTER
+                minHeight = dp(40)
+                minimumHeight = dp(40)
+                setPadding(dp(6), dp(4), dp(6), dp(4))
                 isAllCaps = false
             }
             buttons += key to btn
-            row.addView(btn, LinearLayout.LayoutParams(0, wrap, 1f).apply { if (idx > 0) marginStart = dp(6) })
+            row.addView(btn, LinearLayout.LayoutParams(0, dp(40), 1f).apply { if (idx > 0) marginStart = dp(6) })
         }
         var selected = current
         fun styleButtons() {
             buttons.forEach { (k, b) ->
                 val active = k == selected
-                b.setTextColor(if (active) Color.BLACK else Color.WHITE)
+                b.setTextColor(if (active) Color.BLACK else Color.parseColor("#E2E8F0"))
+                b.setTypeface(null, if (active) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
                 b.background = GradientDrawable().apply {
-                    cornerRadius = dp(10).toFloat()
-                    setColor(if (active) accent else Color.parseColor("#23282B"))
+                    cornerRadius = dp(8).toFloat()
+                    setColor(if (active) accent else Color.parseColor("#1B212A"))
+                    setStroke(dp(1), if (active) accent else Color.parseColor("#2E3846"))
                 }
             }
         }
@@ -232,41 +244,35 @@ fun buildSettingsContent(
     data class AccordionEntry(val box: LinearLayout, val content: LinearLayout, val chevron: TextView, val titleTv: TextView)
     val sections = mutableListOf<AccordionEntry>()
 
-    fun addSection(icon: String, title: String, expandedByDefault: Boolean = false, buildContent: (LinearLayout) -> Unit) {
+    fun addSection(@Suppress("UNUSED_PARAMETER") icon: String, title: String, expandedByDefault: Boolean = false, buildContent: (LinearLayout) -> Unit) {
         val card = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             background = GradientDrawable().apply {
-                cornerRadius = dp(14).toFloat()
-                setColor(Color.parseColor("#181D23"))
-                setStroke(dp(1), Color.parseColor("#2A323B"))
+                cornerRadius = dp(10).toFloat()
+                setColor(Color.parseColor("#171C24"))
+                setStroke(dp(1), Color.parseColor("#27303C"))
             }
             setPadding(dp(12), dp(8), dp(12), dp(8))
         }
         val headerRow = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            minimumHeight = dp(46)
+            minimumHeight = dp(44)
             isClickable = true
             isFocusable = true
-        }
-        val iconTv = TextView(context).apply {
-            text = icon
-            textSize = 16f
-            setPadding(0, 0, dp(8), 0)
         }
         val secTitleTv = TextView(context).apply {
             text = title
             setTextColor(if (expandedByDefault) accent else Color.WHITE)
-            textSize = 14.5f
+            textSize = 14f
             setTypeface(null, android.graphics.Typeface.BOLD)
         }
         val chevronTv = TextView(context).apply {
             text = if (expandedByDefault) "▾" else "◂"
             setTextColor(Color.parseColor("#94A3B8"))
-            textSize = 16f
+            textSize = 15f
             setPadding(dp(8), 0, dp(4), 0)
         }
-        headerRow.addView(iconTv, LinearLayout.LayoutParams(wrap, wrap))
         headerRow.addView(secTitleTv, LinearLayout.LayoutParams(0, wrap, 1f))
         headerRow.addView(chevronTv, LinearLayout.LayoutParams(wrap, wrap))
 
@@ -299,10 +305,10 @@ fun buildSettingsContent(
     lateinit var colorDotRef: View
 
     // 1. Appearance & Colors
-    addSection("🎨", "المظهر والألوان", expandedByDefault = true) { sec ->
+    addSection("", "المظهر والألوان", expandedByDefault = true) { sec ->
         sec.addView(subLabel("ثيم الخلفية"))
         sec.addView(optionRow(
-            listOf("amoled" to "AMOLED أسود", "midnight" to "أزرق ليلي", "crimson" to "أحمر رياضي", "gold" to "ذهبي"),
+            listOf("amoled" to "AMOLED", "midnight" to "أزرق ليلي", "crimson" to "أحمر رياضي", "gold" to "ذهبي"),
             AppSettings.carTheme(context),
         ) { picked ->
             AppSettings.setCarTheme(context, picked)
@@ -334,12 +340,17 @@ fun buildSettingsContent(
         }
         val resetColorBtn = Button(context).apply {
             text = "الافتراضي"
-            setTextColor(Color.WHITE)
+            textSize = 12f
+            isAllCaps = false
+            minHeight = dp(34)
+            minimumHeight = dp(34)
+            setTextColor(Color.parseColor("#E2E8F0"))
             background = GradientDrawable().apply {
-                cornerRadius = dp(10).toFloat()
-                setColor(Color.parseColor("#23282B"))
+                cornerRadius = dp(8).toFloat()
+                setColor(Color.parseColor("#1B212A"))
+                setStroke(dp(1), Color.parseColor("#2E3846"))
             }
-            setPadding(dp(14), dp(4), dp(14), dp(4))
+            setPadding(dp(12), dp(4), dp(12), dp(4))
         }
         previewRow.addView(colorDot, LinearLayout.LayoutParams(dp(26), dp(26)))
         previewRow.addView(colorLabel, LinearLayout.LayoutParams(0, wrap, 1f))
@@ -380,53 +391,87 @@ fun buildSettingsContent(
         sec.addView(hueBar, LinearLayout.LayoutParams(match, dp(40)).apply { topMargin = dp(6) })
     }
 
-    // 2. Icons, Dropdown Theme Selector, Size Slider, Shape & Clock
-    addSection("🧩", "الأيقونات والشكل والحجم") { sec ->
-        sec.addView(subLabel("ثيم الأيقونات (قائمة منسدلة)"))
-        val iconThemeOptions = buildList {
-            add("classic" to "كلاسيكي")
-            add("feminine" to "طابع نسائي")
-            add("sporty" to "رياضي شبابي")
+    // 2. Icons, Dropdown Theme Selector (+ delete custom pack), Size Slider, Shape & Clock
+    addSection("", "الأيقونات والشكل والحجم") { sec ->
+        sec.addView(subLabel("ثيم الأيقونات"))
+        val iconThemeOptions = mutableListOf<Pair<String, String>>()
+        val labels = mutableListOf<String>()
+        fun reloadThemeOptions() {
+            iconThemeOptions.clear()
+            iconThemeOptions += "classic" to "كلاسيكي"
+            iconThemeOptions += "feminine" to "طابع نسائي"
+            iconThemeOptions += "sporty" to "رياضي شبابي"
             ThemePackManager.listCustomPacks(context).forEach { pack ->
-                add("pack:${pack.id}" to pack.name)
+                iconThemeOptions += "pack:${pack.id}" to pack.name
             }
+            labels.clear()
+            labels += iconThemeOptions.map { it.second }
         }
-        val labels = iconThemeOptions.map { it.second }
+        reloadThemeOptions()
+
         val adapter = object : ArrayAdapter<String>(context, android.R.layout.simple_spinner_item, labels) {
             override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
-                val tv = (super.getView(position, convertView, parent) as TextView).apply {
+                return (super.getView(position, convertView, parent) as TextView).apply {
                     setTextColor(Color.WHITE)
-                    textSize = 14f
+                    setBackgroundColor(Color.TRANSPARENT)
+                    textSize = 13.5f
+                    maxLines = 1
+                    ellipsize = TextUtils.TruncateAt.END
                     setPadding(dp(12), dp(10), dp(12), dp(10))
                 }
-                return tv
             }
 
             override fun getDropDownView(position: Int, convertView: View?, parent: ViewGroup): View {
-                val tv = (super.getDropDownView(position, convertView, parent) as TextView).apply {
+                return (super.getDropDownView(position, convertView, parent) as TextView).apply {
                     setTextColor(Color.WHITE)
-                    setBackgroundColor(Color.parseColor("#1E242B"))
-                    textSize = 14f
+                    setBackgroundColor(Color.parseColor("#141A22"))
+                    textSize = 13.5f
                     setPadding(dp(14), dp(12), dp(14), dp(12))
                 }
-                return tv
             }
         }
+
+        val themeRow = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        val deletePackBtn = Button(context).apply {
+            text = "حذف الحزمة"
+            textSize = 12f
+            isAllCaps = false
+            minHeight = dp(42)
+            minimumHeight = dp(42)
+            setTextColor(Color.WHITE)
+            background = GradientDrawable().apply {
+                cornerRadius = dp(8).toFloat()
+                setColor(Color.parseColor("#991B1B"))
+                setStroke(dp(1), Color.parseColor("#DC2626"))
+            }
+            setPadding(dp(12), dp(4), dp(12), dp(4))
+            visibility = if (ThemePackManager.isCustomTheme(AppSettings.iconTheme(context))) View.VISIBLE else View.GONE
+        }
+
         val currentThemeKey = AppSettings.iconTheme(context)
         val initialIdx = iconThemeOptions.indexOfFirst { it.first == currentThemeKey }.coerceAtLeast(0)
         var spinnerReady = false
         val themeSpinner = Spinner(context).apply {
             this.adapter = adapter
             background = GradientDrawable().apply {
-                cornerRadius = dp(10).toFloat()
-                setColor(Color.parseColor("#23282B"))
-                setStroke(dp(1), Color.parseColor("#333A3F"))
+                cornerRadius = dp(8).toFloat()
+                setColor(Color.parseColor("#1B212A"))
+                setStroke(dp(1), Color.parseColor("#2E3846"))
             }
+            setPopupBackgroundDrawable(GradientDrawable().apply {
+                cornerRadius = dp(8).toFloat()
+                setColor(Color.parseColor("#141A22"))
+                setStroke(dp(1), Color.parseColor("#334155"))
+            })
             setSelection(initialIdx, false)
             onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
                 override fun onItemSelected(parent: AdapterView<*>?, view: View?, pos: Int, id: Long) {
                     if (!spinnerReady) return
                     val picked = iconThemeOptions.getOrNull(pos)?.first ?: return
+                    deletePackBtn.visibility = if (ThemePackManager.isCustomTheme(picked)) View.VISIBLE else View.GONE
                     if (AppSettings.iconTheme(context) != picked) {
                         AppSettings.setIconTheme(context, picked)
                         onLiveChange()
@@ -436,7 +481,25 @@ fun buildSettingsContent(
             }
             post { spinnerReady = true }
         }
-        sec.addView(themeSpinner, LinearLayout.LayoutParams(match, dp(46)))
+
+        deletePackBtn.setOnClickListener {
+            val active = AppSettings.iconTheme(context)
+            if (ThemePackManager.isCustomTheme(active) && ThemePackManager.deletePack(context, active)) {
+                reloadThemeOptions()
+                adapter.notifyDataSetChanged()
+                spinnerReady = false
+                themeSpinner.setSelection(0, false)
+                themeSpinner.post { spinnerReady = true }
+                deletePackBtn.visibility = View.GONE
+                onLiveChange()
+                Toast.makeText(context, "تم حذف الحزمة", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        themeRow.addView(themeSpinner, LinearLayout.LayoutParams(0, dp(42), 1f))
+        themeRow.addView(deletePackBtn, LinearLayout.LayoutParams(wrap, dp(42)).apply { marginStart = dp(8) })
+        sec.addView(themeRow, LinearLayout.LayoutParams(match, wrap))
+
 
         // Icon size slider
         val curScale = AppSettings.iconScale(context)
@@ -451,11 +514,14 @@ fun buildSettingsContent(
         }
         val resetIconSizeBtn = Button(context).apply {
             text = "100%"
-            setTextColor(Color.WHITE)
+            setTextColor(Color.parseColor("#E2E8F0"))
             textSize = 12f
+            minHeight = dp(32)
+            minimumHeight = dp(32)
             background = GradientDrawable().apply {
                 cornerRadius = dp(8).toFloat()
-                setColor(Color.parseColor("#23282B"))
+                setColor(Color.parseColor("#1B212A"))
+                setStroke(dp(1), Color.parseColor("#2E3846"))
             }
             setPadding(dp(10), dp(2), dp(10), dp(2))
         }
@@ -488,7 +554,7 @@ fun buildSettingsContent(
         sec.addView(subLabel("شكل الأيقونات"))
         sec.addView(optionRow(
             listOf(
-                "frameless" to "حر بدون إطار",
+                "frameless" to "بدون إطار",
                 "circle" to "دائري",
                 "squircle" to "مربع ناعم",
                 "hex" to "سداسي",
@@ -510,7 +576,7 @@ fun buildSettingsContent(
     }
 
     // 3. Wallpapers (with long-press trash delete for custom wallpapers)
-    addSection("🖼️", "خلفيات الشاشة (اضغط مطولاً للحذف)") { sec ->
+    addSection("", "خلفيات الشاشة") { sec ->
         val wpScroll = android.widget.HorizontalScrollView(context).apply {
             isHorizontalScrollBarEnabled = false
         }
@@ -547,7 +613,7 @@ fun buildSettingsContent(
                 thumbBox.addView(thumbView, FrameLayout.LayoutParams(dp(130), dp(58)))
 
                 val trashBtn = TextView(context).apply {
-                    text = "🗑️"
+                    text = "✕"
                     textSize = 14f
                     gravity = Gravity.CENTER
                     background = GradientDrawable().apply {
@@ -579,7 +645,7 @@ fun buildSettingsContent(
                     isClickable = true
                     isFocusable = true
                     isLongClickable = true
-                    CarMotion.attachPressMotion(this, accent)
+                    // subtle feedback without bounce
                     addView(thumbBox, LinearLayout.LayoutParams(dp(130), dp(58)))
                     addView(TextView(context).apply {
                         text = item.label
@@ -616,7 +682,7 @@ fun buildSettingsContent(
     }
 
     // 4. Du'a (Frameless + Font Size Slider + Color Picker)
-    addSection("🤲", "الدعاء والمظهر النصي") { sec ->
+    addSection("", "الدعاء والمظهر النصي") { sec ->
         addToggle(sec, "إظهار شريط الأدعية (بدون إطار)", "show_dua", true)
 
         val curSp = AppSettings.duaFontSizeSp(context)
@@ -661,7 +727,7 @@ fun buildSettingsContent(
     }
 
     // 5. Ambient Lights
-    addSection("🌈", "أضواء الأومبيانس (Ambient)") { sec ->
+    addSection("", "أضواء الأومبيانس (Ambient)") { sec ->
         addToggle(sec, "تفعيل إضاءة الأومبيانس (Ambient)", "ambient_edge_enabled", true)
         fun ambientModeLabel() = "نمط الأومبيانس: " + when (AppSettings.ambientMode(context)) {
             "rgb" -> "RGB (ألوان متعددة متحركة)"
@@ -717,7 +783,7 @@ fun buildSettingsContent(
     }
 
     // 6. Voice Assistant
-    addSection("🎙️", "المساعد الصوتي") { sec ->
+    addSection("", "المساعد الصوتي") { sec ->
         val wakeSwitch = styleSwitch(Switch(context)).apply {
             text = "الاستدعاء الصوتي (مرحبا جيلي)"
             setTextColor(Color.WHITE)
@@ -787,16 +853,16 @@ fun buildSettingsContent(
     }
 
     // 7. Show/Hide Apps & Widgets (Quran is permanently visible and excluded from hiding)
-    addSection("📺", "التطبيقات والأدوات (إظهار / إخفاء)") { sec ->
-        sec.addView(subLabel("🎬 المرئيات والفيديو"))
+    addSection("", "التطبيقات والأدوات (إظهار / إخفاء)") { sec ->
+        sec.addView(subLabel("المرئيات والفيديو"))
         addToggle(sec, "YouTube", "tile_youtube", true)
         addToggle(sec, "دراما تيفي (Drama Live)", "tile_drama_live", true)
-        addToggle(sec, "YouTube Kids", "tile_youtube_kids", true)
+        addToggle(sec, "YouTube Music", "tile_youtube_music", true)
 
-        sec.addView(subLabel("📻 السمعيات"))
+        sec.addView(subLabel("السمعيات"))
         addToggle(sec, "الإذاعة (الراديو)", "tile_radio", true)
 
-        sec.addView(subLabel("🧭 الأدوات"))
+        sec.addView(subLabel("الأدوات"))
         addToggle(sec, "عداد السرعة GPS", "show_speed", true)
         addToggle(sec, "الطقس", "show_weather", false)
         addToggle(sec, "الساعة والتاريخ", "show_clock", true)
@@ -806,18 +872,81 @@ fun buildSettingsContent(
         addToggle(sec, "أيقونة مواقيت الصلاة", "tile_prayer", true)
         addToggle(sec, "مساعد Gemini الصوتي", "tile_assistant", true)
 
-        sec.addView(subLabel("ℹ️ المعلومات"))
+        sec.addView(subLabel("المعلومات"))
         addToggle(sec, "دليل السيارة (GX3 Pro)", "tile_guide", true)
         addToggle(sec, "عداد CVT", "tile_cvt", true)
         addToggle(sec, "قارئ OBD", "tile_readings", true)
+
+        val orderable = tiles.filter { it.key.isNotEmpty() }
+        if (orderable.isNotEmpty()) {
+            sec.addView(subLabel("ترتيب الأيقونات في الشريط الرئيسي"))
+            val orderBox = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+            fun rebuildOrderList() {
+                orderBox.removeAllViews()
+                val sorted = AppSettings.sortTiles(context, orderable)
+                sorted.forEachIndexed { idx, tile ->
+                    val r = LinearLayout(context).apply {
+                        orientation = LinearLayout.HORIZONTAL
+                        gravity = Gravity.CENTER_VERTICAL
+                        setPadding(dp(10), dp(6), dp(10), dp(6))
+                        background = GradientDrawable().apply {
+                            cornerRadius = dp(8).toFloat()
+                            setColor(Color.parseColor("#181F29"))
+                            setStroke(dp(1), Color.parseColor("#2A3442"))
+                        }
+                    }
+                    r.addView(TextView(context).apply {
+                        text = tile.label
+                        setTextColor(Color.WHITE)
+                        textSize = 13f
+                    }, LinearLayout.LayoutParams(0, wrap, 1f))
+                    fun moveBtn(sym: String, enabled: Boolean, delta: Int) = TextView(context).apply {
+                        text = sym
+                        setTextColor(if (enabled) Color.WHITE else Color.parseColor("#475569"))
+                        textSize = 12f
+                        gravity = Gravity.CENTER
+                        background = GradientDrawable().apply {
+                            cornerRadius = dp(6).toFloat()
+                            setColor(Color.parseColor("#232C3A"))
+                        }
+                        isEnabled = enabled
+                        isClickable = enabled
+                        if (enabled) {
+                            setOnClickListener {
+                                val keys = sorted.map { it.key }.toMutableList()
+                                val swap = idx + delta
+                                if (swap in keys.indices) {
+                                    val tmp = keys[idx]
+                                    keys[idx] = keys[swap]
+                                    keys[swap] = tmp
+                                    AppSettings.setTileOrder(context, keys)
+                                    rebuildOrderList()
+                                    onLiveChange()
+                                }
+                            }
+                        }
+                    }
+                    r.addView(moveBtn("▲", idx > 0, -1), LinearLayout.LayoutParams(dp(34), dp(30)).apply { marginEnd = dp(6) })
+                    r.addView(moveBtn("▼", idx < sorted.lastIndex, 1), LinearLayout.LayoutParams(dp(34), dp(30)))
+                    orderBox.addView(r, LinearLayout.LayoutParams(match, wrap).apply { topMargin = dp(6) })
+                }
+            }
+            rebuildOrderList()
+            sec.addView(orderBox, LinearLayout.LayoutParams(match, wrap).apply { topMargin = dp(4) })
+        }
     }
 
     val resetPosBtn = Button(context).apply {
-        text = "🔄 إعادة ضبط مواقع البطاقات المسحوبة"
-        setTextColor(Color.WHITE)
+        text = "إعادة ضبط مواقع البطاقات المسحوبة"
+        textSize = 13f
+        isAllCaps = false
+        minHeight = dp(40)
+        minimumHeight = dp(40)
+        setTextColor(Color.parseColor("#E2E8F0"))
         background = GradientDrawable().apply {
-            cornerRadius = dp(12).toFloat()
-            setColor(Color.parseColor("#23282B"))
+            cornerRadius = dp(8).toFloat()
+            setColor(Color.parseColor("#1B212A"))
+            setStroke(dp(1), Color.parseColor("#2E3846"))
         }
         setOnClickListener {
             val p = androidx.preference.PreferenceManager.getDefaultSharedPreferences(context)

@@ -6,7 +6,7 @@ import org.json.JSONObject
 /**
  * Named snapshots of the video/AA settings that actually vary per car
  * (screen shape, resolution, DPI, fill mode, bitrate, audio routing) --
- * multi-car management from claude/roadmap.md's feasibility check, scoped
+ * multi-car management from the feasibility check, scoped
  * down to "save/load a settings snapshot by name" rather than a full
  * per-car device/connection registry, which this app has no concept of
  * (CarbitLink doesn't identify *which* car is connected, just that one is).

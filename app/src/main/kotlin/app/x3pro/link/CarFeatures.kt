@@ -13,7 +13,7 @@ import org.json.JSONObject
 
 /**
  * Answers the head unit's own feature requests on the PXC main channel.
- * Reply formats CONFIRMED from CarbitLink's handlers (claude/roadmap.md):
+ * Reply formats CONFIRMED from CarbitLink's handlers (internal protocol notes):
  * - 0x10430 QUERY_GPS -> {"status", "longitude", "latitude", "speed",
  *   "altitude", "course", "time", address fields} (pp/m0.java)
  * - 0x10750 CHECK_APP_NETWORKING_CAPABILITY -> {"status": 0|1} (pp/i.java)

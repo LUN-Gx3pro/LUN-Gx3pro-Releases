@@ -20,12 +20,11 @@ class BluetoothAutoConnectReceiver : BroadcastReceiver() {
         val action = intent.action ?: return
         val savedCar = AppSettings.wirelessCar(context) ?: return
         val registeredBt = AppSettings.carBluetoothAddress(context)
-        val device = if (Build.VERSION.SDK_INT >= 33) {
-            intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice::class.java)
-        } else {
-            @Suppress("DEPRECATION")
-            intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE)
-        }
+        val device = androidx.core.content.IntentCompat.getParcelableExtra(
+            intent,
+            BluetoothDevice.EXTRA_DEVICE,
+            BluetoothDevice::class.java,
+        )
 
         if (action == BluetoothDevice.ACTION_ACL_DISCONNECTED) {
             if (registeredBt != null && device?.address.equals(registeredBt, ignoreCase = true)) {
@@ -46,13 +45,13 @@ class BluetoothAutoConnectReceiver : BroadcastReceiver() {
             intent.getIntExtra(BluetoothProfile.EXTRA_STATE, -1) == BluetoothProfile.STATE_CONNECTED
 
         if (!isAclConnect && !isProfileConnect) return
-        if (isAclConnect && registeredBt == null) return
-        if (registeredBt != null && !device?.address.equals(registeredBt, ignoreCase = true)) return
+        if (registeredBt == null || device == null) return
+        if (!device.address.equals(registeredBt, ignoreCase = true)) return
 
         val snap = ConnectionStateHolder.snapshot
         if (snap.phase == ConnectionPhase.STREAMING) return
         val alreadySearching = snap.wireless == WirelessPhase.SEARCHING || snap.wireless == WirelessPhase.CONNECTING
-        if (alreadySearching && registeredBt == null) return
+        if (alreadySearching) return
 
         Log.i("BtAutoConnect", "Car BT connected ($action) -- starting wireless for ${savedCar.name}")
         val serviceIntent = Intent(context, UsbLinkForegroundService::class.java)

@@ -13,7 +13,6 @@ import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
 import android.os.Looper
-import android.util.TypedValue
 import android.view.View
 import app.x3pro.i18n.AppFonts
 import app.x3pro.settings.AppSettings

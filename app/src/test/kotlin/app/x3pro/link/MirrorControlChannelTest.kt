@@ -14,7 +14,7 @@ import org.mockito.Mockito.`when`
 /**
  * Headless coverage for tcp:10921 (mirror control): no USB, no AdbTransport
  * -- [FakeStream] stands in for the wire, [FakeMirrorHost] for [CarSession].
- * Part of the Stream-interface extraction from claude/roadmap.md's "Future
+ * Part of the Stream-interface extraction from the "Future
  * ideas" headless testing harness.
  */
 class MirrorControlChannelTest {
@@ -44,7 +44,7 @@ class MirrorControlChannelTest {
 
     @Test
     fun `CONFIG_CAPTURE reaches the host parsed, and replies with H264 + encode size`() {
-        val body = ByteBuffer.allocate(20).order(ByteOrder.LITTLE_ENDIAN)
+        val body = ByteBuffer.allocate(24).order(ByteOrder.LITTLE_ENDIAN)
             .putShort(1920).putShort(720).putInt(0).putInt(2).putInt(0)
             .putShort(0).putShort(0).putInt(4_194_304).array()
 

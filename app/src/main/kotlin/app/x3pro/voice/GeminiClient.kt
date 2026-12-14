@@ -45,7 +45,14 @@ object GeminiClient {
     private const val MIN_ATTEMPT_MS = 1_500L
     private const val PREF_FILE = "x3pro_prefs"
     private const val PREF_MODEL = "gemini_working_model"
-    private val FALLBACK_MODELS = listOf("gemini-2.5-flash-lite", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash")
+    private val FALLBACK_MODELS = listOf("gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash-lite")
+
+    fun carSystemPrompt(context: Context): String {
+        val modelName = app.x3pro.settings.AppSettings.defaultHeaderForModel(
+            app.x3pro.settings.AppSettings.carModel(context)
+        )
+        return "أنت مساعد قيادة ذكي ومختصر جداً باللغة العربية لسيارة $modelName. أجب بجمل قصيرة وواضحة ومناسبة للقراءة الصوتية أثناء القيادة بدون رموز أو تنسيق معقد."
+    }
 
     /** Blocking. Call from a background thread. */
     fun ask(ctx: Context, apiKey: String, prompt: String, systemPrompt: String): GeminiResult {

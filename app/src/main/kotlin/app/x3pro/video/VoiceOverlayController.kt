@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
-import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.os.Bundle
 import android.os.Handler
@@ -53,8 +52,7 @@ import java.util.Locale
  */
 object VoiceOverlayController {
 
-    private const val SYSTEM_PROMPT =
-        "أنت مساعد ذكي داخل سيارة جيلي GX3 Pro. أجب باختصار شديد وبالعربية الفصحى المفهومة لتقرأ صوتياً أثناء القيادة."
+
 
     private val main = Handler(Looper.getMainLooper())
     private var appContext: Context? = null
@@ -187,13 +185,6 @@ object VoiceOverlayController {
         }
         val dockAllowed = showDockButton && app.x3pro.settings.AppSettings.showVoiceDock(context)
         if (!dockAllowed) dockOrb.visibility = View.GONE
-        val dockLp = FrameLayout.LayoutParams(dp(78), dp(48)).apply {
-            gravity = Gravity.TOP or Gravity.END
-            marginEnd = dp(16)
-            topMargin = dp(12)
-        }
-        container.addView(dockOrb, dockLp)
-
         // Tiny status dot on the orb's corner: green = Gemini reachable, amber = local commands only.
         val modeDot = View(context).apply {
             isClickable = false
@@ -205,11 +196,17 @@ object VoiceOverlayController {
             }
             if (!dockAllowed) visibility = View.GONE
         }
-        container.addView(modeDot, FrameLayout.LayoutParams(dp(12), dp(12)).apply {
-            gravity = Gravity.TOP or Gravity.END
-            marginEnd = dp(16)
-            topMargin = dp(12)
-        })
+        val dockWrapper = FrameLayout(context).apply {
+            addView(dockOrb, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+            addView(modeDot, FrameLayout.LayoutParams(dp(12), dp(12)).apply {
+                gravity = Gravity.TOP or Gravity.END
+            })
+        }
+        val dockLp = FrameLayout.LayoutParams(dp(78), dp(48)).apply {
+            gravity = Gravity.CENTER_VERTICAL or Gravity.END
+            marginEnd = dp(10)
+        }
+        container.addView(dockWrapper, dockLp)
 
         // Assistant while it runs: only the animated emblem, with no panel / border around it.
         // The recognised text and the reply float under it as plain shadowed text (can be switched
@@ -374,9 +371,18 @@ object VoiceOverlayController {
      * the "ar-DZ" language pack is missing it retries with generic "ar" -- the driver never has
      * to do anything for the switch to happen.
      */
+    private fun createRecognizer(ctx: Context, preferOnDevice: Boolean): SpeechRecognizer =
+        if (preferOnDevice && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S &&
+            SpeechRecognizer.isOnDeviceRecognitionAvailable(ctx)
+        ) {
+            SpeechRecognizer.createOnDeviceSpeechRecognizer(ctx)
+        } else {
+            SpeechRecognizer.createSpeechRecognizer(ctx)
+        }
+
     private fun startListening(c: Context, preferOffline: Boolean, lang: String, tries: Int) {
         runCatching { activeRecognizer?.destroy() }
-        val sr = SpeechRecognizer.createSpeechRecognizer(c)
+        val sr = createRecognizer(c, preferOffline)
         activeRecognizer = sr
         sr.setRecognitionListener(object : RecognitionListener {
             override fun onReadyForSpeech(params: Bundle?) {
@@ -457,7 +463,7 @@ object VoiceOverlayController {
             ctx = ctx,
             spoken = spoken,
             hostHandler = { commandHandler?.invoke(it) ?: false },
-            systemPrompt = SYSTEM_PROMPT,
+            systemPrompt = app.x3pro.voice.GeminiClient.carSystemPrompt(ctx),
             onThinking = {
                 if (activeOverlayVisible) {
                     currentOrbState = SiriGeminiOrbView.OrbState.THINKING
@@ -715,7 +721,7 @@ object VoiceOverlayController {
     private fun runWakeRecognition(onDone: (Long) -> Unit) {
         val ctx = appContext ?: return
         runCatching { wakeRecognizer?.destroy() }
-        val sr = SpeechRecognizer.createSpeechRecognizer(ctx)
+        val sr = createRecognizer(ctx, wakePreferOffline)
         wakeRecognizer = sr
         sr.setRecognitionListener(object : RecognitionListener {
             override fun onReadyForSpeech(params: Bundle?) {}

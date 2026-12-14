@@ -9,7 +9,6 @@ PhoneAuto-beta-2027-01-19/
 .gradle/
 local.properties
 .idea/
-.DS_Store
 build/
 captures/
 .externalNativeBuild/
@@ -35,3 +34,6 @@ keystore.properties
 
 # Merged diagnostic log exports (contain car/device IDs)
 all-logs-*.log
+
+# Archive packages
+*.zip

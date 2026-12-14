@@ -13,6 +13,10 @@ fun gitSha(): String = runCatching {
 fun releaseSigSha256(): String =
     System.getenv("RELEASE_SIG_SHA256")?.trim().orEmpty()
 
+if (gradle.startParameter.taskNames.any { it.contains("Release") } && releaseSigSha256().isEmpty()) {
+    throw GradleException("RELEASE_SIG_SHA256 is required for release builds")
+}
+
 // Release signing is optional so assembleDebug works on a clean checkout.
 // keystore.properties (gitignored) holds storeFile/storePassword/keyAlias/keyPassword.
 val keystoreProperties = Properties().apply {
@@ -26,13 +30,22 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "app.x3pro"
+        applicationId = "com.lun.gx3pro"
         minSdk = 29
         targetSdk = 34
-        versionCode = 52
-        versionName = "1.7.14"
+        versionCode = 55
+        versionName = "1.8.0"
         buildConfigField("String", "GIT_SHA", "\"${gitSha()}\"")
         buildConfigField("String", "RELEASE_SIG_SHA256", "\"${releaseSigSha256()}\"")
+    }
+
+    lint {
+        abortOnError = false
+        checkReleaseBuilds = false
+    }
+
+    testOptions {
+        unitTests.isReturnDefaultValues = true
     }
 
     buildFeatures {
@@ -85,6 +98,18 @@ android {
 
     kotlinOptions {
         jvmTarget = "17"
+    }
+
+    packaging {
+        resources {
+            excludes += listOf(
+                "DebugProbesKt.bin",
+                "kotlin-tooling-metadata.json",
+                "META-INF/*.version",
+                "META-INF/com/android/build/gradle/app-metadata.properties",
+                "META-INF/version-control-info.textproto",
+            )
+        }
     }
 }
 

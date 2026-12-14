@@ -7,7 +7,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 /**
- * PXC control protocol on tcp:10922 (claude/roadmap.md "PXC + mirror
+ * PXC control protocol on tcp:10922 (internal protocol notes "PXC + mirror
  * protocol"): 16-byte LE head `cmd, totalLen, cmd^totalLen, extra` + body.
  * The first head on a stream opens a channel and is echoed with cmd+1; later
  * requests get reply cmd+1 (except the no-reply set). Only CLIENT_INFO gets a

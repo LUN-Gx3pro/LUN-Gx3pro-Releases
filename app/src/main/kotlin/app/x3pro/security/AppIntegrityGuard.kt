@@ -9,12 +9,12 @@ import java.security.MessageDigest
 import java.util.Locale
 
 /**
- * Runtime integrity and anti-tamper guard for release builds.
+ * Single runtime integrity and anti-tamper guard for release builds.
  * Debug builds bypass signature checks so local/CI debug testing works normally.
  */
 object AppIntegrityGuard {
 
-    private const val EXPECTED_PACKAGE = "app.x3pro"
+    private const val EXPECTED_PACKAGE = "com.lun.gx3pro"
     private const val DEBUG_KEYSTORE_SHA256 =
         "756ee5a7ea3cbb7e22b635834e1dc4463ce8d8997ba5275c936b826be992d2da"
 
@@ -42,7 +42,7 @@ object AppIntegrityGuard {
             .replace(":", "")
             .trim()
             .lowercase(Locale.ROOT)
-        if (expected.isNotEmpty() && certs.none { it == expected }) {
+        if (expected.isEmpty() || certs.none { it == expected }) {
             return false
         }
         return true

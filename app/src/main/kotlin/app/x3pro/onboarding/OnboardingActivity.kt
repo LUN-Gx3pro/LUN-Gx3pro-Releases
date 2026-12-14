@@ -577,7 +577,7 @@ class OnboardingActivity : Activity() {
         )
         val toggles = listOf(
             Triple("tile_youtube", "YouTube", true),
-            Triple("tile_youtube_kids", "YouTube Kids", true),
+            Triple("tile_youtube_music", "YouTube Music", true),
             Triple("tile_drama_live", "Drama Live", true),
             Triple("tile_radio", "الراديو", true),
             Triple("tile_readings", "قراءات السيارة (OBD-II)", true),
