@@ -33,7 +33,7 @@ class CarDisplay(
     /** Strings in the app language (see AppLanguage.uiContext); re-read so a language switch applies. */
     private val ui: Context get() = app.x3pro.i18n.AppLanguage.uiContext(context)
 
-    enum class Mode { HOME, MIRROR, AA, WEB, RADIO, PRAYER, QURAN, READINGS, CVT, GUIDE, SETTINGS, ASSISTANT }
+    enum class Mode { HOME, MIRROR, AA, WEB, RADIO, PRAYER, QURAN, READINGS, CVT, GUIDE, SETTINGS, ASSISTANT, TPMS }
 
     private val main = Handler(Looper.getMainLooper())
     private var carDisplay: VirtualDisplay? = null
@@ -200,6 +200,12 @@ class CarDisplay(
         showCurrent()
     }
 
+    /** Shows the TPMS screen (external BLE tire sensors) on the car. */
+    fun showTpms() = main.post {
+        mode = Mode.TPMS
+        showCurrent()
+    }
+
     fun showCvt() = main.post {
         mode = Mode.CVT
         showCurrent()
@@ -234,6 +240,7 @@ class CarDisplay(
                 mode == Mode.PRAYER -> PrayerCarPresentation(context, display, onExit = onExit)
                 mode == Mode.QURAN -> QuranCarPresentation(context, display, onExit = onExit)
                 mode == Mode.READINGS -> ReadingsCarPresentation(context, display, onExit = onExit)
+                mode == Mode.TPMS -> TpmsCarPresentation(context, display, onExit = onExit)
                 mode == Mode.CVT -> CvtDashboardPresentation(context, display, onExit = onExit)
                 mode == Mode.GUIDE -> CarGuidePresentation(context, display, onExit = onExit)
                 mode == Mode.SETTINGS -> SettingsCarPresentation(context, display, onExit = onExit, tiles = tiles)

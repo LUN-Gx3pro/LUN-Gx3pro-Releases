@@ -581,6 +581,7 @@ class OnboardingActivity : Activity() {
             Triple("tile_drama_live", "Drama Live", true),
             Triple("tile_radio", "الراديو", true),
             Triple("tile_readings", "قراءات السيارة (OBD-II)", true),
+            Triple("tile_tpms", "ضغط الإطارات (TPMS)", true),
             Triple("tile_cvt", "عداد CVT (ليفان)", selectedTransmission == "auto"),
             Triple("tile_prayer", "مواقيت الصلاة", true),
             Triple("tile_guide", "دليل السيارة", true),

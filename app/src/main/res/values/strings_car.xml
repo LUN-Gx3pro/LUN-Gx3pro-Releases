@@ -139,6 +139,7 @@
     <string name="car_tile_maps">Google Maps</string>
     <string name="car_tile_drama_live">Drama Live</string>
     <string name="car_tile_readings">Readings</string>
+    <string name="car_tile_tpms">Tire Pressure</string>
     <string name="car_readings_header">Readings · OBD-II</string>
     <string name="car_readings_obd_connected">OBD-II Connected</string>
     <string name="car_readings_obd_connecting">Connecting OBD-II…</string>
