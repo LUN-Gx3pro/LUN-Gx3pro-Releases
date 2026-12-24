@@ -59,6 +59,7 @@ class CarPreviewActivity : Activity() {
     private var prayer: PrayerContent? = null
     private var quran: QuranContent? = null
     private var readings: ReadingsContent? = null
+    private var tpms: TpmsContent? = null
     private var cvtCar: CvtDashboardContent? = null
     private var guideCar: GuideContent? = null
     private var settingsCar: SettingsCarContent? = null
@@ -89,6 +90,11 @@ class CarPreviewActivity : Activity() {
         readings = buildReadingsContent(this).also { setScreen(it.root) }
     }
 
+    private fun showTpms() {
+        tpms?.destroy()
+        tpms = buildTpmsContent(this).also { setScreen(it.root) }
+    }
+
     private fun showCvt() {
         cvtCar?.destroy()
         cvtCar = buildCvtDashboardContent(this) { showHome() }.also { setScreen(it.root) }
@@ -115,6 +121,7 @@ class CarPreviewActivity : Activity() {
         add(CarHomePresentation.Tile(getString(R.string.car_tile_quran), R.drawable.ic_tile_quran, "tile_quran") { showQuran() })
         add(CarHomePresentation.Tile(getString(R.string.car_tile_readings), R.drawable.ic_tile_readings, "tile_readings") { showReadings() })
         add(CarHomePresentation.Tile("عداد CVT", R.drawable.ic_tile_cvt, "tile_cvt") { showCvt() })
+        add(CarHomePresentation.Tile(getString(R.string.car_tile_tpms), R.drawable.ic_tile_tpms, "tile_tpms") { showTpms() })
         add(CarHomePresentation.Tile("الدليل", R.drawable.ic_tile_guide, "tile_guide") { showGuide() })
         add(CarHomePresentation.Tile(getString(R.string.car_tile_prayer), R.drawable.ic_tile_prayer, "tile_prayer") { showPrayer() })
         add(CarHomePresentation.Tile(getString(R.string.car_tile_assistant), R.drawable.ic_tile_assistant, "tile_assistant") { VoiceOverlayController.activate(this@CarPreviewActivity) })
@@ -132,6 +139,7 @@ class CarPreviewActivity : Activity() {
         prayer?.destroy(); prayer = null
         quran?.destroy(); quran = null
         readings?.destroy(); readings = null
+        tpms?.destroy(); tpms = null
         cvtCar?.destroy(); cvtCar = null
         guideCar?.destroy(); guideCar = null
         settingsCar?.destroy(); settingsCar = null
@@ -170,6 +178,7 @@ class CarPreviewActivity : Activity() {
         prayer?.destroy()
         quran?.destroy()
         readings?.destroy()
+        tpms?.destroy()
         cvtCar?.destroy()
         guideCar?.destroy()
         settingsCar?.destroy()

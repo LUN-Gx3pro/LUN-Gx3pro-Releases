@@ -876,6 +876,7 @@ fun buildSettingsContent(
         addToggle(sec, "دليل السيارة (GX3 Pro)", "tile_guide", true)
         addToggle(sec, "عداد CVT", "tile_cvt", true)
         addToggle(sec, "قارئ OBD", "tile_readings", true)
+        addToggle(sec, "ضغط الإطارات TPMS", "tile_tpms", true)
 
         val orderable = tiles.filter { it.key.isNotEmpty() }
         if (orderable.isNotEmpty()) {

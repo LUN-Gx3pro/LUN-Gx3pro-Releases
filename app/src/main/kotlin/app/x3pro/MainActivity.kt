@@ -97,6 +97,18 @@ class MainActivity : androidx.activity.ComponentActivity() {
         }
         // On first launch the onboarding waits until the free-app notice is dismissed.
         if (!showLegal.value && !showFreeNotice.value) maybeShowOnboarding()
+        // TPMS listens to external BLE tire sensors; ask once on Android 12+.
+        if (android.os.Build.VERSION.SDK_INT >= 31 &&
+            checkSelfPermission(android.Manifest.permission.BLUETOOTH_SCAN) !=
+                android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) {
+            requestPermissions(
+                arrayOf(
+                    android.Manifest.permission.BLUETOOTH_SCAN,
+                    android.Manifest.permission.BLUETOOTH_CONNECT,
+                ), 9
+            )
+        }
         maybeAutoStartOnAttach(intent)
         if (intent?.action != UsbManager.ACTION_USB_ACCESSORY_ATTACHED &&
             app.x3pro.settings.AppSettings.wirelessCar(this) != null &&

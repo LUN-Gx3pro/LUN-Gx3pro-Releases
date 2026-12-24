@@ -56,6 +56,7 @@ class CarSession(
         add(CarHomePresentation.Tile(ui.getString(R.string.car_tile_quran), R.drawable.ic_tile_quran, "tile_quran") { openQuran() })
         add(CarHomePresentation.Tile(ui.getString(R.string.car_tile_readings), R.drawable.ic_tile_readings, "tile_readings") { openReadings() })
         add(CarHomePresentation.Tile("عداد CVT", R.drawable.ic_tile_cvt, "tile_cvt") { openCvt() })
+        add(CarHomePresentation.Tile(ui.getString(R.string.car_tile_tpms), R.drawable.ic_tile_tpms, "tile_tpms") { openTpms() })
         add(CarHomePresentation.Tile("الدليل", R.drawable.ic_tile_guide, "tile_guide") { openGuide() })
         add(CarHomePresentation.Tile(ui.getString(R.string.car_tile_prayer), R.drawable.ic_tile_prayer, "tile_prayer") { openPrayer() })
         add(CarHomePresentation.Tile(ui.getString(R.string.car_tile_assistant), R.drawable.ic_tile_assistant, "tile_assistant") { openAssistant() })
@@ -370,6 +371,11 @@ class CarSession(
 
     private fun openReadings() {
         display.showReadings()
+        setVideoMode(false)
+    }
+
+    private fun openTpms() {
+        display.showTpms()
         setVideoMode(false)
     }
 
